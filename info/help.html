@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>このページの使い方 | 日タイ・ビジネスフォーラム (JTBF)</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700;800&family=Zen+Old+Mincho:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+
+  <style>
+    /* Font size scaling */
+    html.text-size-standard { font-size: 16px; }
+    html.text-size-large { font-size: 18px; }
+    html.text-size-xlarge { font-size: 20px; }
+  </style>
+</head>
+<body class="bg-white font-noto text-jtbf-dark antialiased min-h-screen flex flex-col selection:bg-jtbf-royal selection:text-white">
+
+  <!-- TOP BAR -->
+  <header class="bg-jtbf-navy text-white text-sm">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[54px] flex items-center justify-between">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="text-[13px] sm:text-[14px] font-normal text-white/90 whitespace-nowrap">文字サイズ</span>
+        <div class="inline-flex items-center gap-1.5" role="group" aria-label="Font size controls">
+          <button id="btn-size-standard" class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded bg-white text-jtbf-navy border-2 border-white transition-all shadow-sm">
+            標準
+          </button>
+          <button id="btn-size-large" class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            大
+          </button>
+          <button id="btn-size-xlarge" class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            特大
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#english" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+          <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+          <span class="text-[15.8px] font-medium underline">EN</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN STATUS BAR -->
+  <div class="bg-[#fbf4f3] border-b border-[#eed9d6]">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 text-sm sm:text-base">
+      <div class="flex items-center gap-2 text-[#262626]">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        <span class="text-[15px] sm:text-[16px]">会員ページ　ログイン中：</span>
+        <span class="font-bold text-[15px] sm:text-[16px] text-jtbf-navy">野澤 俊夫</span>
+        <span class="text-slate-600 text-[14px] sm:text-[15px]">様（事務局・教育労働委員会）</span>
+      </div>
+
+      <button id="logout-btn" class="bg-white hover:bg-jtbf-red hover:text-white text-jtbf-red font-bold text-[14px] sm:text-[15px] px-3.5 py-1.5 rounded-lg border-2 border-jtbf-red transition-all shadow-xs">
+        ログアウト
+      </button>
+    </div>
+  </div>
+
+  <!-- BRAND HEADER WITH ACTION BUTTONS -->
+  <div class="bg-white border-b-[3px] border-[#3b4183]">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3.5 group">
+        <div class="w-[50px] sm:w-[61px] h-[48px] sm:h-[58px] flex-shrink-0">
+          <img src="../assets/logo.png" alt="日タイ・ビジネスフォーラム ロゴ" class="w-full h-full object-contain">
+        </div>
+        <div class="flex flex-col justify-center">
+          <h1 class="font-zen font-bold text-[19px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px] leading-tight group-hover:text-jtbf-royal transition-colors">
+            日タイ・ビジネスフォーラム
+          </h1>
+          <p class="font-noto text-[11px] sm:text-[13px] text-jtbf-muted tracking-[1.5px] sm:tracking-[1.97px] mt-0.5">
+            JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+          </p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <a href="../message/message-compose.html" class="inline-flex items-center gap-2 border-2 border-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold text-[15px] sm:text-[16px] px-4 py-2.5 rounded transition-all">
+          <img src="../assets/mail.png" alt="" class="w-5 h-5 object-contain">
+          <span>メッセージ送信</span>
+        </a>
+        <a href="../index.html" class="inline-flex items-center justify-center border-2 border-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold text-[15px] sm:text-[16px] px-4 py-2.5 rounded transition-all">
+          ホームページ･トップ
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BREADCRUMB BAR -->
+  <div class="bg-slate-50 border-b border-slate-200">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-3 flex items-center gap-3 text-[15px] sm:text-[17px]">
+      <a href="../member/member.html" class="font-bold text-jtbf-navy hover:text-jtbf-royal flex items-center gap-1.5 transition-colors">
+        <span>‹ 戻る</span>
+        <span>フォーラム・トップへ戻る</span>
+      </a>
+      <span class="text-slate-400">〉</span>
+      <span class="text-slate-600 font-medium">このページの使い方</span>
+    </div>
+  </div>
+
+  <!-- HERO BAND (DOUBLE FRAME WITH SAKURA) -->
+  <section class="bg-jtbf-navy text-white py-10 px-4">
+    <div class="max-w-[920px] mx-auto border border-white/45 p-7 sm:p-9 rounded-sm relative text-center">
+      <div class="absolute inset-1.5 border border-white/35 pointer-events-none"></div>
+      
+      <!-- Sakura emblem -->
+      <div class="w-10 h-10 mx-auto mb-2">
+        <img src="../assets/sakura.svg" alt="Sakura" class="w-full h-full object-contain">
+      </div>
+      
+      <p class="font-noto font-bold text-[13px] sm:text-[14px] tracking-[5px] text-[#c9cce6] mb-1">
+        日タイ・ビジネスフォーラム
+      </p>
+      
+      <h2 class="font-noto font-bold text-[32px] sm:text-[46px] leading-tight mb-2 text-white">
+        このページの使い方
+      </h2>
+      
+      <p class="font-noto text-[15px] sm:text-[18px] text-[#dde0f2]">
+        会員ページ（フォーラム・コミュニケーション）の基本操作をまとめています。
+      </p>
+    </div>
+  </section>
+
+  <!-- BODY CONTENT: SENIOR-FRIENDLY STEP-BY-STEP BLOCKS -->
+  <main class="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
+    
+    <!-- BLOCK 01: 初期画面 -->
+    <section class="flex flex-col md:flex-row gap-6 md:gap-10 items-start">
+      <div class="font-shippori font-extrabold text-[54px] sm:text-[64px] text-jtbf-navy leading-none md:w-[90px] shrink-0">
+        01
+      </div>
+      <div class="flex-1 w-full space-y-3">
+        <div class="border-b-2 border-[#262626] pb-2">
+          <h3 class="font-shippori font-bold text-[24px] sm:text-[28px] text-[#262626]">
+            初期画面
+          </h3>
+        </div>
+
+        <div class="divide-y divide-dashed divide-slate-300">
+          <div class="py-3.5 flex gap-3 items-start">
+            <span class="font-shippori font-bold text-jtbf-red text-base shrink-0 pt-0.5">1</span>
+            <p class="font-noto text-[16px] sm:text-[17px] text-[#262626] leading-relaxed">
+              初期画面では、中央に「最新の投稿ログ（10件）」が表示されます。
+            </p>
+          </div>
+          <div class="py-3.5 flex gap-3 items-start">
+            <span class="font-shippori font-bold text-jtbf-red text-base shrink-0 pt-0.5">2</span>
+            <p class="font-noto text-[16px] sm:text-[17px] text-[#262626] leading-relaxed">
+              左メニューの「このページの使い方解説」をクリックすると、現在見ている解説が出ます。
+            </p>
+          </div>
+          <div class="py-3.5 flex gap-3 items-start">
+            <span class="font-shippori font-bold text-jtbf-red text-base shrink-0 pt-0.5">3</span>
+            <p class="font-noto text-[16px] sm:text-[17px] text-[#262626] leading-relaxed">
+              左メニューの「すべての投稿ログ」のどれかをクリックすると、その項目のすべてのログが中央に表示されます。
+            </p>
+          </div>
+          <div class="py-3.5 flex gap-3 items-start">
+            <span class="font-shippori font-bold text-jtbf-red text-base shrink-0 pt-0.5">4</span>
+            <p class="font-noto text-[16px] sm:text-[17px] text-[#262626] leading-relaxed">
+              左メニューの「フォーラム・トップ」をクリックすると、初期画面に戻ります。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 02: メッセージの送信 -->
+    <section class="flex flex-col md:flex-row gap-6 md:gap-10 items-start">
+      <div class="font-shippori font-extrabold text-[54px] sm:text-[64px] text-jtbf-navy leading-none md:w-[90px] shrink-0">
+        02
+      </div>
+      <div class="flex-1 w-full space-y-3">
+        <div class="border-b-2 border-[#262626] pb-2">
+          <h3 class="font-shippori font-bold text-[24px] sm:text-[28px] text-[#262626]">
+            メッセージの送信
+          </h3>
+        </div>
+
+        <div class="divide-y divide-dashed divide-slate-300">
+          <div class="py-3.5 flex gap-3 items-start">
+            <span class="font-shippori font-bold text-jtbf-red text-base shrink-0 pt-0.5">1</span>
+            <p class="font-noto text-[16px] sm:text-[17px] text-[#262626] leading-relaxed">
+              右メニューの「メッセージ送信」をクリックすると、作成画面が表示されます。
+            </p>
+          </div>
+          <div class="py-3.5 flex gap-3 items-start">
+            <span class="font-shippori font-bold text-jtbf-red text-base shrink-0 pt-0.5">2</span>
+            <p class="font-noto text-[16px] sm:text-[17px] text-[#262626] leading-relaxed">
+              氏名を記入し、カテゴリーを選んで下さい。「委員会報告」の場合は「チェック」後に委員会名を選びます。「コメント」欄に記入し、添付ファイルがあれば添付します。
+            </p>
+          </div>
+          <div class="py-3.5 flex gap-3 items-start">
+            <span class="font-shippori font-bold text-jtbf-red text-base shrink-0 pt-0.5">3</span>
+            <p class="font-noto text-[16px] sm:text-[17px] text-[#262626] leading-relaxed">
+              「チェック」は不備があれば何度も出ます。不備がなくなれば「送信」に変わり、クリックで投稿完了です。
+            </p>
+          </div>
+          <div class="py-3.5 flex gap-3 items-start">
+            <span class="font-shippori font-bold text-jtbf-red text-base shrink-0 pt-0.5">4</span>
+            <p class="font-noto text-[16px] sm:text-[17px] text-[#262626] leading-relaxed">
+              投稿が完了すると、全会員にお知らせメールが届き、記事は「会員通信」「事務局連絡」「委員会報告」等に分類・保管されます。
+            </p>
+          </div>
+          <div class="py-3.5 flex gap-3 items-start">
+            <span class="font-shippori font-bold text-jtbf-red text-base shrink-0 pt-0.5">5</span>
+            <p class="font-noto text-[16px] sm:text-[17px] text-[#262626] leading-relaxed">
+              メールの「フォーラム・コミュニケーションを開く」をクリックすると、初期画面の中央トップに投稿内容が表示されます。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 03: 受信画面の見方 -->
+    <section class="flex flex-col md:flex-row gap-6 md:gap-10 items-start">
+      <div class="font-shippori font-extrabold text-[54px] sm:text-[64px] text-jtbf-navy leading-none md:w-[90px] shrink-0">
+        03
+      </div>
+      <div class="flex-1 w-full space-y-3">
+        <div class="border-b-2 border-[#262626] pb-2">
+          <h3 class="font-shippori font-bold text-[24px] sm:text-[28px] text-[#262626]">
+            受信画面の見方
+          </h3>
+        </div>
+
+        <div class="divide-y divide-dashed divide-slate-300">
+          <div class="py-3.5 flex gap-3 items-start">
+            <span class="font-shippori font-bold text-jtbf-red text-base shrink-0 pt-0.5">1</span>
+            <p class="font-noto text-[16px] sm:text-[17px] text-[#262626] leading-relaxed">
+              記事は降順（新しい順）で表示されます。
+            </p>
+          </div>
+          <div class="py-3.5 flex gap-3 items-start">
+            <span class="font-shippori font-bold text-jtbf-red text-base shrink-0 pt-0.5">2</span>
+            <p class="font-noto text-[16px] sm:text-[17px] text-[#262626] leading-relaxed">
+              トップ記事は全文表示。2番目以降は「全文表示」ボタンをクリックすると全文になります。
+            </p>
+          </div>
+          <div class="py-3.5 flex gap-3 items-start">
+            <span class="font-shippori font-bold text-jtbf-red text-base shrink-0 pt-0.5">3</span>
+            <p class="font-noto text-[16px] sm:text-[17px] text-[#262626] leading-relaxed">
+              全文表示にすると、右下に添付ファイルのリンクと「印刷表示」ボタンが出ます。単独印刷ができます。
+            </p>
+          </div>
+          <div class="py-3.5 flex gap-3 items-start">
+            <span class="font-shippori font-bold text-jtbf-red text-base shrink-0 pt-0.5">4</span>
+            <p class="font-noto text-[16px] sm:text-[17px] text-[#262626] leading-relaxed">
+              添付ファイルは、クリックだけで開く場合と、ダウンロード後にもう一度クリックする場合があります（ファイルの種類とパソコン環境による）。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIP BOX -->
+    <div class="bg-[#2f3270] text-white p-6 sm:p-7 rounded-lg shadow-md">
+      <p class="font-noto text-[16px] sm:text-[17px] leading-relaxed">
+        <strong class="font-shippori text-jtbf-gold text-lg block mb-1">
+          おすすめ：添付ファイルの開き方テスト
+        </strong>
+        左メニュー「会員通信」をクリック → 一番下までスクロール → 「全文表示」をクリック。ここに5種類のファイルが添付されています。それぞれクリックして、どんな開かれ方をするか試しておくといいでしょう。
+      </p>
+    </div>
+
+    <!-- BLOCK 04: 右メニュー -->
+    <section class="flex flex-col md:flex-row gap-6 md:gap-10 items-start">
+      <div class="font-shippori font-extrabold text-[54px] sm:text-[64px] text-jtbf-navy leading-none md:w-[90px] shrink-0">
+        04
+      </div>
+      <div class="flex-1 w-full space-y-3">
+        <div class="border-b-2 border-[#262626] pb-2">
+          <h3 class="font-shippori font-bold text-[24px] sm:text-[28px] text-[#262626]">
+            右メニュー
+          </h3>
+        </div>
+
+        <div class="divide-y divide-dashed divide-slate-300">
+          <div class="py-3.5 flex gap-3 items-start">
+            <span class="font-shippori font-bold text-jtbf-red text-base shrink-0 pt-0.5">1</span>
+            <p class="font-noto text-[16px] sm:text-[17px] text-[#262626] leading-relaxed">
+              <strong class="text-jtbf-navy">名簿</strong>　最新の会員名簿を PDF で見ることができます。
+            </p>
+          </div>
+          <div class="py-3.5 flex gap-3 items-start">
+            <span class="font-shippori font-bold text-jtbf-red text-base shrink-0 pt-0.5">2</span>
+            <p class="font-noto text-[16px] sm:text-[17px] text-[#262626] leading-relaxed">
+              <strong class="text-jtbf-navy">名刺作成</strong>　市販の名刺用マルチカードで作成。パターンレイアウトは出来上がっているので、必要項目を入力するだけ。邦文英文両方可。
+            </p>
+          </div>
+          <div class="py-3.5 flex gap-3 items-start">
+            <span class="font-shippori font-bold text-jtbf-red text-base shrink-0 pt-0.5">3</span>
+            <p class="font-noto text-[16px] sm:text-[17px] text-[#262626] leading-relaxed">
+              <strong class="text-jtbf-navy">その他</strong>　その他は自明ですから説明を省略します。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-jtbf-navy text-white mt-auto">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-9 flex flex-col md:flex-row justify-between items-start gap-8">
+      <div class="space-y-1.5 text-white/95">
+        <p class="font-noto font-bold text-[16px] text-white">日タイ・ビジネスフォーラム 事務局</p>
+        <p class="font-noto text-[14px] sm:text-[15px] leading-relaxed">
+          〒101-0051 東京都千代田区神田神保町1-15 内山ビル4階（日本タイ協会気付）
+        </p>
+        <p class="font-noto text-[14px] sm:text-[15px]">
+          事務局長 野澤 俊夫　E-mail: <a href="mailto:jtbfjimukyoku@gmail.com" class="hover:underline">jtbfjimukyoku@gmail.com</a>
+        </p>
+        <p class="font-noto text-[12px] text-white/70 pt-2">
+          Copyright © Since 2005 Japan-Thailand Business Forum. All Rights Reserved.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-[14px] font-noto">
+        <a href="rules.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">規約</a>
+        <a href="#privacy" class="underline underline-offset-4 hover:text-white/80 transition-colors">個人情報の取扱い</a>
+        <a href="help.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">このページの使い方解説</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING BACK TO TOP BUTTON -->
+  <button id="back-to-top" class="fixed bottom-6 right-6 z-40 bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white border-2 border-jtbf-navy px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-noto font-bold text-[13px] sm:text-[14px] transition-all duration-300 opacity-0 translate-y-4 pointer-events-none focus:outline-none focus:ring-2 focus:ring-jtbf-royal" aria-label="ページの一番上へ戻る">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+    </svg>
+    <span>ページ上部へ</span>
+  </button>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/polish.js"></script>
+</body>
+</html>
+
+

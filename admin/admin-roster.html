@@ -1,0 +1,2608 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日タイ・ビジネスフォーラム（JTBF）規約・会員名簿 ─ 事務局管理</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .admin-card-row {
+      transition: all 200ms ease;
+    }
+    .admin-card-row:hover {
+      box-shadow: 0 4px 12px rgba(46, 49, 112, 0.08);
+      border-color: #3b4183;
+    }
+  </style>
+</head>
+<body class="fs-normal min-h-screen flex flex-col bg-white">
+
+<!-- ═══════════════════════════════════════════════════
+     1. TOP BAR
+════════════════════════════════════════════════════ -->
+<div class="bg-[#2f3270] text-white flex items-center px-6 h-[54px] text-sm">
+  <div class="max-w-[1280px] w-full mx-auto flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <span class="text-white text-sm">文字サイズ</span>
+      <button onclick="setFontSize('normal')" id="fs-normal"
+        class="h-9 px-3.5 rounded bg-white text-[#2f3270] font-bold text-sm border-2 border-white transition-colors duration-200">
+        標準
+      </button>
+      <button onclick="setFontSize('large')" id="fs-large"
+        class="h-9 px-3 rounded text-white font-bold text-sm border-2 border-white hover:bg-white/10 transition-colors duration-200">
+        大
+      </button>
+      <button onclick="setFontSize('xlarge')" id="fs-xlarge"
+        class="h-9 px-3.5 rounded text-white font-bold text-sm border-2 border-white hover:bg-white/10 transition-colors duration-200">
+        特大
+      </button>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href="../index.html" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+        <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+        <span class="text-[15.8px] font-medium underline">EN</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     2. LOGIN BAR (Admin Status)
+════════════════════════════════════════════════════ -->
+<div class="bg-[#fbf4f3] border-b border-[#eed9d6] h-[55px] flex items-center px-6">
+  <div class="max-w-[1280px] w-full mx-auto flex items-center justify-between text-[15px] sm:text-[16px] text-[#262626]">
+    <div class="flex items-center gap-1.5 flex-wrap">
+      <span>会員ページ　ログイン中：</span>
+      <strong class="font-bold">野澤 俊夫 様</strong>
+      <span class="text-gray-600">（事務局・教育労働委員会）</span>
+      <span class="bg-[#2f3270] text-white text-[11px] font-bold px-2 py-0.5 rounded ml-2">管理者認証済</span>
+    </div>
+    <button onclick="doLogout()"
+      class="bg-white hover:bg-[#b2352b] hover:text-white text-[#b2352b] font-bold text-[14px] sm:text-[15px] px-3.5 py-1.5 rounded-lg border-2 border-[#b2352b] transition-colors duration-200 shadow-xs cursor-pointer">
+      ログアウト
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     3. HEADER
+════════════════════════════════════════════════════ -->
+<header class="bg-white border-b-[3px] border-[#3b4183] py-4 px-6">
+  <div class="max-w-[1280px] w-full mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <!-- Logo & Title -->
+    <a href="../index.html" class="flex items-center gap-3.5 text-inherit no-underline">
+      <img src="../assets/logo.png" alt="JTBF Logo" class="w-[58px] h-[58px] object-contain flex-shrink-0" />
+      <div>
+        <div class="font-mincho font-bold text-[22px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px]">
+          日タイ・ビジネスフォーラム
+        </div>
+        <div class="text-[13px] sm:text-[14px] text-[#514e5e] tracking-[1.97px] font-normal">
+          JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+        </div>
+      </div>
+    </a>
+
+    <!-- Top Navigation Buttons -->
+    <div class="flex items-center gap-3">
+      <a href="../message/message-compose.html"
+        class="border-2 border-[#3b4183] text-[#3b4183] hover:bg-[#3b4183] hover:text-white font-bold text-[15.8px] h-[46px] px-4 rounded flex items-center gap-2 transition-colors duration-200">
+        <img src="../assets/mail.png" alt="Mail" class="w-[22px] h-[22px] object-contain" />
+        <span>メッセージ送信</span>
+      </a>
+      <a href="../index.html"
+        class="border-2 border-[#3b4183] text-[#3b4183] hover:bg-[#3b4183] hover:text-white font-bold text-[15.8px] h-[46px] px-4 rounded flex items-center justify-center transition-colors duration-200">
+        ホームページ･トップ
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════
+     4. BREADCRUMB
+════════════════════════════════════════════════════ -->
+<div class="bg-white">
+  <div class="max-w-[1280px] w-full mx-auto px-6 py-4 flex items-center gap-3 text-[15px] sm:text-[15.8px]">
+    <a href="admin.html" class="inline-flex items-center gap-1 text-[#2c3168] hover:underline transition-colors font-medium">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      戻る
+    </a>
+    <span class="text-gray-400">フォーラムトップ（会員） 〉 会員名簿</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     5. MAIN WORKSPACE (Figma Node 1712:7907)
+════════════════════════════════════════════════════ -->
+<main class="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-4 pb-16">
+
+  <!-- Big Canvas Frame (#F7F8FA / rounded-24px) -->
+  <div class="w-full bg-[#F7F8FA] rounded-[24px] p-6 sm:p-10 lg:p-12 space-y-8 border border-gray-100">
+
+    <!-- Page Title -->
+    <div class="flex items-center gap-3">
+      <div class="bg-[#2e3170] w-[3.5px] h-[34px] rounded-[6px]"></div>
+      <h1 class="font-bold text-[24px] sm:text-[28px] text-[#3b4183]">
+        日タイ・ビジネスフォーラム（JTBF）規約・会員名簿
+      </h1>
+    </div>
+
+    <!-- ──────────────────────────────────────────────
+         SECTION 1: 役員組織
+    ─────────────────────────────────────────────── -->
+    <div class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="bg-[#2e3170] w-[3px] h-5 rounded-[4px]"></div>
+          <h2 class="font-bold text-[20px] text-[#3b4183]">役員組織</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xs text-gray-500">役員組織名簿更新：2026年7月28日現在</span>
+          <a href="admin-org-edit.html?tab=officers&category=役員"
+            class="bg-[#2e3170] hover:bg-[#25285c] text-white text-xs font-bold px-4 py-2 rounded-[4px] shadow-xs inline-flex items-center gap-1 transition-colors cursor-pointer">
+            <span>+ 会員を新規登録</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Officers Table Card -->
+      <div class="bg-white rounded-[10px] p-6 border border-gray-200/90 shadow-xs space-y-6">
+        
+        <!-- Header row -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pb-3 border-b border-gray-100 text-xs text-gray-500 font-medium">
+          <div class="md:col-span-2">区分</div>
+          <div class="md:col-span-10">氏名</div>
+        </div>
+
+        <!-- 1. 役員 (Officers) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pb-5 border-b border-gray-100 text-sm">
+          <div class="md:col-span-2 font-mincho font-bold text-[18px] text-[#3b4183]">役員</div>
+          <div class="md:col-span-10 space-y-2 text-[#333]">
+            <p><strong class="font-bold">会長：</strong> 野澤 俊夫</p>
+            <p><strong class="font-bold">副会長：</strong> 桜井 正明、大場 治雄、荒木 忠興、中津川 俊弘、岩波 寿行、大西 哲夫、松本 智朗</p>
+            <p><strong class="font-bold">会計監事：</strong> 仙波 雅博</p>
+            <p class="text-xs text-gray-400">※会長の任期：令和6年11月〜令和8年11月までの2年とする</p>
+          </div>
+        </div>
+
+        <!-- 2. 顧問 (Advisors Cards Grid) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pb-5 border-b border-gray-100 text-sm">
+          <div class="md:col-span-2 font-mincho font-bold text-[18px] text-[#3b4183]">顧問</div>
+          <div class="md:col-span-10">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              
+              <!-- Advisor 1 -->
+              <div class="p-4 bg-gray-50/70 border border-gray-200 rounded-[6px] text-xs space-y-1.5">
+                <p class="font-bold text-[14px] text-[#3b4183]">舘 逸志（日本タイ協会会長）</p>
+                <p class="text-gray-500">（元内閣府 大臣官房政策評価審議官）</p>
+                <div class="pt-1 text-gray-600 space-y-0.5">
+                  <p>TEL: 03-3291-0361</p>
+                  <p>E-mail: tachi@thaikyo.or.jp</p>
+                  <p>URL: https://www.thaikyo.or.jp</p>
+                  <p>住所: 〒101-0051 東京都千代田区神田神保町1-15 内山ビル4階</p>
+                </div>
+              </div>
+
+              <!-- Advisor 2 -->
+              <div class="p-4 bg-gray-50/70 border border-gray-200 rounded-[6px] text-xs space-y-1.5">
+                <p class="font-bold text-[14px] text-[#3b4183]">Mr. Anuthin Charnvirakul</p>
+                <p class="text-gray-500">タイ王国 副首相</p>
+                <div class="pt-1 text-gray-600 space-y-0.5">
+                  <p>TEL: 02-280-9000</p>
+                  <p>住所: Government House, Phitsanulok Road, Dusit, Bangkok 10300, THAILAND</p>
+                </div>
+              </div>
+
+              <!-- Advisor 3 -->
+              <div class="p-4 bg-gray-50/70 border border-gray-200 rounded-[6px] text-xs space-y-1.5">
+                <p class="font-bold text-[14px] text-[#3b4183]">大木 恭平（タイ国商工会議所）</p>
+                <p class="text-gray-500">サイアム・セメント・グループ 元専務理事</p>
+                <div class="pt-1 text-gray-600 space-y-0.5">
+                  <p>TEL: 03-5401-8500</p>
+                  <p>E-mail: ooki@scg-japan.com</p>
+                  <p>住所: 〒105-0004 東京都港区新橋5-11-3</p>
+                </div>
+              </div>
+
+              <!-- Advisor 4 -->
+              <div class="p-4 bg-gray-50/70 border border-gray-200 rounded-[6px] text-xs space-y-1.5">
+                <p class="font-bold text-[14px] text-[#3b4183]">菅谷 宣昭（Siam Tohken）</p>
+                <p class="text-gray-500">Siam Tohken Thermo Co., Ltd. 代表取締役社長</p>
+                <div class="pt-1 text-gray-600 space-y-0.5">
+                  <p>TEL: 03-3837-7501</p>
+                  <p>E-mail: sugaya@siamtohken.co.th</p>
+                  <p>住所: 〒110-0016 東京都台東区台東2-19-6</p>
+                </div>
+              </div>
+
+              <!-- Advisor 5 -->
+              <div class="p-4 bg-gray-50/70 border border-gray-200 rounded-[6px] text-xs space-y-1.5">
+                <p class="font-bold text-[14px] text-[#3b4183]">島田 晋介（JTBF 前代表幹事）</p>
+                <p class="text-gray-500">一般社団法人 日本タイビジネス連合 理事長</p>
+                <div class="pt-1 text-gray-600 space-y-0.5">
+                  <p>TEL: 03-6206-8840 / FAX: 03-6206-8841</p>
+                  <p>E-mail: shimada@thai-biz.or.jp</p>
+                  <p>住所: 〒100-0005 東京都千代田区丸の内1-6-5</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 名誉顧問 (Honorary Advisors) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 text-sm">
+          <div class="md:col-span-2 font-mincho font-bold text-[18px] text-[#3b4183]">名誉顧問</div>
+          <div class="md:col-span-10 text-xs text-gray-700 leading-relaxed space-y-1">
+            <p>H.E. Mr. Sihasak Phuangketkeow（元 駐日タイ王国特命全権大使）</p>
+            <p>Mr. Somkid Jatusripitak（元 タイ王国副首相）</p>
+            <p>Mr. Suvit Maesincee（元 高等教育・科学・研究・イノベーション大臣）</p>
+            <p>Mr. Kobsak Pootrakool（元 首相府相・バンコク銀行上級副頭取）</p>
+            <p>Mr. Thirachai Phuvanatnaranubala（元 財務大臣）</p>
+            <p>Mr. Kosit Panpiemras（元 財務大臣・バンコク銀行会長）</p>
+            <p>Mr. Staporn Kavitanon（元 首相補佐官・BOI長官）</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ──────────────────────────────────────────────
+         SECTION 2: 会員 (Member Registry Cards Grid)
+    ─────────────────────────────────────────────── -->
+    <div class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="bg-[#2e3170] w-[3px] h-5 rounded-[4px]"></div>
+          <h2 class="font-bold text-[20px] text-[#3b4183]">会員</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="admin-org-edit.html?tab=members"
+            class="bg-[#2e3170] hover:bg-[#25285c] text-white text-xs font-bold px-4 py-2 rounded-[4px] shadow-xs inline-flex items-center gap-1 transition-colors cursor-pointer">
+            <span>+ 会員を新規登録</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Filters & Search Bar inside Members -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="toggleShowAllMembers()"
+            class="px-3 py-1 rounded-full bg-[#e8e9f7] hover:bg-[#3b4183] text-[#3b4183] hover:text-white font-bold transition-colors cursor-pointer">
+            すべて見る（全53名を表示）
+          </button>
+          <span class="text-gray-300">/</span>
+          <button type="button" onclick="document.getElementById('member-filter-input').focus()"
+            class="px-3 py-1 rounded-full text-gray-500 hover:bg-[#3b4183] hover:text-white font-medium transition-colors cursor-pointer">
+            検索して絞り込む
+          </button>
+        </div>
+        <!-- Search input -->
+        <div class="relative w-full sm:w-[260px]">
+          <input type="text" id="member-filter-input" oninput="filterMemberCards()"
+            placeholder="会員名・所属で検索"
+            class="w-full pl-8 pr-3 py-1.5 rounded border border-gray-300 bg-white text-xs text-gray-700 focus:outline-none focus:border-[#3b4183]" />
+          <svg class="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+
+      <!-- 3 Columns Member Cards Grid (Responsive: 1 -> 2 -> 3) -->
+      <div id="member-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        <!-- Card 01 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative" data-name="村上 健一">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">村上 健一</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">バンコク支店長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 1</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">株式会社サイアム物流</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>バンコク支店長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>工業委員会</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-714-8899</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">murakami@siam-logi.co.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">888 Moo 1, Bangna-Trad Km.19, Samutprakarn</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 02 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative" data-name="Mr. Somchai Prasert">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">Mr. Somchai Prasert</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">Senior Vice President</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 2</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">Thai Summit Group</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>Senior Vice President</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>工業委員会</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-324-0000</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">somchai@thaisummit.co.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">4/3 Moo 1, Bangna-Trad Road, Bangkok</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 03 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative" data-name="吉村 敏彦">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">吉村 敏彦</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">代表弁理士</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 3</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">吉村国際特許商標事務所（タイ）</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>代表弁理士</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>調査企画金融</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-653-2211</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">yoshimura@yoshimura-ip.com</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">208 Wireless Road, Lumpini, Pathumwan</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 04 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative" data-name="塚本 慎二">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">塚本 慎二</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">取締役マネージングディレクター</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 4</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">東京海上コンサルティング</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>取締役マネージングディレクター</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>調査企画金融</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-686-3500</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">tsukamoto@tokiomarine.co.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Empire Tower, South Sathorn Road, Bangkok</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 05 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative" data-name="杉山 洋二">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">杉山 洋二</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">大同メタルタイランド 社長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 5</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">大同メタル工業</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>大同メタルタイランド 社長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>工業委員会</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>038-522-835</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">sugiyama@daidometal.com</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Amata City Chonburi Industrial Estate</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 06 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative" data-name="加藤 卓也">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">加藤 卓也</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">機械・エネルギー本部長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 6</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">豊田通商タイランド</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>機械・エネルギー本部長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>工業・商務農業</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-625-5000</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">kato@toyota-tsusho.co.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">607 Asoke-Dindaeng Road, Bangkok</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 07 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative" data-name="野崎 善久">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">野崎 善久</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">ゼネラルマネージャー</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 7</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">タイ日化学工業株式会社</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>ゼネラルマネージャー</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>商務農業</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>038-573-050</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">nozaki@thainichi-chem.co.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Wellgrow Industrial Estate, Bangpakong</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 08 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative" data-name="赤堀 賢治">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">赤堀 賢治</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">副委員長</p>
+              <span class="inline-block bg-white border border-[#b2352b] text-[#b2352b] text-[10px] font-bold px-2.5 py-0.5 rounded-full mt-1.5">休眠会員</span>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 8</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">JTBF広報委員会</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>副委員長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>広報委員会</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>03-3291-0361</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">akahori@jtbf.info</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">東京都千代田区神田神保町1-15</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 09 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative" data-name="増田 圭佑">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">増田 圭佑</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">シニアバイスプレジデント</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 9</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">みずほ銀行 バンコク支店</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>シニアバイスプレジデント</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>調査企画金融</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-638-0000</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">masuda@mizuho-cb.com</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Sathorn Square Office Tower, Bangkok</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 10 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative" data-name="野澤 俊夫">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">野澤 俊夫</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">事務局長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 10</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">JTBF</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>事務局長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>教育労働・事務局</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>03-3291-0361</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">nozawa@jtbf.info</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">東京都千代田区神田神保町1-15</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 11 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative" data-name="舘 逸志">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">舘 逸志</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">委員長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 11</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">調査企画金融委員会</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>委員長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>調査企画金融</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>03-3291-0361</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">tachi@thaikyo.or.jp</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">東京都千代田区神田神保町1-15</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 12 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative" data-name="桜井 正明">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">桜井 正明</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">代表</p>
+              <span class="inline-block bg-white border border-[#b2352b] text-[#b2352b] text-[10px] font-bold px-2.5 py-0.5 rounded-full mt-1.5">休眠会員</span>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 12</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">桜井コンサルティング</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>代表</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>教育労働・投資</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>03-5280-9911</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">sakurai@sakurai-consult.jp</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">東京都千代田区神田錦町3-2</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 13 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative" data-name="岡本 昌彦">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">岡本 昌彦</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">部長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 13</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">YMP株式会社 日本支社</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>部長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>工業・商務農業</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>03-3500-1122</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">okamoto@ymp.co.jp</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">東京都港区新橋2-1-1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 14 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative" data-name="江川 直樹">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">江川 直樹</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">顧問</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 14</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">元 在タイ日系商工会議所</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>顧問</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>TAT・バンコク支部</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-255-8855</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">egawa@jcc.or.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Wireless Road, Bangkok</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 15 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative" data-name="森田 佳奈">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">森田 佳奈</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">代表</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 15</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">株式会社Fam Lab.</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>代表</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>商務農業</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>03-6450-3344</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">morita@famlab.jp</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">東京都渋谷区恵比寿1-20</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 16 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative" data-name="田中 誠一">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">田中 誠一</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">副会頭</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 16</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">バンコク日本人商工会議所</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>副会頭</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>工業</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-255-8855</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">tanaka@jcc.or.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Wireless Road, Bangkok</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 17 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative" data-name="山本 裕子">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">山本 裕子</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">人事部長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 17</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">YKK（タイランド）</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>人事部長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>教育労働</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-264-0011</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">yamamoto@ykk.co.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Ratchadaphisek Road, Bangkok</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 18 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative" data-name="渡辺 健二">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">渡辺 健二</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">バンコク支店長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 18</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">三菱商事（タイ）</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>バンコク支店長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>調査企画金融</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-632-4100</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">watanabe@mitsubishicorp.com</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Nantawan Building, Rajdamri Road</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 19 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="伊藤 明子">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">伊藤 明子</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">一等書記官</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 19</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">日本大使館</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>一等書記官</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>教育労働・事務局</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-207-8500</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">ito@embassy-japan.or.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">177 Witthayu Road, Lumphini, Pathum Wan</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 20 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="鈴木 大輔">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">鈴木 大輔</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">代表取締役</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 20</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">JTB（タイ）</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>代表取締役</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>TAT</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-230-0100</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">suzuki@jtb.co.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Harindhorn Building, North Sathorn Road</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 21 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="小林 武">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">小林 武</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">支店長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 21</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">みずほ銀行バンコク支店</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>支店長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>調査企画金融</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-638-0000</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">kobayashi@mizuho-cb.com</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Sathorn Square, Bangkok</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 22 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="林 恵美">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">林 恵美</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">事務局次長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 22</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">在タイ日系商工会議所</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>事務局次長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>事務局</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-255-8855</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">hayashi@jcc.or.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Wireless Road, Bangkok</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 23 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="木村 正義">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">木村 正義</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">取締役</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 23</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">キヤノン（タイランド）</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>取締役</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>工業</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-344-9999</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">kimura@canon.co.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Sathorn Square Office Tower, Bangkok</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 24 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="井上 敦">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">井上 敦</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">総務部長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 24</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">帝人フロンティア（タイ）</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>総務部長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>投資</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-263-2000</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">inoue@teijin.co.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Exchange Tower, Sukhumvit Road</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 25 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="大場 治雄">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">大場 治雄</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">事務局次長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 25</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">JTBF事務局</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>事務局次長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>事務局</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>03-3291-0361</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">oba@jtbf.info</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">東京都千代田区神田神保町1-15</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 26 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="荒木 忠興">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">荒木 忠興</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">代表取締役</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 26</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">荒木産業</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>代表取締役</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>工業委員会</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>03-3800-1122</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">araki@araki-ind.co.jp</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">東京都大田区南蒲田1-1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 27 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="中津川 俊弘">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">中津川 俊弘</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">委員長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 27</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">工業技術委員会</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>委員長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>工業技術</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>03-5500-8833</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">nakatsugawa@jtbf.info</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">東京都千代田区丸の内2-4</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 28 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="岩波 寿行">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">岩波 寿行</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">理事</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 28</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">日タイ交流フォーラム</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>理事</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>広報委員会</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>03-3456-7890</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">iwanami@jtbf.info</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">東京都港区三田2-1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 29 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="大西 哲夫">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">大西 哲夫</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">代表取締役</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 29</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">大西通商</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>代表取締役</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>商務農業</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>06-6200-5544</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">onishi@onishi-tsusho.co.jp</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">大阪市中央区北浜3-1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 30 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="松本 智朗">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">松本 智朗</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">CEO</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 30</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">マツモト・アジア・ホールディングス</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>CEO</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>投資</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>03-6700-1100</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">matsumoto@matsumoto-asia.com</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">東京都中央区日本橋本町1-5</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 31 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="仙波 雅博">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">仙波 雅博</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">代表</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 31</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">仙波公認会計士事務所</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>代表</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>会計監事・商務農業</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>03-3234-9988</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">semba@semba-cpa.jp</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">東京都千代田区九段北1-3</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 32 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="山下 浩">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">山下 浩</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">編集長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 32</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">メディア・タイランド</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>編集長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>広報委員会</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-664-3322</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">yamashita@media-thai.com</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Sukhumvit Soi 21, Bangkok</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 33 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="高橋 亮介">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">高橋 亮介</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">幹事</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 33</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">タイ国日系IT協議会</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>幹事</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>広報委員会</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-712-9900</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">takahashi@it-thai.org</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Thonglor Soi 10, Bangkok</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 34 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="長谷川 健">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">長谷川 健</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">理事</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 34</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">バンコク日本人学校</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>理事</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>教育労働</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-314-7795</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">hasegawa@bkk-nihonjinkai.com</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Rama 9 Road, Huaykwang, Bangkok</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 35 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="森下 裕子">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">森下 裕子</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">マネージングディレクター</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 35</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">HRソリューションズ・タイ</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>マネージングディレクター</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>教育労働</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-652-1133</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">morishita@hr-thai.com</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Ploenchit Center, Sukhumvit Road</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 36 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="石井 宏">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">石井 宏</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">所長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 36</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">日本タイ研修センター</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>所長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>教育労働</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>03-3490-2211</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">ishii@thai-training.or.jp</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">東京都品川区西五反田2-8</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 37 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="鈴木 健太郎">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">鈴木 健太郎</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">代表</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 37</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">サイアム・アグリ・トレード</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>代表</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>商務農業</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-234-5678</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">suzuki.k@siam-agri.co.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Silom Complex, Silom Road, Bangkok</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 38 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="山田 浩二">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">山田 浩二</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">支部長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 38</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">TAT・バンコク支部</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>支部長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>TAT・バンコク支部</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-250-5500</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">yamada@tat-bkk.org</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">New Phetchaburi Road, Makkasan</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 39 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="小林 洋平">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">小林 洋平</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">副支店長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 39</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">三井住友銀行 バンコク支店</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>副支店長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>調査企画金融</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-353-8000</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">kobayashi.y@smbc.co.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Q.House Lumpini, South Sathorn Road</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 40 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="藤田 雅彦">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">藤田 雅彦</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">シニアコンサルタント</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 40</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">野村総合研究所タイ</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>シニアコンサルタント</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>調査企画金融</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-632-3000</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">fujita@nri.co.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">CRC Tower, All Seasons Place, Wireless Road</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 41 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="佐々木 弘">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">佐々木 弘</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">顧問</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 41</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">バンコク銀行</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>顧問</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>調査企画金融</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-231-4333</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">sasaki.h@bbl.co.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">333 Silom Road, Bangkok</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 42 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="坂本 龍一">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">坂本 龍一</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">代表</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 42</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">タイ国物流コンサルティング</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>代表</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>工業委員会</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-711-2233</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">sakamoto@thai-logi.com</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Bangna, Samutprakarn</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 43 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="前田 哲夫">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">前田 哲夫</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">製造本部長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 43</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">デンソー（タイランド）</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>製造本部長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>工業委員会</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-315-9500</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">maeda@denso.co.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Amata City Chonburi, Chonburi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 44 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="岡田 晋太郎">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">岡田 晋太郎</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">事務局長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 44</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">タイ日経済交流機構</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>事務局長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>事務局</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>03-3580-1122</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">okada@tjea.or.jp</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">東京都港区赤坂1-1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 45 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="小川 浩平">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">小川 浩平</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">代表取締役</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 45</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">小川商事（タイランド）</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>代表取締役</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>商務農業</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-238-1122</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">ogawa@ogawa-thai.com</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Surawong Road, Bangrak, Bangkok</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 46 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="近藤 健介">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">近藤 健介</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">取締役</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 46</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">タイ・ホンダ・マニュファクチュアリング</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>取締役</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>工業委員会</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-326-0641</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">kondo@thaihonda.co.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Ladkrabang Industrial Estate, Bangkok</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 47 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="橋本 昌之">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">橋本 昌之</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">副社長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 47</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">味の素（タイランド）</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>副社長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>商務農業</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-247-7000</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">hashimoto@ajinomoto.co.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Si Ayutthaya Road, Ratchathewi, Bangkok</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 48 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="池田 勇気">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">池田 勇気</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">支店長</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 48</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">双日（タイランド）</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>支店長</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>投資</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-236-0300</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">ikeda@sojitz.co.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Abdulrahim Place, Rama IV Road, Bangkok</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 49 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="藤原 健二">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">藤原 健二</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">常務執行役員</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 49</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">クボタ（タイランド）</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>常務執行役員</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>商務農業</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-909-0300</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">fujiwara@kubota.co.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Navanakorn Industrial Estate, Pathumthani</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 50 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="三浦 翔平">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">三浦 翔平</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">ゼネラルマネージャー</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 50</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">タイ国三菱電機</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>ゼネラルマネージャー</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>工業委員会</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-642-6000</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">miura@mitsubishi-electric.co.th</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Sathorn City Tower, Sathorn Road</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 51 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="竹内 敬三">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">竹内 敬三</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">代表弁護士</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 51</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">竹内法律会計事務所（タイ）</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>代表弁護士</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>調査企画金融</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-653-8899</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">takeuchi@takeuchi-law.com</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Interchange 21, Sukhumvit Road</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 52 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="中島 直樹">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">中島 直樹</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">理事</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 52</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">タイ国日系航空コンソーシアム</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>理事</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>TAT</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>02-134-2200</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">nakajima@jal-ana-thai.org</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">Suvarnabhumi Airport Office, Samutprakarn</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 53 -->
+        <div class="admin-card-row bg-white rounded-[8px] p-5 border border-gray-200/90 text-xs relative hidden extra-member-card" data-name="西村 俊介">
+          <div class="flex justify-between items-start border-b border-gray-100 pb-3 mb-3">
+            <div>
+              <div class="flex items-center flex-wrap">
+                <h3 class="font-bold text-[16px] text-[#1e1c25]">西村 俊介</h3>
+              </div>
+              <p class="text-[12px] text-gray-400 mt-0.5">代表理事</p>
+            </div>
+            <span class="bg-gray-100 text-gray-500 text-[11px] font-medium px-2 py-0.5 rounded shrink-0">No. 53</span>
+          </div>
+          <div class="space-y-1.5 text-[12px] text-[#262626]">
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">駐在時</span>
+              <span class="font-medium">日泰ビジネスアライアンス</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">現在</span>
+              <span>代表理事</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">委員会</span>
+              <span>投資</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">TEL</span>
+              <span>03-5412-3344</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">MAIL</span>
+              <span class="break-all">nishimura@jtba.jp</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gray-400 shrink-0 w-12">住所</span>
+              <span class="leading-relaxed">東京都港区南青山3-1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center pt-4">
+        <button id="toggle-all-members-btn" type="button" onclick="toggleShowAllMembers()"
+          class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border-2 border-[#3b4183] bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white font-bold text-sm shadow-sm transition-all duration-200 cursor-pointer">
+          <span id="toggle-btn-text">すべて見る（全53名を表示）</span>
+          <svg id="toggle-btn-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ──────────────────────────────────────────────
+         SECTION 3: 委員会組織 (Committees Table)
+    ─────────────────────────────────────────────── -->
+    <div class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="bg-[#2e3170] w-[3px] h-5 rounded-[4px]"></div>
+          <h2 class="font-bold text-[20px] text-[#3b4183]">委員会組織</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="admin-org-edit.html?tab=committees"
+            class="bg-[#2e3170] hover:bg-[#25285c] text-white text-xs font-bold px-4 py-2 rounded-[4px] shadow-xs inline-flex items-center gap-1 transition-colors cursor-pointer">
+            <span>+ 会員を新規登録</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Committee Table Card -->
+      <div class="bg-white rounded-[10px] overflow-hidden border border-gray-200/90 shadow-xs px-2">
+        <table class="w-full text-xs text-left">
+          <thead class="bg-white border-b border-gray-200 text-gray-500 font-medium">
+            <tr>
+              <th class="px-5 py-3.5 w-[220px] whitespace-nowrap">委員会組織</th>
+              <th class="px-5 py-3.5 whitespace-nowrap" style="min-width: 170px;">委員長</th>
+              <th class="px-5 py-3.5">委員</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100 text-gray-700">
+            <tr class="hover:bg-gray-50/50">
+              <td class="px-5 py-4 font-bold text-[#1e1c25] align-top">
+                教育労働委員会
+                <span class="block text-[11px] text-gray-400 font-normal mt-0.5">7名</span>
+              </td>
+              <td class="px-5 py-4 font-medium text-[#1e1c25] align-top whitespace-nowrap">野澤 俊夫</td>
+              <td class="px-5 py-4 leading-relaxed text-gray-700 align-top">岡本正和、櫻井宏明、室伏雄翔、富岡裕、江川暁夫、村上誠</td>
+            </tr>
+            <tr class="hover:bg-gray-50/50">
+              <td class="px-5 py-4 font-bold text-[#1e1c25] align-top">
+                工業委員会
+                <span class="block text-[11px] text-gray-400 font-normal mt-0.5">10名</span>
+              </td>
+              <td class="px-5 py-4 font-medium text-[#1e1c25] align-top whitespace-nowrap">長谷川 亨</td>
+              <td class="px-5 py-4 leading-relaxed text-gray-700 align-top">安岡健、立石譲二、野澤俊夫、長谷部雅明、秋山淳二、信藤博之、室伏雄翔、村上誠、小原知実</td>
+            </tr>
+            <tr class="hover:bg-gray-50/50">
+              <td class="px-5 py-4 font-bold text-[#1e1c25] align-top">
+                調査企画金融委員会
+                <span class="block text-[11px] text-gray-400 font-normal mt-0.5">17名</span>
+              </td>
+              <td class="px-5 py-4 font-medium text-[#1e1c25] align-top whitespace-nowrap">櫻井 宏明</td>
+              <td class="px-5 py-4 leading-relaxed text-gray-700 align-top">竹岡倫示、酒本検世、和田隆志、原野圭司、斎藤博之、信藤博之、今城彰、高島大浩、大参裕平、山本貢、小篠春彦、佐藤誠治、中山信夫、米田敬智、頃末広義、江川暁夫</td>
+            </tr>
+            <tr class="hover:bg-gray-50/50">
+              <td class="px-5 py-4 font-bold text-[#1e1c25] align-top">
+                商務農業委員会
+                <span class="block text-[11px] text-gray-400 font-normal mt-0.5">4名</span>
+              </td>
+              <td class="px-5 py-4 font-medium text-[#1e1c25] align-top whitespace-nowrap">加藤 丈雄</td>
+              <td class="px-5 py-4 leading-relaxed text-gray-700 align-top">今城彰、成田利樹、和田泰彦</td>
+            </tr>
+            <tr class="hover:bg-gray-50/50">
+              <td class="px-5 py-4 font-bold text-[#1e1c25] align-top">
+                投資委員会<br />（対タイ,対日）
+                <span class="block text-[11px] text-gray-400 font-normal mt-0.5">4名</span>
+              </td>
+              <td class="px-5 py-4 font-medium text-[#1e1c25] align-top whitespace-nowrap">安岡 健</td>
+              <td class="px-5 py-4 leading-relaxed text-gray-700 align-top">西村裕夫、布施隆史、内村治</td>
+            </tr>
+            <tr class="hover:bg-gray-50/50">
+              <td class="px-5 py-4 font-bold text-[#1e1c25] align-top">
+                バンコク支部
+                <span class="block text-[11px] text-gray-400 font-normal mt-0.5">1名</span>
+              </td>
+              <td class="px-5 py-4 font-medium text-[#1e1c25] align-top whitespace-nowrap">岡本 正和</td>
+              <td class="px-5 py-4 leading-relaxed text-gray-700 align-top"></td>
+            </tr>
+            <tr class="hover:bg-gray-50/50">
+              <td class="px-5 py-4 font-bold text-[#1e1c25] align-top">
+                TAT委員会
+                <span class="block text-[11px] text-gray-400 font-normal mt-0.5">9名</span>
+              </td>
+              <td class="px-5 py-4 font-medium text-[#1e1c25] align-top whitespace-nowrap">大脇 正人</td>
+              <td class="px-5 py-4 leading-relaxed text-gray-700 align-top">舘逸志、米田敬智、岡本正和、小橋新一郎、高栄貴史、加藤丈雄、野澤俊夫、室伏雄翔</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════
+     6. FOOTER
+════════════════════════════════════════════════════ -->
+<footer class="bg-jtbf-navy text-white mt-auto">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-9 flex flex-col md:flex-row justify-between items-start gap-8">
+    <div class="space-y-1.5 text-white/95">
+      <p class="font-noto font-bold text-[16px] text-white">日タイ・ビジネスフォーラム 事務局</p>
+      <p class="font-noto text-[14px] sm:text-[15px] leading-relaxed">
+        〒101-0051 東京都千代田区神田神保町1-15 内山ビル4階（日本タイ協会気付）
+      </p>
+      <p class="font-noto text-[14px] sm:text-[15px]">
+        事務局長 野澤 俊夫　E-mail: <a href="mailto:jtbfjimukyoku@gmail.com" class="hover:underline">jtbfjimukyoku@gmail.com</a>
+      </p>
+      <p class="font-noto text-[12px] text-white/70 pt-2">
+        Copyright © Since 2005 Japan-Thailand Business Forum. All Rights Reserved.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-[14px] font-noto">
+      <a href="../info/privacy.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">個人情報の取扱い</a>
+      <a href="../info/help.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">サイトのご利用方法</a>
+      <a href="../message/message-compose.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">お問い合わせ</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top button -->
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+  class="fixed bottom-6 right-6 z-40 bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white border-2 border-jtbf-navy px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-noto font-bold text-[13px] sm:text-[14px] transition-all duration-300 opacity-0 translate-y-4 pointer-events-none focus:outline-none focus:ring-2 focus:ring-jtbf-royal cursor-pointer"
+  aria-label="ページの一番上へ戻る">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+  </svg>
+  <span>ページ上部へ</span>
+</button>
+
+<!-- ═══════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════ -->
+<script>
+  /* ── Font Size Switcher ─── */
+  function setFontSize(size) {
+    document.body.classList.remove('fs-normal', 'fs-large', 'fs-xlarge');
+    document.body.classList.add('fs-' + size);
+    localStorage.setItem('jtbf-font-size', size);
+
+    ['normal', 'large', 'xlarge'].forEach(s => {
+      const btn = document.getElementById('fs-' + s);
+      if (!btn) return;
+      if (s === size) {
+        btn.classList.add('bg-white', 'text-[#2f3270]');
+        btn.classList.remove('text-white');
+      } else {
+        btn.classList.remove('bg-white', 'text-[#2f3270]');
+        btn.classList.add('text-white');
+      }
+    });
+  }
+
+  /* ── Logout ─── */
+  function doLogout() {
+    sessionStorage.removeItem('jtbf-logged-in');
+    sessionStorage.removeItem('jtbf-admin-logged-in');
+    sessionStorage.removeItem('jtbf-user');
+    window.location.href = '../index.html';
+  }
+
+  /* ── Member Search in Cards ─── */
+  
+  /* ── Toggle Show All Members ─── */
+  function toggleShowAllMembers() {
+    const extraCards = document.querySelectorAll('.extra-member-card');
+    const btnText = document.getElementById('toggle-btn-text');
+    const chevron = document.getElementById('toggle-btn-chevron');
+    if (!extraCards.length) return;
+    
+    const isShowing = !extraCards[0].classList.contains('hidden');
+    if (isShowing) {
+      extraCards.forEach(c => c.classList.add('hidden'));
+      btnText.textContent = 'すべて見る（全53名を表示）';
+      chevron.style.transform = 'rotate(0deg)';
+    } else {
+      extraCards.forEach(c => c.classList.remove('hidden'));
+      btnText.textContent = '一部を折りたたむ（9名表示に戻す）';
+      chevron.style.transform = 'rotate(180deg)';
+    }
+  }
+
+  function filterMemberCards() {
+    const q = document.getElementById('member-filter-input').value.toLowerCase().trim();
+    const cards = document.querySelectorAll('#member-cards-grid > div');
+    cards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      if (!q || text.includes(q)) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  /* ── Admin Edit Member ─── */
+  function editMember(name) {
+    window.location.href = 'admin-org-edit.html?tab=officers&category=' + encodeURIComponent('顧問') + '&name=' + encodeURIComponent(name);
+  }
+
+  function openAddMemberModal() {
+    window.location.href = 'admin-org-edit.html?tab=officers&category=' + encodeURIComponent('顧問');
+  }
+
+  function openAddOfficerModal() {
+    window.location.href = 'admin-org-edit.html?tab=officers&category=' + encodeURIComponent('役員');
+  }
+
+  /* ── Back to Top ─── */
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('back-to-top');
+    if (!btn) return;
+    if (window.scrollY > 300) {
+      btn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      btn.classList.add('opacity-100', 'translate-y-0');
+    } else {
+      btn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      btn.classList.remove('opacity-100', 'translate-y-0');
+    }
+  });
+
+  /* ── Init ─── */
+  (function init() {
+    const savedSize = localStorage.getItem('jtbf-font-size') || 'normal';
+    setFontSize(savedSize);
+  })();
+</script>
+  <script src="../js/polish.js"></script>
+</body>
+</html>
+
+
+

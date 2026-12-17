@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>事務局管理トップ ─ 日タイ・ビジネスフォーラム</title>
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Noto Sans JP', sans-serif; background: #ffffff; color: #1e1c25; }
+
+    /* Font size controls */
+    body.fs-normal  { font-size: 15px; }
+    body.fs-large   { font-size: 17px; }
+    body.fs-xlarge  { font-size: 20px; }
+
+    /* Action Card Hover (Senior-friendly, calm 300ms) */
+    .action-card {
+      transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+      border: 1px solid #d2d5da;
+    }
+    .action-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(46, 49, 112, 0.08);
+      border-color: #3b4183;
+    }
+
+    /* Action link button */
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #243a7c;
+      border: 1.5px solid #243a7c;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: #ffffff;
+      transition: all 250ms ease;
+    }
+    .action-btn:hover { background: #243a7c; border-color: #243a7c; color: #ffffff;
+    }
+
+    /* Back-to-top */
+    #back-top {
+      position: fixed; bottom: 28px; right: 24px; width: 44px; height: 44px;
+      background: #2e3170; color: #fff; border-radius: 50%; display: none;
+      align-items: center; justify-content: center; cursor: pointer;
+      font-size: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.18);
+      transition: opacity 300ms ease; z-index: 40;
+    }
+  </style>
+</head>
+<body class="fs-normal min-h-screen flex flex-col">
+
+<!-- ═══════════════════════════════════════════════════
+     1. TOP BAR
+════════════════════════════════════════════════════ -->
+<div class="bg-[#2f3270] text-white flex items-center px-6 h-[54px] text-sm">
+  <div class="max-w-[1280px] w-full mx-auto flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <span class="text-white text-sm">文字サイズ</span>
+      <button onclick="setFontSize('normal')" id="fs-normal"
+        class="h-9 px-3.5 rounded bg-white text-[#2f3270] font-bold text-sm border-2 border-white transition-colors duration-200">
+        標準
+      </button>
+      <button onclick="setFontSize('large')" id="fs-large"
+        class="h-9 px-3 rounded text-white font-bold text-sm border-2 border-white hover:bg-white/10 transition-colors duration-200">
+        大
+      </button>
+      <button onclick="setFontSize('xlarge')" id="fs-xlarge"
+        class="h-9 px-3.5 rounded text-white font-bold text-sm border-2 border-white hover:bg-white/10 transition-colors duration-200">
+        特大
+      </button>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href="../index.html" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+        <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+        <span class="text-[15.8px] font-medium underline">EN</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     2. LOGIN BAR
+════════════════════════════════════════════════════ -->
+<div class="bg-[#fbf4f3] border-b border-[#eed9d6] h-[55px] flex items-center px-6">
+  <div class="max-w-[1280px] w-full mx-auto flex items-center justify-between text-[15px] sm:text-[16px] text-[#262626]">
+    <div class="flex items-center gap-1.5 flex-wrap">
+      <span>会員ページ　ログイン中：</span>
+      <strong class="font-bold">野澤 俊夫 様</strong>
+      <span class="text-gray-600">（事務局・教育労働委員会）</span>
+      <span class="bg-[#2f3270] text-white text-[11px] font-bold px-2 py-0.5 rounded ml-2">管理者認証済</span>
+    </div>
+    <button onclick="doLogout()"
+      class="bg-white hover:bg-[#b2352b] hover:text-white text-[#b2352b] font-bold text-[14px] sm:text-[15px] px-3.5 py-1.5 rounded-lg border-2 border-[#b2352b] transition-colors duration-200 shadow-xs">
+      ログアウト
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     3. HEADER
+════════════════════════════════════════════════════ -->
+<header class="bg-white border-b-[3px] border-[#3b4183] py-4 px-6">
+  <div class="max-w-[1280px] w-full mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <!-- Logo & Title -->
+    <a href="../index.html" class="flex items-center gap-3.5 text-inherit no-underline">
+      <img src="../assets/logo.png" alt="JTBF Logo" class="w-[58px] h-[58px] object-contain flex-shrink-0" />
+      <div>
+        <div class="font-mincho font-bold text-[22px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px]">
+          日タイ・ビジネスフォーラム
+        </div>
+        <div class="text-[13px] sm:text-[14px] text-[#514e5e] tracking-[1.97px] font-normal">
+          JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+        </div>
+      </div>
+    </a>
+
+    <!-- Top Navigation Buttons -->
+    <div class="flex items-center gap-3">
+      <a href="../message/message-compose.html"
+        class="border-2 border-[#3b4183] text-[#3b4183] hover:bg-[#3b4183] hover:text-white font-bold text-[15.8px] h-[46px] px-4 rounded flex items-center gap-2 transition-colors duration-200">
+        <img src="../assets/mail.png" alt="Mail" class="w-[22px] h-[22px] object-contain" />
+        <span>メッセージ送信</span>
+      </a>
+      <a href="../index.html"
+        class="border-2 border-[#3b4183] text-[#3b4183] hover:bg-[#3b4183] hover:text-white font-bold text-[15.8px] h-[46px] px-4 rounded flex items-center justify-center transition-colors duration-200">
+        ホームページ･トップ
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════
+     4. MAIN CONTENT
+════════════════════════════════════════════════════ -->
+<main class="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-8">
+
+  <!-- Big Grey Canvas Container (Figma node 1712:6870 / Vector rx=24 fill=#F5F5F5) -->
+  <div class="w-full bg-[#f5f5f5] border border-gray-200/90 rounded-[24px] p-6 sm:p-10 lg:p-12 shadow-sm space-y-6">
+
+    <!-- Title Area inside grey panel -->
+    <div class="space-y-1.5">
+      <div class="flex items-center gap-3">
+        <div class="bg-[#2e3170] w-[3.5px] h-[34px] rounded-[6px]"></div>
+        <h1 class="font-serif font-semibold text-[27px] text-[#3b4183] tracking-[1.62px]">
+          事務局管理トップ
+        </h1>
+      </div>
+      <p class="text-xs text-[#777] pl-4">
+        最終ログイン：2026/08/28 09:12　／　このページは事務局権限をお持ちの方のみに表示されます。
+      </p>
+    </div>
+
+    <!-- Layout: Left (Actions) + Right (Sidebar) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- ─────────────────────────── LEFT: ACTIONS (8 cols) ─── -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- Section Title -->
+        <div class="flex items-center gap-2.5">
+          <div class="bg-[#b02a2a] w-[3.5px] h-5 rounded-[6px]"></div>
+          <h2 class="font-bold text-[18px] text-[#333]">よく使う操作</h2>
+        </div>
+
+        <!-- 2x2 Action Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <!-- Card 1: 会員を追加する -->
+          <div class="action-card bg-white rounded-lg p-5 flex flex-col justify-between shadow-xs min-h-[190px]">
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-[34px] h-[34px] rounded-full bg-[#243a7c] flex items-center justify-center flex-shrink-0">
+                  <img src="../assets/icon-admin-user.svg" alt="" class="w-[22px] h-[22px]" />
+                </div>
+                <h3 class="font-bold text-[16px] text-[#3b4183]">会員を追加する</h3>
+              </div>
+              <p class="text-xs text-[#777] leading-relaxed mb-4">
+                氏名・会社・委員会などの会員情報を登録し、ログイン情報を発行します。
+              </p>
+            </div>
+            <div>
+              <a href="admin-card.html" class="action-btn">
+                <span>会員登録フォームへ</span>
+                <img src="../assets/icon-arrow-blue.svg" alt="" class="w-3 h-3" />
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 2: リレーエッセイを配信する -->
+          <div class="action-card bg-white rounded-lg p-5 flex flex-col justify-between shadow-xs min-h-[190px]">
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-[34px] h-[34px] rounded-full bg-[#243a7c] flex items-center justify-center flex-shrink-0">
+                  <img src="../assets/icon-admin-mail.svg" alt="" class="w-[22px] h-[22px]" />
+                </div>
+                <h3 class="font-bold text-[16px] text-[#3b4183]">リレーエッセイを配信する</h3>
+              </div>
+              <p class="text-xs text-[#777] leading-relaxed mb-4">
+                第46回の原稿を登録し、配信日と送信元を指定して予約します。
+              </p>
+            </div>
+            <div>
+              <a href="admin-relay-essay.html" class="action-btn">
+                <span>投稿フォームへ</span>
+                <img src="../assets/icon-arrow-blue.svg" alt="" class="w-3 h-3" />
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 3: ブロックをアップロードする -->
+          <div class="action-card bg-white rounded-lg p-5 flex flex-col justify-between shadow-xs min-h-[190px]">
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-[34px] h-[34px] rounded-full bg-[#243a7c] flex items-center justify-center flex-shrink-0">
+                  <img src="../assets/icon-admin-page.svg" alt="" class="w-[22px] h-[22px]" />
+                </div>
+                <h3 class="font-bold text-[16px] text-[#3b4183]">ブロックをアップロードする</h3>
+              </div>
+              <p class="text-xs text-[#777] leading-relaxed mb-4">
+                公開・会員ページに追加する本文ブロックを登録します。
+              </p>
+            </div>
+            <div>
+              <a href="admin-edit.html" class="action-btn">
+                <span>ブロックのアップロードへ</span>
+                <img src="../assets/icon-arrow-blue.svg" alt="" class="w-3 h-3" />
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 4: 画像のアップロード -->
+          <div class="action-card bg-white rounded-lg p-5 flex flex-col justify-between shadow-xs min-h-[190px]">
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-[34px] h-[34px] rounded-full bg-[#243a7c] flex items-center justify-center flex-shrink-0">
+                  <img src="../assets/icon-admin-image.svg" alt="" class="w-[22px] h-[22px]" />
+                </div>
+                <h3 class="font-bold text-[16px] text-[#3b4183]">画像のアップロード</h3>
+              </div>
+              <p class="text-xs text-[#777] leading-relaxed mb-4">
+                トップページのスライドギャラリーに掲載する画像を1枚登録します。
+              </p>
+            </div>
+            <div>
+              <a href="admin-gallery.html" class="action-btn">
+                <span>画像のアップロードへ</span>
+                <img src="../assets/icon-arrow-blue.svg" alt="" class="w-3 h-3" />
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ─────────────────────────── RIGHT: SIDEBAR (4 cols) ─── -->
+      <div class="lg:col-span-4 space-y-6">
+
+        <!-- Monthly Stats Card -->
+        <div class="bg-white border border-[#d2d5da] rounded-lg p-5 shadow-xs">
+          <div class="flex items-center gap-2.5 mb-4 pb-2 border-b border-gray-100">
+            <div class="bg-[#2e3170] w-[3px] h-4 rounded-[4px]"></div>
+            <h3 class="font-bold text-[16px] text-[#3b4183]">2026年11月</h3>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div class="flex justify-between items-center py-1">
+              <span class="text-[#333]">会員数</span>
+              <span class="font-bold text-[13px] text-[#333]">53 名</span>
+            </div>
+            <div class="border-t border-gray-100"></div>
+            <div class="flex justify-between items-center py-1">
+              <span class="text-[#333]">今月の投稿</span>
+              <span class="font-bold text-[13px] text-[#333]">7 件</span>
+            </div>
+            <div class="border-t border-gray-100"></div>
+            <div class="flex justify-between items-center py-1">
+              <span class="text-[#333]">配信済エッセイ</span>
+              <span class="font-bold text-[13px] text-[#333]">45 回</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Office Menu Card -->
+        <div class="bg-white border border-[#d2d5da] rounded-lg p-5 shadow-xs">
+          <div class="flex items-center gap-2.5 mb-4 pb-2 border-b border-gray-100">
+            <div class="bg-[#2e3170] w-[3px] h-4 rounded-[4px]"></div>
+            <h3 class="font-bold text-[16px] text-[#3b4183]">事務局メニュー</h3>
+          </div>
+          <ul class="space-y-2.5 text-xs">
+            <li>
+              <a href="admin-roster.html"
+                class="flex items-center gap-2 text-[#3b4183] hover:text-white font-medium p-1.5 rounded hover:bg-[#3b4183] transition-colors">
+                <img src="../assets/icon-list-dot.svg" alt="" class="w-2 h-2 flex-shrink-0" />
+                <span>会員名簿・編集</span>
+              </a>
+            </li>
+            <li class="border-t border-gray-100 pt-2">
+              <a href="admin-members.html"
+                class="flex items-center gap-2 text-[#3b4183] hover:text-white font-medium p-1.5 rounded hover:bg-[#3b4183] transition-colors">
+                <img src="../assets/icon-list-dot.svg" alt="" class="w-2 h-2 flex-shrink-0" />
+                <span>委員会・支部（コミュニティ）</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════
+     5. FOOTER
+════════════════════════════════════════════════════ -->
+<footer class="bg-[#2e3170] text-white mt-auto h-[86px] flex items-center px-6">
+  <div class="max-w-[1280px] w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]">
+    <div>
+      <p class="font-bold text-white leading-[20.9px]">日タイ・ビジネスフォーラム事務局</p>
+      <p class="text-[#d6d8ec] leading-[20.9px]">受付：平日 10:00〜17:00　事務局長 野澤 俊夫</p>
+    </div>
+    <div>
+      <a href="../info/rules.html" class="text-[#d6d8ec] hover:text-white underline transition-colors">
+        個人情報の扱い　／　サイトのご利用について
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════
+     MODAL: 会員を追加する (Add Member)
+════════════════════════════════════════════════════ -->
+<div id="add-member-modal" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50 hidden" onclick="closeAddMemberModal(event)">
+  <div class="bg-white rounded-xl shadow-2xl w-full max-w-md mx-4 overflow-hidden" onclick="event.stopPropagation()">
+    <div class="bg-jtbf-navy text-white px-6 py-4 flex items-center justify-between">
+      <h2 class="font-serif font-bold text-lg">新規会員の登録</h2>
+      <button onclick="document.getElementById('add-member-modal').classList.add('hidden')" class="text-white/70 hover:text-white text-xl">✕</button>
+    </div>
+    <form onsubmit="submitNewMember(event)" class="p-6 space-y-4 text-sm">
+      <div>
+        <label class="block text-xs font-bold text-gray-600 mb-1">会員ID</label>
+        <input type="text" id="new-member-id" placeholder="jtbf-example" required class="w-full px-3 py-2 border border-gray-200 rounded-md focus:outline-none focus:border-jtbf-navy font-mono text-xs" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-gray-600 mb-1">氏名</label>
+        <input type="text" id="new-member-name" placeholder="山田 太郎" required class="w-full px-3 py-2 border border-gray-200 rounded-md focus:outline-none focus:border-jtbf-navy" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-gray-600 mb-1">会社名</label>
+        <input type="text" id="new-member-company" placeholder="株式会社〇〇" required class="w-full px-3 py-2 border border-gray-200 rounded-md focus:outline-none focus:border-jtbf-navy" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-gray-600 mb-1">役職</label>
+        <input type="text" id="new-member-role" placeholder="支店長 / 代表" class="w-full px-3 py-2 border border-gray-200 rounded-md focus:outline-none focus:border-jtbf-navy" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-gray-600 mb-1">所属委員会</label>
+        <select id="new-member-committee" class="w-full px-3 py-2 border border-gray-200 rounded-md bg-white focus:outline-none focus:border-jtbf-navy">
+          <option>工業・バンコク支部</option>
+          <option>教育労働・事務局</option>
+          <option>調査企画金融</option>
+          <option>教育労働・投資</option>
+          <option>TAT・バンコク支部</option>
+          <option>商務農業</option>
+        </select>
+      </div>
+      <div class="pt-2 flex justify-end gap-3 border-t border-gray-100">
+        <button type="button" onclick="document.getElementById('add-member-modal').classList.add('hidden')"
+          class="px-4 py-2 border border-gray-300 rounded-md text-gray-600 hover:bg-gray-50">
+          キャンセル
+        </button>
+        <button type="submit"
+          class="px-5 py-2 bg-jtbf-navy text-white rounded-md font-bold hover:bg-jtbf-royal transition-colors">
+          登録する
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     MODAL: 画像のアップロード (Image Upload)
+════════════════════════════════════════════════════ -->
+<div id="image-upload-modal" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50 hidden" onclick="closeImageUploadModal(event)">
+  <div class="bg-white rounded-xl shadow-2xl w-full max-w-md mx-4 overflow-hidden" onclick="event.stopPropagation()">
+    <div class="bg-jtbf-navy text-white px-6 py-4 flex items-center justify-between">
+      <h2 class="font-serif font-bold text-lg">スライドギャラリー画像のアップロード</h2>
+      <button onclick="document.getElementById('image-upload-modal').classList.add('hidden')" class="text-white/70 hover:text-white text-xl">✕</button>
+    </div>
+    <div class="p-6 space-y-4 text-sm">
+      <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-jtbf-navy transition-colors cursor-pointer" onclick="document.getElementById('slide-file-input').click()">
+        <img src="../assets/icon-upload.svg" alt="" class="w-10 h-10 mx-auto mb-2 opacity-60" />
+        <p class="font-bold text-gray-700 mb-1">クリックして画像を選択</p>
+        <p class="text-xs text-gray-500">JPG, PNG, WebP (最大 5MB)</p>
+        <input type="file" id="slide-file-input" class="hidden" accept="image/*" onchange="previewUploadImage(this)" />
+      </div>
+      <div id="image-preview-container" class="hidden">
+        <p class="text-xs font-bold text-gray-600 mb-1">選択した画像：</p>
+        <img id="image-preview" src="" alt="プレビュー" class="w-full h-40 object-cover rounded border border-gray-200" />
+      </div>
+      <div class="pt-2 flex justify-end gap-3 border-t border-gray-100">
+        <button type="button" onclick="document.getElementById('image-upload-modal').classList.add('hidden')"
+          class="px-4 py-2 border border-gray-300 rounded-md text-gray-600 hover:bg-gray-50">
+          キャンセル
+        </button>
+        <button type="button" onclick="saveUploadedImage()"
+          class="px-5 py-2 bg-jtbf-navy text-white rounded-md font-bold hover:bg-jtbf-royal transition-colors">
+          アップロード完了
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Back to top button -->
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+  class="fixed bottom-6 right-6 z-40 bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white border-2 border-jtbf-navy px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-noto font-bold text-[13px] sm:text-[14px] transition-all duration-300 opacity-0 translate-y-4 pointer-events-none focus:outline-none focus:ring-2 focus:ring-jtbf-royal cursor-pointer"
+  aria-label="ページの一番上へ戻る">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+  </svg>
+  <span>ページ上部へ</span>
+</button>
+
+<!-- ═══════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════ -->
+<script>
+  /* ── Font Size Switcher (Consistent with all JTBF pages) ─── */
+  function setFontSize(size) {
+    document.body.classList.remove('fs-normal', 'fs-large', 'fs-xlarge');
+    document.body.classList.add('fs-' + size);
+    localStorage.setItem('jtbf-font-size', size);
+
+    ['normal', 'large', 'xlarge'].forEach(s => {
+      const btn = document.getElementById('fs-' + s);
+      if (!btn) return;
+      if (s === size) {
+        btn.classList.add('bg-white', 'text-[#2f3270]');
+        btn.classList.remove('text-white');
+      } else {
+        btn.classList.remove('bg-white', 'text-[#2f3270]');
+        btn.classList.add('text-white');
+      }
+    });
+  }
+
+  /* ── Logout ─── */
+  function doLogout() {
+    sessionStorage.removeItem('jtbf-logged-in');
+    sessionStorage.removeItem('jtbf-user');
+    window.location.href = '../index.html';
+  }
+
+  /* ── Add Member Modal ─── */
+  function openAddMemberModal() {
+    document.getElementById('add-member-modal').classList.remove('hidden');
+  }
+  function closeAddMemberModal(e) {
+    if (e.target === document.getElementById('add-member-modal')) {
+      document.getElementById('add-member-modal').classList.add('hidden');
+    }
+  }
+  function submitNewMember(e) {
+    e.preventDefault();
+    const name = document.getElementById('new-member-name').value;
+    alert(`会員「${name}」の登録が完了しました。会員名簿へ遷移します。`);
+    document.getElementById('add-member-modal').classList.add('hidden');
+    window.location.href = 'admin-members.html';
+  }
+
+  /* ── Image Upload Modal ─── */
+  function openImageUploadModal() {
+    document.getElementById('image-upload-modal').classList.remove('hidden');
+  }
+  function closeImageUploadModal(e) {
+    if (e.target === document.getElementById('image-upload-modal')) {
+      document.getElementById('image-upload-modal').classList.add('hidden');
+    }
+  }
+  function previewUploadImage(input) {
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('image-preview').src = e.target.result;
+        document.getElementById('image-preview-container').classList.remove('hidden');
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+  function saveUploadedImage() {
+    alert('画像をアップロードしました。トップページのスライドギャラリーに反映されます。');
+    document.getElementById('image-upload-modal').classList.add('hidden');
+  }
+
+  /* ── Back to Top ─── */
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('back-to-top');
+    if (!btn) return;
+    if (window.scrollY > 300) {
+      btn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      btn.classList.add('opacity-100', 'translate-y-0');
+    } else {
+      btn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      btn.classList.remove('opacity-100', 'translate-y-0');
+    }
+  });
+
+  /* ── Init ─── */
+  (function init() {
+    const savedSize = localStorage.getItem('jtbf-font-size') || 'normal';
+    setFontSize(savedSize);
+  })();
+</script>
+  <script src="../js/polish.js"></script>
+</body>
+</html>
+
+
+
+

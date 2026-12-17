@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>リレーエッセイの投稿 ─ JTBF 会員ページ</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+    rel="stylesheet" />
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .required-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(90deg, #982520 0%, #e11d1d 100%);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 9999px;
+      padding: 2px 10px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+
+<body class="fs-normal min-h-screen flex flex-col bg-white">
+
+  <!-- ═══════════════════════════════════════════════════
+     1. TOP BAR (Figma Node 1712:9639)
+════════════════════════════════════════════════════ -->
+  <div class="bg-[#2f3270] text-white flex items-center px-6 h-[54px] text-sm">
+    <div class="max-w-[1280px] w-full mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="text-white text-sm">文字サイズ</span>
+        <button onclick="setFontSize('normal')" id="fs-normal"
+          class="h-9 px-3.5 rounded bg-white text-[#2f3270] font-bold text-sm border-2 border-white transition-colors duration-200 cursor-pointer">
+          標準
+        </button>
+        <button onclick="setFontSize('large')" id="fs-large"
+          class="h-9 px-3 rounded text-white font-bold text-sm border-2 border-white hover:bg-white/10 transition-colors duration-200 cursor-pointer">
+          大
+        </button>
+        <button onclick="setFontSize('xlarge')" id="fs-xlarge"
+          class="h-9 px-3.5 rounded text-white font-bold text-sm border-2 border-white hover:bg-white/10 transition-colors duration-200 cursor-pointer">
+          特大
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+          <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+          <span class="text-[15.8px] font-medium underline">EN</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+     2. LOGIN BAR (Member Status - Figma Node 1712:9634)
+════════════════════════════════════════════════════ -->
+  <div class="bg-[#fbf4f3] border-b border-[#eed9d6] h-[55px] flex items-center px-6">
+    <div
+      class="max-w-[1280px] w-full mx-auto flex items-center justify-between text-[15px] sm:text-[16px] text-[#262626]">
+      <div class="flex items-center gap-1 flex-wrap">
+        <span>会員ページ　ログイン中：</span>
+        <strong class="font-bold">野澤 俊夫 様</strong>
+        <span class="text-[#262626]">（事務局・教育労働委員会）</span>
+      </div>
+      <button onclick="doLogout()"
+        class="bg-white hover:bg-[#b2352b] hover:text-white text-[#b2352b] font-bold text-[14px] sm:text-[15px] px-3.5 py-1.5 rounded-lg border-2 border-[#b2352b] transition-colors duration-200 shadow-xs cursor-pointer">
+        ログアウト
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+     3. HEADER (Figma Node 1712:9617)
+════════════════════════════════════════════════════ -->
+  <header class="bg-white border-b-[3px] border-[#3b4183] py-4 px-6">
+    <div class="max-w-[1280px] w-full mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <!-- Logo & Title -->
+      <a href="../index.html" class="flex items-center gap-3.5 text-inherit no-underline">
+        <img src="../assets/logo.png" alt="JTBF Logo" class="w-[58px] h-[58px] object-contain flex-shrink-0" />
+        <div>
+          <div class="font-mincho font-bold text-[22px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px]">
+            日タイ・ビジネスフォーラム
+          </div>
+          <div class="text-[13px] sm:text-[14px] text-[#514e5e] tracking-[1.97px] font-normal">
+            JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+          </div>
+        </div>
+      </a>
+
+      <!-- Top Navigation Buttons -->
+      <div class="flex items-center gap-3">
+        <a href="../message/message-compose.html"
+          class="border-2 border-[#3b4183] text-[#3b4183] hover:bg-[#3b4183] hover:text-white font-bold text-[15.8px] h-[46px] px-4 rounded flex items-center gap-2 transition-colors duration-200">
+          <img src="../assets/mail.png" alt="Mail" class="w-[22px] h-[22px] object-contain" />
+          <span>メッセージ送信</span>
+        </a>
+        <a href="../index.html"
+          class="border-2 border-[#3b4183] text-[#3b4183] hover:bg-[#3b4183] hover:text-white font-bold text-[15.8px] h-[46px] px-4 rounded flex items-center justify-center transition-colors duration-200">
+          ホームページ･トップ
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════
+     4. BREADCRUMB (Figma Node 1712:9480)
+════════════════════════════════════════════════════ -->
+  <div class="bg-white">
+    <div class="max-w-[1280px] w-full mx-auto px-6 py-4 flex items-center gap-4 text-[15px] sm:text-[15.8px]">
+      <a href="member.html"
+        class="inline-flex items-center gap-1.5 text-[#2c3168] font-mincho font-bold hover:underline transition-colors">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        戻る
+      </a>
+      <span class="text-[#2c2e35]">リレーエッセイの投稿</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+     5. MAIN WORKSPACE (Figma Node 1712:9474 - ADD ESSAY)
+════════════════════════════════════════════════════ -->
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-4 pb-16">
+
+    <!-- Big Canvas Frame (#F7F8FA / rounded-24px) -->
+    <div class="w-full bg-[#F7F8FA] rounded-[24px] p-6 sm:p-10 lg:p-12 space-y-6 border border-gray-100">
+
+      <!-- Page Title -->
+      <div class="flex items-center gap-3.5">
+        <div class="bg-[#2e3170] w-[3.5px] h-[36px] rounded-[6px]"></div>
+        <h1 class="font-mincho font-bold text-[26px] sm:text-[34px] text-[#2c3168] leading-tight">
+          リレーエッセイの投稿
+        </h1>
+      </div>
+
+      <!-- 2 Columns Layout: Form (Left) + Preview & Past Issues Sidebar (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- ─────────────────────────── LEFT: FORM + CHECK + ACTIONS (8 cols) ─── -->
+        <div class="lg:col-span-8 space-y-6">
+
+          <form id="essay-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+
+            <!-- White Form Card -->
+            <div class="bg-white rounded-[12px] p-6 sm:p-8 shadow-xs border border-gray-200/80 space-y-6">
+
+              <!-- 1. タイトル -->
+              <div class="space-y-2">
+                <div class="flex items-center gap-2">
+                  <label for="essay-title" class="font-bold text-[14px] text-[#243a7c]">タイトル</label>
+                  <span class="required-badge">必須</span>
+                </div>
+                <input type="text" id="essay-title" required maxlength="40"
+                  value="バンコクの物流最前線 — 内陸コンテナ基地が変えた10年"
+                  oninput="updateTitlePreview(this.value)"
+                  class="w-full px-4 py-2.5 rounded-[5px] border-2 border-[#2f3270] focus:outline-none text-[14px] text-[#333]" />
+                <p class="text-[11px] text-[#777]">
+                  全角40文字まで。長い場合は「—」の前で改行して表示します。（残り <span id="title-remaining">6</span>文字）
+                </p>
+              </div>
+
+              <!-- 2. 執筆者 & 肩書き（表示用） -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- 執筆者 -->
+                <div class="space-y-2">
+                  <label for="essay-author" class="font-bold text-[14px] text-[#243a7c] block">執筆者</label>
+                  <div class="relative">
+                    <select id="essay-author" onchange="handleAuthorChange(this.value)"
+                      class="w-full pl-4 pr-10 py-2.5 rounded-[5px] border border-gray-300 bg-white text-[13px] text-[#333] appearance-none focus:outline-none focus:border-[#2f3270] cursor-pointer">
+                      <option value="村上 健一 氏（工業委員会）" selected>村上 健一 氏（工業委員会）</option>
+                      <option value="野澤 俊夫 氏（事務局・教育労働委員会）">野澤 俊夫 氏（事務局・教育労働委員会）</option>
+                      <option value="佐々木 弘 氏（調査企画金融委員会）">佐々木 弘 氏（調査企画金融委員会）</option>
+                      <option value="山田 浩二 氏（TAT・バンコク支部）">山田 浩二 氏（TAT・バンコク支部）</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[#243a7c]">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </div>
+                  </div>
+                  <p class="text-[11px] text-[#777]">名簿から選ぶと肩書きが自動で入ります。</p>
+                </div>
+
+                <!-- 肩書き（表示用） -->
+                <div class="space-y-2">
+                  <label for="essay-role" class="font-bold text-[14px] text-[#243a7c] block">肩書き（表示用）</label>
+                  <input type="text" id="essay-role" value="株式会社サイアム物流　バンコク支店長"
+                    oninput="updateRolePreview(this.value)"
+                    class="w-full px-4 py-2.5 rounded-[5px] border border-gray-300 focus:outline-none focus:border-[#2f3270] text-[13px] text-[#333]" />
+                </div>
+              </div>
+
+              <!-- 3. 本文 -->
+              <div class="space-y-2">
+                <div class="flex items-center gap-2">
+                  <label for="essay-body" class="font-bold text-[14px] text-[#243a7c]">本文</label>
+                  <span class="required-badge">必須</span>
+                </div>
+                <textarea id="essay-body" rows="5" required oninput="updateBodyCount(this.value)"
+                  class="w-full p-4 rounded-[5px] border border-[#b7b7ba] focus:outline-none focus:border-[#2f3270] text-[12.5px] leading-[25px] text-black">2026年第2四半期の実質GDP成長率は前年同期比＋1.9％と、第1四半期の＋2.4％から減速しました。輸出は電子部品を中心に持ち直しつつあるものの、家計債務の高止まりが内需の重石となっています。</textarea>
+
+                <!-- Text Formatting Toolbar + Character Count -->
+                <div class="flex items-center justify-between pt-1">
+                  <div class="flex items-center gap-4 text-[#222]">
+                    <button type="button" onclick="applyFormat('bold')" title="太字"
+                      class="font-bold hover:text-[#2f3270] text-[16px] cursor-pointer px-1">B</button>
+                    <button type="button" onclick="applyFormat('italic')" title="斜体"
+                      class="italic font-serif hover:text-[#2f3270] text-[16px] cursor-pointer px-1">I</button>
+                    <button type="button" onclick="applyFormat('underline')" title="下線"
+                      class="underline hover:text-[#2f3270] text-[16px] cursor-pointer px-1">U</button>
+                    <button type="button" onclick="applyFormat('link')" title="リンク挿入"
+                      class="hover:text-[#2f3270] cursor-pointer p-1">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                      </svg>
+                    </button>
+                    <button type="button" onclick="applyAlign('left')" title="左揃え"
+                      class="hover:text-[#2f3270] cursor-pointer p-1">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M4 6h16M4 12h10M4 18h14" />
+                      </svg>
+                    </button>
+                    <button type="button" onclick="applyAlign('center')" title="中央揃え"
+                      class="hover:text-[#2f3270] cursor-pointer p-1">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M4 6h16M7 12h10M5 18h14" />
+                      </svg>
+                    </button>
+                    <button type="button" onclick="applyAlign('justify')" title="両端揃え"
+                      class="hover:text-[#2f3270] cursor-pointer p-1">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M4 6h16M4 12h16M4 18h16" />
+                      </svg>
+                    </button>
+                    <button type="button" onclick="applyAlign('right')" title="右揃え"
+                      class="hover:text-[#2f3270] cursor-pointer p-1">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M4 6h16M10 12h10M6 18h14" />
+                      </svg>
+                    </button>
+                  </div>
+                  <span id="char-count" class="text-[11px] text-[#b02a2a] font-normal">1,240字</span>
+                </div>
+              </div>
+
+              <!-- 4. 添付ファイル -->
+              <div class="space-y-3 pt-2">
+                <label class="font-bold text-[14px] text-[#243a7c] block">添付ファイル</label>
+
+                <div id="attached-files-list" class="space-y-2.5">
+                  <!-- Attached File Item -->
+                  <div id="file-item-1"
+                    class="px-3.5 h-[50px] bg-white border border-jtbf-navy/25 rounded-[5px]"
+                    style="display: grid; grid-template-columns: minmax(0, 1fr) 72px auto; align-items: center; gap: 12px;">
+                    <div class="flex items-center gap-2.5 text-[12.5px] text-[#1f2033] min-w-0">
+                      <span class="text-[#9a9aa6] text-xs shrink-0">⠿</span>
+                      <span class="truncate">ICD貨物量_2016-2026.jpg</span>
+                    </div>
+                    <span class="text-[11px] text-[#666] text-right">1.2MB</span>
+                    <button type="button" onclick="document.getElementById('file-item-1').remove()"
+                      class="text-[11.5px] font-medium text-[#b02a2a] border border-[#d2d5da] bg-white hover:bg-[#b02a2a] hover:text-white hover:border-[#b02a2a] py-1 px-2 rounded-[5px] inline-flex items-center gap-1 transition-colors cursor-pointer shrink-0">
+                      <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                      <span class="underline">削除</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Upload Drop Box -->
+                <div
+                  class="border-2 border-dashed border-[#3b4183] rounded-[5px] py-3.5 text-center hover:bg-slate-50 transition-colors cursor-pointer"
+                  onclick="document.getElementById('file-input').click()">
+                  <input type="file" id="file-input" class="hidden" multiple accept="image/*,.pdf"
+                    onchange="handleFileSelect(this)" />
+                  <span class="text-[13px] font-bold text-[#243a7c]">＋ ファイルを追加</span>
+                </div>
+                <p class="text-[11px] text-[#777]">PNG・JPG・画像　1ファイル 10MB まで　3ファイルまで</p>
+              </div>
+
+            </div>
+
+            <!-- Pre-publish Check Banner (Outside white card, matching Figma) -->
+            <div
+              class="bg-[#fef9e7] border border-[#f5e6a3] rounded-[6px] px-4 py-3 text-[11px] font-bold flex items-center gap-2.5"
+              style="color: #555;">
+              <span
+                class="w-5 h-5 rounded-full border-2 text-[12px] font-bold inline-flex items-center justify-center shrink-0"
+                style="border-color: #c98a00; color: #c98a00;">!</span>
+              <span>配信前の確認：・執筆者ご本人に原稿を確認済み　・社名・肩書きの表記ゆれ　・添付PDFの個人情報</span>
+            </div>
+
+            <!-- Action Buttons (Outside white card, matching Figma) -->
+            <div class="flex items-center gap-4 pt-1">
+              <button type="submit"
+                class="bg-[#2e3170] hover:bg-[#25285c] text-white font-bold text-[14px] h-[48px] px-8 rounded-[6px] shadow-xs transition-colors cursor-pointer"
+                style="min-width: 140px;">
+                公開
+              </button>
+              <button type="button" onclick="saveDraft()"
+                class="border border-[#243a7c] bg-white hover:bg-[#3b4183] hover:text-white text-[#243a7c] font-bold text-[14px] h-[48px] px-8 rounded-[6px] shadow-2xs transition-colors cursor-pointer">
+                下書きを保存
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+
+        <!-- ─────────────────────────── RIGHT: PREVIEW & PAST ISSUES SIDEBAR (4 cols) ─── -->
+        <div class="lg:col-span-4 space-y-6">
+
+          <!-- 1. 公開ページでの見え方 (Preview Card - Figma Node 1712:9518) -->
+          <div class="bg-white rounded-[12px] p-5 shadow-xs border border-gray-200/80 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div class="bg-[#2e3170] w-[3px] h-[22px] rounded-[6px] shrink-0"></div>
+              <h2 class="font-bold text-[16px] text-[#333]">公開ページでの見え方</h2>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="bg-[#2e3170] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">第46回配信</span>
+                <span class="text-[10px] text-[#777]">2026年09月01日配信</span>
+              </div>
+              <p class="text-[10px] text-[#777]">JTBF 広報委員会</p>
+
+              <h3 id="preview-title"
+                class="font-bold text-[14px] text-[#333] leading-snug pl-2.5"
+                style="border-left: 3px solid #e8141b;">
+                バンコクの物流最前線 —<br />内陸コンテナ基地が変えた<br />10年
+              </h3>
+
+              <p id="preview-author-role" class="text-[10px] text-[#777]">
+                株式会社サイアム物流 村上 健一 氏
+              </p>
+
+              <p id="preview-body" class="text-[11px] text-[#666] leading-relaxed line-clamp-4">
+                バンコクに赴任した2011年、ラートクラバンの内陸コンテナ基地（ICD）はまだ日中の渋滞が読めない場所でした。…
+              </p>
+
+              <a href="../index.html#essay" class="inline-flex items-center text-[11px] font-bold text-[#243a7c] hover:underline pt-1">
+                続きを読む →
+              </a>
+            </div>
+          </div>
+
+          <!-- 2. 過去の配信 (Past Issues Card - Figma Node 1712:9551) -->
+          <div class="bg-white rounded-[12px] p-5 shadow-xs border border-gray-200/80 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div class="bg-[#2e3170] w-[3px] h-[22px] rounded-[6px] shrink-0"></div>
+              <h2 class="font-bold text-[16px] text-[#333]">過去の配信</h2>
+            </div>
+
+            <div class="space-y-1 pt-1">
+              <a href="../index.html#essay"
+                class="flex items-center justify-between py-2.5 border-b border-gray-200/80 hover:bg-gray-50 rounded px-1 transition-colors">
+                <div>
+                  <p class="text-[12px] text-[#333]">第45回「日本酒外交が繋ぐ未来」</p>
+                  <p class="text-[#777] text-[10px] mt-0.5">2026/08/01</p>
+                </div>
+                <svg class="w-3.5 h-3.5 text-[#243a7c] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+
+              <a href="../index.html#essay"
+                class="flex items-center justify-between py-2.5 hover:bg-gray-50 rounded px-1 transition-colors">
+                <div>
+                  <p class="text-[12px] text-[#333]">第44回「タイ EV 政策の現在」</p>
+                  <p class="text-[#777] text-[10px] mt-0.5">2026/07/01</p>
+                </div>
+                <svg class="w-3.5 h-3.5 text-[#243a7c] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+
+              <div class="pt-3">
+                <a href="member.html"
+                  class="w-full py-2.5 border border-[#243a7c] bg-white rounded-[6px] text-center block text-[12px] font-bold text-[#243a7c] hover:bg-[#3b4183] hover:text-white transition-colors">
+                  配信一覧を見る →
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════
+     6. FOOTER (Figma Node 1712:9475)
+════════════════════════════════════════════════════ -->
+  <footer class="bg-[#2e3170] text-white mt-auto h-[86px] flex items-center px-6">
+    <div class="max-w-[1280px] w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]">
+      <div>
+        <p class="font-bold text-white leading-[20.9px]">日タイ・ビジネスフォーラム事務局</p>
+        <p class="text-[#d6d8ec] leading-[20.9px]">受付：平日 10:00〜17:00　事務局長 野澤 俊夫</p>
+      </div>
+      <div>
+        <a href="../info/rules.html" class="text-[#d6d8ec] hover:text-white underline transition-colors">
+          個人情報の扱い　／　サイトのご利用について
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+    class="fixed bottom-6 right-6 z-40 bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white border-2 border-jtbf-navy px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-noto font-bold text-[13px] sm:text-[14px] transition-all duration-300 opacity-0 translate-y-4 pointer-events-none focus:outline-none focus:ring-2 focus:ring-jtbf-royal cursor-pointer"
+    aria-label="ページの一番上へ戻る">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+    </svg>
+    <span>ページ上部へ</span>
+  </button>
+
+  <!-- ═══════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════ -->
+  <script>
+    /* ── Font Size Switcher ─── */
+    function setFontSize(size) {
+      document.body.classList.remove('fs-normal', 'fs-large', 'fs-xlarge');
+      document.body.classList.add('fs-' + size);
+      localStorage.setItem('jtbf-font-size', size);
+
+      ['normal', 'large', 'xlarge'].forEach(s => {
+        const btn = document.getElementById('fs-' + s);
+        if (!btn) return;
+        if (s === size) {
+          btn.classList.add('bg-white', 'text-[#2f3270]');
+          btn.classList.remove('text-white');
+        } else {
+          btn.classList.remove('bg-white', 'text-[#2f3270]');
+          btn.classList.add('text-white');
+        }
+      });
+    }
+
+    /* ── Logout ─── */
+    function doLogout() {
+      sessionStorage.removeItem('jtbf-logged-in');
+      sessionStorage.removeItem('jtbf-user');
+      window.location.href = '../index.html';
+    }
+
+    /* ── Title Preview & Remaining counter ─── */
+    function updateTitlePreview(val) {
+      const remaining = 40 - val.length;
+      document.getElementById('title-remaining').textContent = remaining >= 0 ? remaining : 0;
+
+      const pTitle = document.getElementById('preview-title');
+      if (val.includes('—')) {
+        const parts = val.split('—');
+        pTitle.textContent = '';
+        pTitle.appendChild(document.createTextNode(parts[0] + '—'));
+        pTitle.appendChild(document.createElement('br'));
+        pTitle.appendChild(document.createTextNode(parts.slice(1).join('—')));
+      } else {
+        pTitle.textContent = val || 'タイトル未入力';
+      }
+    }
+
+    /* ── Author & Role Preview ─── */
+    function handleAuthorChange(val) {
+      const roleInput = document.getElementById('essay-role');
+      if (val.includes('村上')) {
+        roleInput.value = '株式会社サイアム物流　バンコク支店長';
+      } else if (val.includes('野澤')) {
+        roleInput.value = 'JTBF 事務局長';
+      } else if (val.includes('佐々木')) {
+        roleInput.value = 'バンコク銀行 顧問';
+      } else {
+        roleInput.value = '会員代表';
+      }
+      updateRolePreview(roleInput.value);
+    }
+
+    function updateRolePreview(val) {
+      const authorFull = document.getElementById('essay-author').value;
+      const authorName = authorFull.split('（')[0].trim();
+      const company = val.split(/[\s　]/)[0] || val;
+      document.getElementById('preview-author-role').textContent = `${company} ${authorName}`;
+    }
+
+    /* ── Body count & preview ─── */
+    function updateBodyCount(val) {
+      document.getElementById('char-count').textContent = val.length.toLocaleString() + '字';
+      document.getElementById('preview-body').textContent = val.slice(0, 80) + (val.length > 80 ? '…' : '');
+    }
+
+    /* ── Textarea formatting helpers ─── */
+    function applyFormat(kind) {
+      const ta = document.getElementById('essay-body');
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      const selected = ta.value.slice(start, end) || 'テキスト';
+      const wrapMap = {
+        bold: ['**', '**'],
+        italic: ['*', '*'],
+        underline: ['__', '__'],
+        link: ['[', '](https://)']
+      };
+      const [before, after] = wrapMap[kind] || ['', ''];
+      ta.value = ta.value.slice(0, start) + before + selected + after + ta.value.slice(end);
+      ta.focus();
+      updateBodyCount(ta.value);
+    }
+
+    function applyAlign(align) {
+      const ta = document.getElementById('essay-body');
+      ta.style.textAlign = align;
+    }
+
+    /* ── File select ─── */
+    function handleFileSelect(input) {
+      const list = document.getElementById('attached-files-list');
+      if (!input.files || !input.files.length) return;
+      Array.from(input.files).forEach((file) => {
+        if (list.children.length >= 3) {
+          alert('添付ファイルは3ファイルまでです。');
+          return;
+        }
+        const sizeMB = file.size >= 1024 * 1024
+          ? (file.size / (1024 * 1024)).toFixed(1) + 'MB'
+          : Math.max(1, Math.round(file.size / 1024)) + 'KB';
+        const row = document.createElement('div');
+        row.className = 'px-3.5 h-[50px] bg-white border border-jtbf-navy/25 rounded-[5px]';
+        row.style.cssText = 'display: grid; grid-template-columns: minmax(0, 1fr) 72px auto; align-items: center; gap: 12px;';
+        row.innerHTML =
+          '<div class="flex items-center gap-2.5 text-[12.5px] text-[#1f2033] min-w-0">' +
+          '<span class="text-[#9a9aa6] text-xs shrink-0">⠿</span>' +
+          '<span class="truncate"></span>' +
+          '</div>' +
+          '<span class="text-[11px] text-[#666] text-right"></span>' +
+          '<button type="button" class="text-[11.5px] font-medium text-[#b02a2a] border border-[#d2d5da] bg-white hover:bg-[#b02a2a] hover:text-white hover:border-[#b02a2a] py-1 px-2 rounded-[5px] inline-flex items-center gap-1 transition-colors cursor-pointer shrink-0">' +
+          '<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>' +
+          '<span class="underline">削除</span></button>';
+        row.querySelector('.truncate').textContent = file.name;
+        row.querySelectorAll('span')[2].textContent = sizeMB;
+        row.querySelector('button').addEventListener('click', () => row.remove());
+        list.appendChild(row);
+      });
+      input.value = '';
+    }
+
+    /* ── Form submit & draft ─── */
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      alert('リレーエッセイの投稿が完了しました。');
+    }
+
+    function saveDraft() {
+      const draft = {
+        title: document.getElementById('essay-title').value,
+        author: document.getElementById('essay-author').value,
+        role: document.getElementById('essay-role').value,
+        body: document.getElementById('essay-body').value
+      };
+      localStorage.setItem('jtbf-member-essay-draft', JSON.stringify(draft));
+      alert('下書きを保存しました。');
+    }
+
+    /* ── Back to Top ─── */
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('back-to-top');
+      if (!btn) return;
+      if (window.scrollY > 300) {
+        btn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+        btn.classList.add('opacity-100', 'translate-y-0');
+      } else {
+        btn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        btn.classList.remove('opacity-100', 'translate-y-0');
+      }
+    });
+
+    /* ── Init ─── */
+    (function init() {
+      const savedSize = localStorage.getItem('jtbf-font-size') || 'normal';
+      setFontSize(savedSize);
+    })();
+  </script>
+  <script src="../js/polish.js"></script>
+</body>
+
+</html>

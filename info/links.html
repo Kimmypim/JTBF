@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>タイ関連リンク集 | 日タイ・ビジネスフォーラム (JTBF)</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700;800&family=Zen+Old+Mincho:wght@700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+
+  <style>
+    /* Font size scaling */
+    html.text-size-standard {
+      font-size: 16px;
+    }
+
+    html.text-size-large {
+      font-size: 18px;
+    }
+
+    html.text-size-xlarge {
+      font-size: 20px;
+    }
+
+    .font-mincho {
+      font-family: 'Zen Old Mincho', 'Shippori Mincho', serif;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-[#fafafa] font-noto text-jtbf-dark antialiased min-h-screen flex flex-col selection:bg-jtbf-royal selection:text-white">
+
+  <!-- TOP BAR -->
+  <header class="bg-jtbf-navy text-white text-sm">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[54px] flex items-center justify-between">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="text-[13px] sm:text-[14px] font-normal text-white/90 whitespace-nowrap">文字サイズ</span>
+        <div class="inline-flex items-center gap-1.5" role="group" aria-label="Font size controls">
+          <button id="btn-size-standard" onclick="setFontSize('standard')"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded bg-white text-jtbf-navy border-2 border-white transition-all shadow-sm">
+            標準
+          </button>
+          <button id="btn-size-large" onclick="setFontSize('large')"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            大
+          </button>
+          <button id="btn-size-xlarge" onclick="setFontSize('xlarge')"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            特大
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#english" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+          <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+          <span class="text-[15.8px] font-medium underline">EN</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGO & BRAND HEADER -->
+  <div class="bg-white border-b-[3px] border-[#3b4183]">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3.5 group text-inherit no-underline">
+        <div class="w-[50px] sm:w-[61px] h-[48px] sm:h-[58px] flex-shrink-0">
+          <img src="../assets/logo.png" alt="日タイ・ビジネスフォーラム ロゴ" class="w-full h-full object-contain">
+        </div>
+        <div class="flex flex-col justify-center">
+          <div
+            class="font-mincho font-bold text-[19px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px] leading-tight group-hover:text-jtbf-royal transition-colors">
+            日タイ・ビジネスフォーラム
+          </div>
+          <div class="font-noto text-[11px] sm:text-[13px] text-jtbf-muted tracking-[1.5px] sm:tracking-[1.97px] mt-0.5">
+            JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+          </div>
+        </div>
+      </a>
+
+      <!-- Header Member Login Button -->
+      <div class="flex items-center">
+        <a href="../index.html#login"
+          class="hidden sm:inline-flex items-center justify-center bg-[#3b4183] hover:bg-jtbf-royal-hover text-white font-bold text-[16px] sm:text-[18px] px-5 sm:px-6 py-2.5 sm:py-3 rounded border-2 border-[#3b4183] transition-all shadow-sm hover:shadow text-inherit no-underline">
+          会員ログイン
+        </a>
+        <!-- Mobile menu toggle button -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()"
+          class="sm:hidden p-2 rounded-md text-jtbf-navy hover:bg-slate-100 transition-colors"
+          aria-label="Toggle Navigation">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="bg-white border-b border-jtbf-border relative z-20">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center justify-center gap-3 lg:gap-6 py-3 min-h-[72px]">
+        <a href="../index.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          ホーム
+        </a>
+        <a href="about.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          JTBFのご案内
+        </a>
+        <a href="economy.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          タイ国経済概況
+        </a>
+        <a href="relay-essays.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          リレーエッセイ
+        </a>
+        <a href="booklets.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          刊行冊子
+        </a>
+        <a href="links.html"
+          class="bg-[#2e3170] text-white font-bold text-[16px] lg:text-[17px] px-5 lg:px-6 py-2.5 rounded-full transition-all shadow-sm text-inherit no-underline">
+          タイ関連リンク集
+        </a>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden py-4 border-t border-slate-100 space-y-2">
+        <a href="../index.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          ホーム
+        </a>
+        <a href="about.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          JTBFのご案内
+        </a>
+        <a href="economy.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          タイ国経済概況
+        </a>
+        <a href="relay-essays.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          リレーエッセイ
+        </a>
+        <a href="booklets.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          刊行冊子
+        </a>
+        <a href="links.html" class="block bg-[#2e3170] text-white font-bold text-[16px] px-4 py-2.5 rounded-lg">
+          タイ関連リンク集
+        </a>
+        <div class="pt-2">
+          <a href="../index.html#login"
+            class="block w-full bg-[#3b4183] text-white font-bold text-[16px] py-3 rounded-lg text-center text-inherit no-underline">
+            会員ログイン
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- BREADCRUMB -->
+    <div class="text-[13px] text-gray-400 mb-6 flex items-center gap-1.5 font-normal">
+      <a href="../index.html" class="hover:underline text-gray-500">ホーム</a>
+      <span>〉</span>
+      <span class="text-gray-600">タイ関連リンク集</span>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <div class="border-b-[2px] border-[#3b4183] pb-4 mb-10 flex flex-col md:flex-row md:items-baseline justify-between gap-3">
+      <h1 class="font-mincho text-[32px] sm:text-[40px] text-[#3b4183] font-bold tracking-[1.5px]">
+        タイ関連リンク集
+      </h1>
+      <p class="text-[14px] sm:text-[15px] text-[#666] tracking-wide">
+        日タイ両国の公的機関・経済団体のサイトをまとめています。
+      </p>
+    </div>
+
+    <!-- ==================== SECTION 1: 新聞等 ==================== -->
+    <section class="mb-14 sm:mb-16">
+      <h2 class="font-mincho text-[22px] sm:text-[24px] text-[#3b4183] font-bold mb-6 flex items-center gap-2">
+        <span>新聞等</span>
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left: Explanatory prose with inline hyperlinks -->
+        <div class="lg:col-span-7 text-[15px] sm:text-[15.5px] leading-[2.1] text-[#333] space-y-4">
+          <p>
+            日本の新聞社のホームページは充実していますが、タイでも同様です。タイに駐在している日本人ビジネスマンも目を遠している、<a href="https://www.bangkokpost.com/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">Bangkok Post</a>、<a href="https://www.nationthailand.com/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">The Nation</a>もインターネットで簡単にアクセス出来ます。もっと手頃なところでは、タイ・バンコク在住の日本人に広く親しまれている<a href="http://www.newsclip.be/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">バンコク週報</a>もあり、日本に居ながら読めるのは便利です。タイ発ニュースを速報で伝える<a href="http://www.newsclip.be/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">newsclip.be</a>のようなサイトもあります。<a href="https://www.krungthep.jp/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">Krungthep Thurakij</a>（タイ語）も充実しています。
+          </p>
+        </div>
+
+        <!-- Right: Official Organization Link Cards -->
+        <div class="lg:col-span-5 bg-white rounded-[12px] border border-gray-200/90 shadow-2xs divide-y divide-slate-200 overflow-hidden">
+          <!-- Item 1: タイ王国大使館（東京） -->
+          <a href="https://site.thaiembassy.jp/" target="_blank" rel="noopener noreferrer"
+            class="flex items-center justify-between p-4 sm:px-5 sm:py-4 hover:bg-blue-50/40 transition-colors group text-inherit no-underline">
+            <div>
+              <span class="text-[10px] text-gray-400 font-medium tracking-wider block uppercase">JP/EN</span>
+              <span class="text-[15px] font-bold text-[#222] group-hover:text-[#3b4183] transition-colors">
+                タイ王国大使館（東京）
+              </span>
+            </div>
+            <span class="text-[13px] text-[#3b4183] font-medium flex items-center gap-1 group-hover:underline whitespace-nowrap pl-3">
+              新しいタブで開く
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </span>
+          </a>
+
+          <!-- Item 2: タイ投資委員会 BOI -->
+          <a href="https://www.boi.go.th/" target="_blank" rel="noopener noreferrer"
+            class="flex items-center justify-between p-4 sm:px-5 sm:py-4 hover:bg-blue-50/40 transition-colors group text-inherit no-underline">
+            <div>
+              <span class="text-[10px] text-gray-400 font-medium tracking-wider block uppercase">JP/EN</span>
+              <span class="text-[15px] font-bold text-[#222] group-hover:text-[#3b4183] transition-colors">
+                タイ投資委員会 BOI
+              </span>
+            </div>
+            <span class="text-[13px] text-[#3b4183] font-medium flex items-center gap-1 group-hover:underline whitespace-nowrap pl-3">
+              新しいタブで開く
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </span>
+          </a>
+
+          <!-- Item 3: タイ国政府観光庁 TAT 東京事務所 -->
+          <a href="https://www.thailandtravel.or.jp/" target="_blank" rel="noopener noreferrer"
+            class="flex items-center justify-between p-4 sm:px-5 sm:py-4 hover:bg-blue-50/40 transition-colors group text-inherit no-underline">
+            <div>
+              <span class="text-[10px] text-gray-400 font-medium tracking-wider block uppercase">JP</span>
+              <span class="text-[15px] font-bold text-[#222] group-hover:text-[#3b4183] transition-colors">
+                タイ国政府観光庁 TAT 東京事務所
+              </span>
+            </div>
+            <span class="text-[13px] text-[#3b4183] font-medium flex items-center gap-1 group-hover:underline whitespace-nowrap pl-3">
+              新しいタブで開く
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </span>
+          </a>
+
+          <!-- Item 4: タイ商務省 -->
+          <a href="https://www.moc.go.th/" target="_blank" rel="noopener noreferrer"
+            class="flex items-center justify-between p-4 sm:px-5 sm:py-4 hover:bg-blue-50/40 transition-colors group text-inherit no-underline">
+            <div>
+              <span class="text-[10px] text-gray-400 font-medium tracking-wider block uppercase">EN/TH</span>
+              <span class="text-[15px] font-bold text-[#222] group-hover:text-[#3b4183] transition-colors">
+                タイ商務省
+              </span>
+            </div>
+            <span class="text-[13px] text-[#3b4183] font-medium flex items-center gap-1 group-hover:underline whitespace-nowrap pl-3">
+              新しいタブで開く
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-t border-gray-200 mb-12 sm:mb-14">
+
+    <!-- ==================== SECTION 2: タイ大使館およびそこからのリンク ==================== -->
+    <section class="mb-14 sm:mb-16">
+      <h2 class="font-mincho text-[22px] sm:text-[24px] text-[#3b4183] font-bold mb-6 flex items-center gap-2">
+        <span>タイ大使館およびそこからのリンク</span>
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left: Prose -->
+        <div class="lg:col-span-7 text-[15px] sm:text-[15.5px] leading-[2.1] text-[#333] space-y-4">
+          <p>
+            日本における「タイの窓」といったらやはりタイ大使館です。ここの<a href="https://site.thaiembassy.jp/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">日本語版ホームページ</a>はそれだけでタイを身近に感じさせてくれますが、更に他の主な在日機関にリンクが貼られていて、さながらポータルサイトの趣があります。<a href="https://www.boi.go.th/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">BOI</a>、<a href="https://www.thailandtravel.or.jp/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">タイ国政府観光センター</a>、<a href="https://www.moc.go.th/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">タイ国政府商務省</a>、等々。
+          </p>
+          <p>
+            OTOP（タイの一村一品運動）から、タイ全土にわたる膨大な数にのぼるOTOP商品を進めることができます。日本語では<a href="https://www.moc.go.th/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">タイ国政府商務省のOTOP紹介</a>があります。
+          </p>
+        </div>
+
+        <!-- Right: Official Organization Link Cards -->
+        <div class="lg:col-span-5 bg-white rounded-[12px] border border-gray-200/90 shadow-2xs divide-y divide-slate-200 overflow-hidden">
+          <!-- Item 1: 在タイ日本国大使館 -->
+          <a href="https://www.th.emb-japan.go.jp/itprtop_ja/index.html" target="_blank" rel="noopener noreferrer"
+            class="flex items-center justify-between p-4 sm:px-5 sm:py-4 hover:bg-blue-50/40 transition-colors group text-inherit no-underline">
+            <div>
+              <span class="text-[10px] text-gray-400 font-medium tracking-wider block uppercase">JP</span>
+              <span class="text-[15px] font-bold text-[#222] group-hover:text-[#3b4183] transition-colors">
+                在タイ日本国大使館
+              </span>
+            </div>
+            <span class="text-[13px] text-[#3b4183] font-medium flex items-center gap-1 group-hover:underline whitespace-nowrap pl-3">
+              新しいタブで開く
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </span>
+          </a>
+
+          <!-- Item 2: JETRO バンコク -->
+          <a href="https://www.jetro.go.jp/jetro/overseas/th_bangkok/" target="_blank" rel="noopener noreferrer"
+            class="flex items-center justify-between p-4 sm:px-5 sm:py-4 hover:bg-blue-50/40 transition-colors group text-inherit no-underline">
+            <div>
+              <span class="text-[10px] text-gray-400 font-medium tracking-wider block uppercase">JP</span>
+              <span class="text-[15px] font-bold text-[#222] group-hover:text-[#3b4183] transition-colors">
+                JETRO バンコク
+              </span>
+            </div>
+            <span class="text-[13px] text-[#3b4183] font-medium flex items-center gap-1 group-hover:underline whitespace-nowrap pl-3">
+              新しいタブで開く
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </span>
+          </a>
+
+          <!-- Item 3: 盤谷日本人商工会議所 JCC -->
+          <a href="https://www.jcc.or.th/" target="_blank" rel="noopener noreferrer"
+            class="flex items-center justify-between p-4 sm:px-5 sm:py-4 hover:bg-blue-50/40 transition-colors group text-inherit no-underline">
+            <div>
+              <span class="text-[10px] text-gray-400 font-medium tracking-wider block uppercase">JP</span>
+              <span class="text-[15px] font-bold text-[#222] group-hover:text-[#3b4183] transition-colors">
+                盤谷日本人商工会議所 JCC
+              </span>
+            </div>
+            <span class="text-[13px] text-[#3b4183] font-medium flex items-center gap-1 group-hover:underline whitespace-nowrap pl-3">
+              新しいタブで開く
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-t border-gray-200 mb-12 sm:mb-14">
+
+    <!-- ==================== SECTION 3: タイに関係の深い団体・組織 ==================== -->
+    <section class="mb-14 sm:mb-16">
+      <h2 class="font-mincho text-[22px] sm:text-[24px] text-[#3b4183] font-bold mb-6 flex items-center gap-2">
+        <span>タイに関係の深い団体・組織</span>
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left: Prose -->
+        <div class="lg:col-span-7 text-[15px] sm:text-[15.5px] leading-[2.1] text-[#333] space-y-4">
+          <p>
+            タイに関係の深い団体・組織としては、<a href="https://www.thai-japan.or.jp/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">日タイ協会</a>、<a href="https://www.keidanren.or.jp/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">経団連・日タイ貿易経済委員会</a>、<a href="https://www.jtecs.or.jp/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">日タイ経済協力協会 JTECS</a>、<a href="https://www.tjca.jp/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">日本タイ文化協会</a>、<a href="https://www.longstay.or.jp/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">日タイロングステイ交流協会</a>、<a href="https://www.saitama-thailand.jp/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">埼玉・タイ王国友好協会</a>、<a href="https://www.thaiclub.jp/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">日本タイクラブ</a>、等々があります。それぞれの歴史と独自の機能をもって、日タイ友好関係の推進に貢献しています。
+          </p>
+          <p>
+            タイだけが対象ではありませんが関係の深いものとして、<a href="https://www.jetro.go.jp/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">日本貿易振興機構 JETRO</a>(Japan External Trade Organization)、<a href="https://www.aots.jp/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">海外産業人材育成協会 AOTS</a>、<a href="https://www.abic.or.jp/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">国際社会貢献センター ABIC</a>、<a href="https://www.jftc.or.jp/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">日本貿易会 JFTC</a>(Japan Foreign Trade Council)、等があります。また、<a href="https://www.jcc.or.th/" target="_blank" rel="noopener noreferrer" class="text-[#b2352b] underline hover:opacity-80">盤谷日本人商工会議所 JCC</a>(Japanese Chamber of Commerce, Bangkok)も、タイに関心を持つ多くの人に有益な記事を扱っております。
+          </p>
+          <p>
+            JTBFはNPO法人国際社会貢献センター（ABIC）と緊密な関係を保っており、JTBFの事務局もABICの中にあります。
+          </p>
+        </div>
+
+        <!-- Right: Official Organization Link Cards -->
+        <div class="lg:col-span-5 bg-white rounded-[12px] border border-gray-200/90 shadow-2xs divide-y divide-slate-200 overflow-hidden">
+          <!-- Item 1: タイ中央銀行 BOT -->
+          <a href="https://www.bot.or.th/" target="_blank" rel="noopener noreferrer"
+            class="flex items-center justify-between p-4 sm:px-5 sm:py-4 hover:bg-blue-50/40 transition-colors group text-inherit no-underline">
+            <div>
+              <span class="text-[10px] text-gray-400 font-medium tracking-wider block uppercase">EN</span>
+              <span class="text-[15px] font-bold text-[#222] group-hover:text-[#3b4183] transition-colors">
+                タイ中央銀行 BOT
+              </span>
+            </div>
+            <span class="text-[13px] text-[#3b4183] font-medium flex items-center gap-1 group-hover:underline whitespace-nowrap pl-3">
+              新しいタブで開く
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </span>
+          </a>
+
+          <!-- Item 2: タイ国家経済社会開発委員会 NESDC -->
+          <a href="https://www.nesdc.go.th/" target="_blank" rel="noopener noreferrer"
+            class="flex items-center justify-between p-4 sm:px-5 sm:py-4 hover:bg-blue-50/40 transition-colors group text-inherit no-underline">
+            <div>
+              <span class="text-[10px] text-gray-400 font-medium tracking-wider block uppercase">EN/TH</span>
+              <span class="text-[15px] font-bold text-[#222] group-hover:text-[#3b4183] transition-colors">
+                タイ国家経済社会開発委員会 NESDC
+              </span>
+            </div>
+            <span class="text-[13px] text-[#3b4183] font-medium flex items-center gap-1 group-hover:underline whitespace-nowrap pl-3">
+              新しいタブで開く
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-jtbf-navy text-white mt-auto">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-9 flex flex-col md:flex-row justify-between items-start gap-8">
+
+      <!-- Address & Info -->
+      <div class="space-y-1.5 text-white/95">
+        <p class="font-noto font-bold text-[16px] text-white">
+          日タイ・ビジネスフォーラム 事務局
+        </p>
+        <p class="font-noto text-[14px] sm:text-[15px] leading-relaxed">
+          〒101-0051 東京都千代田区神田神保町1-15 内山ビル4階（日本タイ協会気付）
+        </p>
+        <p class="font-noto text-[14px] sm:text-[15px]">
+          事務局長 野澤 俊夫　E-mail: <a href="mailto:jtbfjimukyoku@gmail.com"
+            class="hover:underline">jtbfjimukyoku@gmail.com</a>
+        </p>
+        <p class="font-noto text-[12px] text-white/70 pt-2">
+          Copyright © Since 2005 Japan-Thailand Business Forum. All Rights Reserved.
+        </p>
+      </div>
+
+      <!-- Footer Links -->
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-[14px] font-noto">
+        <a href="rules.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          規約
+        </a>
+        <a href="#privacy" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          個人情報の取扱い
+        </a>
+        <a href="#terms" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          サイトのご利用方法
+        </a>
+        <a href="#contact" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          お問い合わせ
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    function setFontSize(size) {
+      document.documentElement.classList.remove('text-size-standard', 'text-size-large', 'text-size-xlarge');
+      document.querySelectorAll('#btn-size-standard, #btn-size-large, #btn-size-xlarge').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-jtbf-navy');
+        btn.classList.add('text-white');
+      });
+      const activeBtn = document.getElementById('btn-size-' + size);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-white');
+        activeBtn.classList.add('bg-white', 'text-jtbf-navy');
+      }
+      if (size !== 'standard') {
+        document.documentElement.classList.add('text-size-' + size);
+      }
+      localStorage.setItem('jtbf-font-size', size);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    // Initialize saved font size
+    const savedSize = localStorage.getItem('jtbf-font-size');
+    if (savedSize) {
+      setFontSize(savedSize);
+    }
+  </script>
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+  class="fixed bottom-6 right-6 z-40 bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white border-2 border-jtbf-navy px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-noto font-bold text-[13px] sm:text-[14px] transition-all duration-300 opacity-0 translate-y-4 pointer-events-none focus:outline-none focus:ring-2 focus:ring-jtbf-royal cursor-pointer"
+  aria-label="ページの一番上へ戻る">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+  </svg>
+  <span>ページ上部へ</span>
+</button>
+
+<script>
+  window.addEventListener('scroll', function () {
+    var b = document.getElementById('back-to-top');
+    if (!b) return;
+    if (window.scrollY > 300) {
+      b.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      b.classList.add('opacity-100', 'translate-y-0');
+    } else {
+      b.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      b.classList.remove('opacity-100', 'translate-y-0');
+    }
+  });
+</script>
+  <script src="../js/polish.js"></script>
+</body>
+
+</html>
+
+

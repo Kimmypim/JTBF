@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JTBF 刊行冊子集 | 日タイ・ビジネスフォーラム (JTBF)</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700;800&family=Zen+Old+Mincho:wght@700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+
+  <style>
+    html.text-size-standard {
+      font-size: 16px;
+    }
+
+    html.text-size-large {
+      font-size: 18px;
+    }
+
+    html.text-size-xlarge {
+      font-size: 20px;
+    }
+
+    .font-mincho {
+      font-family: 'Zen Old Mincho', 'Shippori Mincho', serif;
+    }
+
+    .booklet-page-title {
+      font-family: 'Zen Old Mincho', 'Shippori Mincho', serif;
+      font-weight: 700;
+      font-size: 32px;
+      color: #2e3170;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .booklet-page-title {
+        font-size: 38px;
+      }
+    }
+
+    .booklet-page-lead {
+      font-size: 15.5px;
+      color: #444444;
+      line-height: 1.85;
+    }
+
+    .booklet-notice {
+      background-color: #fdf8ec;
+      border: 1.5px solid #b5862e;
+      border-radius: 8px;
+      padding: 18px 24px;
+      margin-bottom: 32px;
+    }
+
+    .booklet-notice-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15.5px;
+      color: #3a2a0a;
+      margin-bottom: 6px;
+    }
+
+    .booklet-notice-text {
+      font-size: 14.5px;
+      color: #5c4820;
+      line-height: 1.75;
+      padding-left: 26px;
+    }
+
+    .booklet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .booklet-card {
+      background-color: #ffffff;
+      border: 1px solid #dfe3ee;
+      border-radius: 10px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .booklet-card:hover {
+      border-color: #c2c8de;
+      box-shadow: 0 8px 22px rgba(46, 49, 112, 0.07);
+    }
+
+    .booklet-cover {
+      width: 116px;
+      height: 160px;
+      flex-shrink: 0;
+      background-color: #eff1f7;
+      border: 1px solid #d8dce8;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b7280;
+      font-size: 14.5px;
+      font-weight: 500;
+    }
+
+    .booklet-title {
+      font-family: 'Zen Old Mincho', 'Shippori Mincho', serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: #1e1c25;
+      line-height: 1.45;
+    }
+
+    .booklet-subtitle {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 400;
+      font-size: 15.5px;
+      color: #555555;
+      margin-left: 8px;
+    }
+
+    .booklet-meta {
+      font-size: 14px;
+      color: #6b7280;
+      margin-top: 6px;
+    }
+
+    .booklet-desc {
+      font-size: 15.5px;
+      color: #333333;
+      line-height: 1.85;
+      margin-top: 12px;
+    }
+
+    .ebook-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #2e3170;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      height: 44px;
+      padding: 0 28px;
+      border-radius: 6px;
+      border: none;
+      margin-top: 18px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .ebook-btn:hover {
+      background-color: #232659;
+    }
+
+    .ebook-unavailable-badge {
+      display: inline-flex;
+      align-items: center;
+      background-color: #fdf2f2;
+      border: 1px solid #d9827b;
+      color: #b2352b;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 7px 18px;
+      border-radius: 9999px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .booklet-card {
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px;
+      }
+
+      .booklet-cover {
+        width: 96px;
+        height: 132px;
+      }
+
+      .booklet-title {
+        font-size: 19px;
+      }
+
+      .booklet-notice-text {
+        padding-left: 0;
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="bg-[#fafafa] font-noto text-jtbf-dark antialiased min-h-screen flex flex-col selection:bg-jtbf-royal selection:text-white">
+
+  <!-- TOP BAR -->
+  <header class="bg-jtbf-navy text-white text-sm">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[54px] flex items-center justify-between">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="text-[13px] sm:text-[14px] font-normal text-white/90 whitespace-nowrap">文字サイズ</span>
+        <div class="inline-flex items-center gap-1.5" role="group" aria-label="Font size controls">
+          <button id="btn-size-standard" onclick="setFontSize('standard')"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded bg-white text-jtbf-navy border-2 border-white transition-all shadow-sm cursor-pointer">
+            標準
+          </button>
+          <button id="btn-size-large" onclick="setFontSize('large')"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all cursor-pointer">
+            大
+          </button>
+          <button id="btn-size-xlarge" onclick="setFontSize('xlarge')"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all cursor-pointer">
+            特大
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#english" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+          <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+          <span class="text-[15.8px] font-medium underline">EN</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGO & BRAND HEADER -->
+  <div class="bg-white border-b-[3px] border-[#3b4183]">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3.5 group text-inherit no-underline">
+        <div class="w-[50px] sm:w-[61px] h-[48px] sm:h-[58px] flex-shrink-0">
+          <img src="../assets/logo.png" alt="日タイ・ビジネスフォーラム ロゴ" class="w-full h-full object-contain" />
+        </div>
+        <div class="flex flex-col justify-center">
+          <div
+            class="font-mincho font-bold text-[19px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px] leading-tight group-hover:text-jtbf-royal transition-colors">
+            日タイ・ビジネスフォーラム
+          </div>
+          <div
+            class="font-noto text-[11px] sm:text-[13px] text-jtbf-muted tracking-[1.5px] sm:tracking-[1.97px] mt-0.5">
+            JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+          </div>
+        </div>
+      </a>
+
+      <!-- Header Member Login Button -->
+      <div class="flex items-center">
+        <a href="../index.html#login"
+          class="hidden sm:inline-flex items-center justify-center bg-[#3b4183] hover:bg-jtbf-royal-hover text-white font-bold text-[16px] sm:text-[18px] px-5 sm:px-6 py-2.5 sm:py-3 rounded border-2 border-[#3b4183] transition-all shadow-sm hover:shadow text-inherit no-underline">
+          会員ログイン
+        </a>
+        <!-- Mobile menu toggle button -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()"
+          class="sm:hidden p-2 rounded-md text-jtbf-navy hover:bg-slate-100 transition-colors cursor-pointer"
+          aria-label="Toggle Navigation">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="bg-white border-b border-jtbf-border relative z-20">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center justify-center gap-3 lg:gap-6 py-3 min-h-[72px]">
+        <a href="../index.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          ホーム
+        </a>
+        <a href="about.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          JTBFのご案内
+        </a>
+        <a href="economy.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          タイ国経済概況
+        </a>
+        <a href="relay-essays.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          リレーエッセイ
+        </a>
+        <a href="booklets.html"
+          class="bg-[#2e3170] text-white font-bold text-[16px] lg:text-[17px] px-5 lg:px-6 py-2.5 rounded-full transition-all shadow-sm text-inherit no-underline">
+          刊行冊子
+        </a>
+        <a href="links.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          タイ関連リンク集
+        </a>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden py-4 border-t border-slate-100 space-y-2">
+        <a href="../index.html"
+          class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          ホーム
+        </a>
+        <a href="about.html"
+          class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          JTBFのご案内
+        </a>
+        <a href="economy.html"
+          class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          タイ国経済概況
+        </a>
+        <a href="relay-essays.html"
+          class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          リレーエッセイ
+        </a>
+        <a href="booklets.html" class="block bg-[#2e3170] text-white font-bold text-[16px] px-4 py-2.5 rounded-lg">
+          刊行冊子
+        </a>
+        <a href="links.html"
+          class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          タイ関連リンク集
+        </a>
+        <div class="pt-2">
+          <a href="../index.html#login"
+            class="block w-full bg-[#3b4183] text-white font-bold text-[16px] py-3 rounded-lg text-center text-inherit no-underline">
+            会員ログイン
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- BREADCRUMB -->
+    <div class="text-[13px] text-gray-400 mb-6 flex items-center gap-1.5 font-normal">
+      <a href="../index.html" class="hover:underline text-gray-500">ホーム</a>
+      <span>〉</span>
+      <span class="text-gray-600">刊行冊子</span>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <div class="border-b-[2px] border-[#3b4183] pb-5 mb-10">
+      <h1 class="font-mincho text-[32px] sm:text-[40px] text-[#3b4183] font-bold tracking-[1.5px] leading-tight mb-3">
+        JTBF 刊行冊子集
+      </h1>
+      <p class="text-[14px] sm:text-[15.5px] text-[#555] leading-relaxed max-w-3xl">
+        2015年8月の設立以来はじめての刊行から数えて、現在は6冊になりました。<br />
+        うち5冊はこのサイト内で e-book 形式でご覧いただけます。
+      </p>
+    </div>
+
+    <!-- NOTICE BOX -->
+    <div class="booklet-notice">
+      <div class="booklet-notice-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a6b16" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span>e-book をご覧になる前に</span>
+      </div>
+      <p class="booklet-notice-text">
+        Microsoft Edge、Google Chrome、Safari など最新のブラウザーでご覧ください。Internet Explorer では正しく表示されません。
+      </p>
+    </div>
+
+    <!-- BOOKLET LIST -->
+    <div class="booklet-list">
+
+      <!-- Booklet 1 -->
+      <article class="booklet-card">
+        <div class="booklet-cover">表紙</div>
+        <div class="flex-1 min-w-0">
+          <h2 class="booklet-title">
+            「Bangkok in 1960's」<span class="booklet-subtitle">— 副題　バンコクの今昔</span>
+          </h2>
+          <p class="booklet-meta">刊行：2015年8月　／　増刷の予定はありません</p>
+          <p class="booklet-desc">
+            1960年代から半世紀に亘るタイの著しい変化を写真で見る貴重な写真集です。JTBF特別顧問の吉川敬夫氏よりご提供いただきました。
+          </p>
+          <button type="button" class="ebook-btn">
+            e-book を開く
+          </button>
+        </div>
+      </article>
+
+      <!-- Booklet 2 -->
+      <article class="booklet-card">
+        <div class="booklet-cover">表紙</div>
+        <div class="flex-1 min-w-0">
+          <h2 class="booklet-title">「タイローカルの旅」</h2>
+          <p class="booklet-meta">刊行：2015年8月　／　増刷の予定はありません</p>
+          <p class="booklet-desc">
+            JTBF観光委員会のメンバーが中心となり、タイ国政府観光庁(TAT)東京事務所と共同で開催した「タイ・ローカルの旅」の会員紀行文をまとめた冊子です。
+          </p>
+          <button type="button" class="ebook-btn">
+            e-book を開く
+          </button>
+        </div>
+      </article>
+
+      <!-- Booklet 3 -->
+      <article class="booklet-card">
+        <div class="booklet-cover">表紙</div>
+        <div class="flex-1 min-w-0">
+          <h2 class="booklet-title">「アユタヤ歴史遺産の旅」</h2>
+          <p class="booklet-meta">刊行：2016年4月　／　増刷の予定はありません</p>
+          <p class="booklet-desc">
+            2016年2月28日、JTBF観光部会と全日空会会員10名で実施した小旅行の記録です。
+          </p>
+          <button type="button" class="ebook-btn">
+            e-book を開く
+          </button>
+        </div>
+      </article>
+
+      <!-- Booklet 4 -->
+      <article class="booklet-card">
+        <div class="booklet-cover">表紙</div>
+        <div class="flex-1 min-w-0">
+          <h2 class="booklet-title">「タイローカルの魅力を訪ねて」</h2>
+          <p class="booklet-meta">刊行：2017年4月　／　増刷の予定はありません</p>
+          <p class="booklet-desc">
+            スコータイ王朝、ハリプンチャイ王朝、ランナータイ王朝の古都を旅した記録です。
+          </p>
+          <button type="button" class="ebook-btn">
+            e-book を開く
+          </button>
+        </div>
+      </article>
+
+      <!-- Booklet 5 -->
+      <article class="booklet-card">
+        <div class="booklet-cover">表紙</div>
+        <div class="flex-1 min-w-0">
+          <h2 class="booklet-title">「国境の地・メーホンソンへの旅」</h2>
+          <p class="booklet-meta">刊行：2018年8月　／　増刷の予定はありません</p>
+          <p class="booklet-desc">
+            豊かな自然と多民族文化を残す魅力的な観光地であり、日本兵の足跡が残された土地でもあるメーホンソンへの旅。
+          </p>
+          <button type="button" class="ebook-btn">
+            e-book を開く
+          </button>
+        </div>
+      </article>
+
+      <!-- Booklet 6 (No e-book) -->
+      <article class="booklet-card">
+        <div class="booklet-cover">表紙</div>
+        <div class="flex-1 min-w-0">
+          <h2 class="booklet-title">「日タイのビジネス交流を振り返る」</h2>
+          <p class="booklet-meta">刊行：2018年9月　／　増刷の予定はありません</p>
+          <p class="booklet-desc">
+            2018年2月20日にタイ大使館で開催された「日本企業とタイの歩み写真展」の展示をまとめた冊子です。
+          </p>
+          <span class="ebook-unavailable-badge">e-book の公開はありません</span>
+        </div>
+      </article>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#2e3170] text-white mt-auto">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-8 flex flex-col md:flex-row justify-between items-start gap-6">
+      <div class="space-y-1.5 text-white/95">
+        <p class="font-noto font-bold text-[16px] text-white">日タイ・ビジネスフォーラム 事務局</p>
+        <p class="font-noto text-[14px] leading-relaxed">
+          〒101-0051 東京都千代田区神田神保町1-15 内山ビル4階（日本タイ協会気付）
+        </p>
+        <p class="font-noto text-[14px]">
+          事務局長 野澤 俊夫　E-mail: <a href="mailto:jtbfjimukyoku@gmail.com"
+            class="hover:underline">jtbfjimukyoku@gmail.com</a>
+        </p>
+        <p class="font-noto text-[12px] text-white/70 pt-2">
+          Copyright © Since 2005 Japan-Thailand Business Forum. All Rights Reserved.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-[14px] font-noto">
+        <a href="privacy.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          個人情報の取扱い
+        </a>
+        <a href="help.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          サイトのご利用方法
+        </a>
+        <a href="../message/message-compose.html"
+          class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          お問い合わせ
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function setFontSize(size) {
+      document.documentElement.classList.remove('text-size-standard', 'text-size-large', 'text-size-xlarge');
+      document.querySelectorAll('#btn-size-standard, #btn-size-large, #btn-size-xlarge').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-jtbf-navy');
+        btn.classList.add('text-white');
+      });
+      const activeBtn = document.getElementById('btn-size-' + size);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-white');
+        activeBtn.classList.add('bg-white', 'text-jtbf-navy');
+      }
+      if (size !== 'standard') {
+        document.documentElement.classList.add('text-size-' + size);
+      }
+      localStorage.setItem('jtbf-font-size', size);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    const savedSize = localStorage.getItem('jtbf-font-size');
+    if (savedSize) {
+      setFontSize(savedSize);
+    }
+  </script>
+  <script src="../js/polish.js"></script>
+</body>
+
+</html>

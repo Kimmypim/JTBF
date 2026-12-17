@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Sakura">
+<ellipse id="Ellipse" cx="20" cy="11.2" rx="7.2" ry="10" fill="#F0B4BD"/>
+<ellipse id="Ellipse_2" cx="28.3693" cy="17.2807" rx="7.2" ry="10" transform="rotate(72 28.3693 17.2807)" fill="#F0B4BD"/>
+<ellipse id="Ellipse_3" cx="25.1725" cy="27.1194" rx="7.2" ry="10" transform="rotate(144 25.1725 27.1194)" fill="#F0B4BD"/>
+<ellipse id="Ellipse_4" cx="14.8275" cy="27.1194" rx="7.2" ry="10" transform="rotate(-144 14.8275 27.1194)" fill="#F0B4BD"/>
+<ellipse id="Ellipse_5" cx="11.6307" cy="17.2807" rx="7.2" ry="10" transform="rotate(-72 11.6307 17.2807)" fill="#F0B4BD"/>
+<circle id="Ellipse_6" cx="20" cy="20" r="2.8" fill="#F7D9DE"/>
+</g>
+</svg>

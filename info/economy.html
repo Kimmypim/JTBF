@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>タイ国経済概況 | 日タイ・ビジネスフォーラム (JTBF)</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700;800&family=Zen+Old+Mincho:wght@700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+
+  <style>
+    html.text-size-standard {
+      font-size: 16px;
+    }
+    html.text-size-large {
+      font-size: 18px;
+    }
+    html.text-size-xlarge {
+      font-size: 20px;
+    }
+    .font-mincho {
+      font-family: 'Zen Old Mincho', 'Shippori Mincho', serif;
+    }
+    .economy-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 44px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .economy-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+    .economy-page-title {
+      font-family: 'Zen Old Mincho', 'Shippori Mincho', serif;
+      font-weight: 700;
+      font-size: 32px;
+      color: #2e3170;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    @media (min-width: 640px) {
+      .economy-page-title {
+        font-size: 38px;
+      }
+    }
+    .economy-month-title {
+      font-family: 'Zen Old Mincho', 'Shippori Mincho', serif;
+      font-weight: 700;
+      font-size: 21px;
+      color: #2e3170;
+      margin-bottom: 10px;
+    }
+    .economy-lead {
+      font-size: 16px;
+      color: #333333;
+      line-height: 1.9;
+      margin-bottom: 34px;
+    }
+    .economy-section {
+      margin-bottom: 36px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #eceef4;
+      scroll-margin-top: 28px;
+    }
+    .economy-section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .economy-section-heading {
+      font-family: 'Zen Old Mincho', 'Shippori Mincho', serif;
+      font-weight: 700;
+      font-size: 23px;
+      color: #2e3170;
+      line-height: 1.4;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #e5e8f0;
+    }
+    .economy-body {
+      font-size: 15.5px;
+      color: #262626;
+      line-height: 1.95;
+      space-y: 14px;
+    }
+    .economy-body p + p {
+      margin-top: 14px;
+    }
+    .economy-source-box {
+      background-color: #f4f5fa;
+      border: 1.5px solid #3b4183;
+      border-radius: 6px;
+      padding: 18px 22px;
+      margin-top: 38px;
+    }
+    .economy-source-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #2e3170;
+      margin-bottom: 6px;
+    }
+    .economy-source-text {
+      font-size: 14px;
+      color: #3b4183;
+      line-height: 1.75;
+      padding-left: 24px;
+    }
+    .economy-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    @media (min-width: 961px) {
+      .economy-sidebar {
+        position: sticky;
+        top: 24px;
+      }
+    }
+    .economy-sidebar button.sidebar-menu-item {
+      background-color: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+    }
+    .economy-sidebar button.sidebar-menu-item:hover,
+    .economy-sidebar button.sidebar-menu-item.active {
+      background-color: #e8e9f7;
+      color: #2f3270;
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-[#fafafa] font-noto text-jtbf-dark antialiased min-h-screen flex flex-col selection:bg-jtbf-royal selection:text-white">
+
+  <!-- TOP BAR -->
+  <header class="bg-jtbf-navy text-white text-sm">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[54px] flex items-center justify-between">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="text-[13px] sm:text-[14px] font-normal text-white/90 whitespace-nowrap">文字サイズ</span>
+        <div class="inline-flex items-center gap-1.5" role="group" aria-label="Font size controls">
+          <button id="btn-size-standard" onclick="setFontSize('standard')"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded bg-white text-jtbf-navy border-2 border-white transition-all shadow-sm cursor-pointer">
+            標準
+          </button>
+          <button id="btn-size-large" onclick="setFontSize('large')"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all cursor-pointer">
+            大
+          </button>
+          <button id="btn-size-xlarge" onclick="setFontSize('xlarge')"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all cursor-pointer">
+            特大
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#english" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+          <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+          <span class="text-[15.8px] font-medium underline">EN</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGO & BRAND HEADER -->
+  <div class="bg-white border-b-[3px] border-[#3b4183]">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3.5 group text-inherit no-underline">
+        <div class="w-[50px] sm:w-[61px] h-[48px] sm:h-[58px] flex-shrink-0">
+          <img src="../assets/logo.png" alt="日タイ・ビジネスフォーラム ロゴ" class="w-full h-full object-contain" />
+        </div>
+        <div class="flex flex-col justify-center">
+          <div
+            class="font-mincho font-bold text-[19px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px] leading-tight group-hover:text-jtbf-royal transition-colors">
+            日タイ・ビジネスフォーラム
+          </div>
+          <div class="font-noto text-[11px] sm:text-[13px] text-jtbf-muted tracking-[1.5px] sm:tracking-[1.97px] mt-0.5">
+            JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+          </div>
+        </div>
+      </a>
+
+      <!-- Header Member Login Button -->
+      <div class="flex items-center">
+        <a href="../index.html#login"
+          class="hidden sm:inline-flex items-center justify-center bg-[#3b4183] hover:bg-jtbf-royal-hover text-white font-bold text-[16px] sm:text-[18px] px-5 sm:px-6 py-2.5 sm:py-3 rounded border-2 border-[#3b4183] transition-all shadow-sm hover:shadow text-inherit no-underline">
+          会員ログイン
+        </a>
+        <!-- Mobile menu toggle button -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()"
+          class="sm:hidden p-2 rounded-md text-jtbf-navy hover:bg-slate-100 transition-colors cursor-pointer"
+          aria-label="Toggle Navigation">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="bg-white border-b border-jtbf-border relative z-20">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center justify-center gap-3 lg:gap-6 py-3 min-h-[72px]">
+        <a href="../index.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          ホーム
+        </a>
+        <a href="about.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          JTBFのご案内
+        </a>
+        <a href="economy.html"
+          class="bg-[#2e3170] text-white font-bold text-[16px] lg:text-[17px] px-5 lg:px-6 py-2.5 rounded-full transition-all shadow-sm text-inherit no-underline">
+          タイ国経済概況
+        </a>
+        <a href="relay-essays.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          リレーエッセイ
+        </a>
+        <a href="booklets.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          刊行冊子
+        </a>
+        <a href="links.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          タイ関連リンク集
+        </a>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden py-4 border-t border-slate-100 space-y-2">
+        <a href="../index.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          ホーム
+        </a>
+        <a href="about.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          JTBFのご案内
+        </a>
+        <a href="economy.html" class="block bg-[#2e3170] text-white font-bold text-[16px] px-4 py-2.5 rounded-lg">
+          タイ国経済概況
+        </a>
+        <a href="relay-essays.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          リレーエッセイ
+        </a>
+        <a href="booklets.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          刊行冊子
+        </a>
+        <a href="links.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          タイ関連リンク集
+        </a>
+        <div class="pt-2">
+          <a href="../index.html#login"
+            class="block w-full bg-[#3b4183] text-white font-bold text-[16px] py-3 rounded-lg text-center text-inherit no-underline">
+            会員ログイン
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- BREADCRUMB -->
+    <div class="text-[13px] text-gray-400 mb-6 flex items-center gap-1.5 font-normal">
+      <a href="../index.html" class="hover:underline text-gray-500">ホーム</a>
+      <span>〉</span>
+      <span class="text-gray-500">タイ国経済概況</span>
+      <span>〉</span>
+      <span id="breadcrumb-month" class="text-gray-600">2026年8月</span>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <div class="border-b-[2px] border-[#3b4183] pb-4 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <h1 class="font-mincho text-[32px] sm:text-[40px] text-[#3b4183] font-bold tracking-[1.5px] leading-tight shrink-0">
+        タイ国経済概況
+      </h1>
+      <p id="report-lead" class="text-[14px] sm:text-[14.5px] text-[#666] leading-relaxed md:max-w-[440px]">
+        2026年8月 — 2026年上半期の貿易・投資は総じて堅調。デジタルとAI関連のデータセンター投資が投資申請額を押し上げました。
+      </p>
+    </div>
+
+    <div class="economy-layout">
+
+      <!-- LEFT COLUMN: MAIN REPORT -->
+      <article>
+
+        <!-- Section 1 -->
+        <section id="sec-1" class="economy-section">
+          <h2 class="economy-section-heading">1. 景気動向</h2>
+          <div id="report-sec-1" class="economy-body">
+            <p>
+              タイ商務省は7月24日、2026年上半期の輸出額が前年同期比＋17.6%の1,967.4億米ドル、輸入額が同＋38.0%の2,284.9億米ドルとなり、貿易収支は▲317.4億米ドルの赤字だったと発表しました。品目別では、主要工業製品が同＋21.6%の1,645.7億米ドル、うち電子製品・部品が同＋53.6%の516.9億米ドルと大きく伸びた一方、農産品・加工品は同▲3.2%の265.6億米ドルとなりました。
+            </p>
+            <p>
+              国・地域別の輸出額では米国向けが同＋41.1%の471.5億米ドルで首位。ASEAN9ヵ国向けは同＋12.2%の411.7億米ドルとなりました。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2 -->
+        <section id="sec-2" class="economy-section">
+          <h2 class="economy-section-heading">2. 投資動向</h2>
+          <div id="report-sec-2" class="economy-body">
+            <p>
+              BOIは7月23日、2026年上半期の投資申請額が前年同期比＋37.0%の1.47兆バーツ（約436億米ドル）、申請件数は1,299件だったと発表しました。分野別ではデジタル分野が1.12兆バーツで最大、電気・電子分野が1,202億バーツで続きます。国・地域別ではシンガポールが首位、日本は328億バーツでした。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section id="sec-3" class="economy-section">
+          <h2 class="economy-section-heading">3. 金融動向</h2>
+          <div id="report-sec-3" class="economy-body">
+            <p>
+              タイ中央銀行（BOT）によると、2026年6月末時点の預金残高は27兆1,200億バーツ（前年同月比＋4.7%）、貸金残高は31兆2,000億バーツ（同＋2.6%）。政策金利は6月24日に1.00%で据え置かれました。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 4 -->
+        <section id="sec-4" class="economy-section">
+          <h2 class="economy-section-heading">4. 政治動向、その他</h2>
+          <div id="report-sec-4" class="economy-body">
+            <p>
+              タイ国鉄（SRT）はレッド・ライン延伸2区間の建設契約を締結し、7月23日に着工しました。2029年開通予定です。また、タイ空港公社（AOT）によると2026年7月の主要6空港の利用者数は前年同月比▲2.0%の958.8万人でした。
+            </p>
+          </div>
+        </section>
+
+        <!-- Source Notice Box -->
+        <div class="economy-source-box">
+          <div class="economy-source-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2e3170" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>出典について</span>
+          </div>
+          <p id="report-source" class="economy-source-text">
+            当記事は、三井住友銀行バンコク支店がとりまとめた資料を、同支店のご好意により利用させていただいています。（2026年8月11日）
+          </p>
+        </div>
+      </article>
+
+      <!-- RIGHT COLUMN: SIDEBAR (Unified Site Style) -->
+      <aside class="economy-sidebar">
+        <div class="bg-white border border-[#e4e7f0] rounded-lg p-5 divide-y divide-slate-100">
+
+          <!-- Past Reports Section -->
+          <div class="pb-4">
+            <h3 class="font-noto font-bold text-[#3b4183] text-lg mb-2 px-3">過去の概況を読む</h3>
+            <ul class="space-y-1 text-[15px] text-[#262b55]">
+              <li>
+                <button type="button" class="sidebar-menu-item active" data-month="2026-08" onclick="selectMonth('2026-08')">
+                  <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                  <span>2026年8月（表示中）</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="sidebar-menu-item" data-month="2026-07" onclick="selectMonth('2026-07')">
+                  <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                  <span>2026年7月</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="sidebar-menu-item" data-month="2026-06" onclick="selectMonth('2026-06')">
+                  <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                  <span>2026年6月</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="sidebar-menu-item" data-month="2026-05" onclick="selectMonth('2026-05')">
+                  <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                  <span>2026年5月</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="sidebar-menu-item" onclick="openArchiveModal()">
+                  <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                  <span>バックナンバー一覧</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Table of Contents Section -->
+          <div class="pt-4">
+            <h3 class="font-noto font-bold text-[#3b4183] text-lg mb-2 px-3">このページの目次</h3>
+            <ul class="space-y-1 text-[15px] text-[#262b55]">
+              <li>
+                <a href="#sec-1" class="sidebar-menu-item">
+                  <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                  <span>1. 景気動向</span>
+                </a>
+              </li>
+              <li>
+                <a href="#sec-2" class="sidebar-menu-item">
+                  <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                  <span>2. 投資動向</span>
+                </a>
+              </li>
+              <li>
+                <a href="#sec-3" class="sidebar-menu-item">
+                  <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                  <span>3. 金融動向</span>
+                </a>
+              </li>
+              <li>
+                <a href="#sec-4" class="sidebar-menu-item">
+                  <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                  <span>4. 政治動向、その他</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- BACK NUMBER MODAL -->
+  <div id="archive-modal"
+    class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+    onclick="if(event.target === this) closeArchiveModal()">
+    <div class="bg-white rounded-lg max-w-md w-full p-6 shadow-xl border border-gray-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-gray-200 pb-3">
+        <h3 class="font-mincho font-bold text-[18px] text-[#2e3170]">バックナンバー一覧</h3>
+        <button type="button" onclick="closeArchiveModal()"
+          class="text-gray-400 hover:text-gray-700 text-xl leading-none px-2 py-1 cursor-pointer"
+          aria-label="閉じる">
+          ×
+        </button>
+      </div>
+      <ul class="space-y-1 text-[14.5px] text-[#262b55]">
+        <li>
+          <button type="button" class="sidebar-menu-item bg-transparent border-none text-left cursor-pointer" onclick="selectMonth('2026-08'); closeArchiveModal();">
+            <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+            <span>2026年8月 — デジタル・AI投資が申請額を牽引</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="sidebar-menu-item bg-transparent border-none text-left cursor-pointer" onclick="selectMonth('2026-07'); closeArchiveModal();">
+            <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+            <span>2026年7月 — 電子部品輸出が好調を維持</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="sidebar-menu-item bg-transparent border-none text-left cursor-pointer" onclick="selectMonth('2026-06'); closeArchiveModal();">
+            <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+            <span>2026年6月 — 政策金利1.00%据え置き</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="sidebar-menu-item bg-transparent border-none text-left cursor-pointer" onclick="selectMonth('2026-05'); closeArchiveModal();">
+            <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+            <span>2026年5月 — 第1四半期GDPと観光回復</span>
+          </button>
+        </li>
+      </ul>
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="closeArchiveModal()"
+          class="bg-[#2e3170] hover:bg-[#232659] text-white font-bold text-[13px] px-5 py-2 rounded cursor-pointer">
+          閉じる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#2e3170] text-white mt-auto">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-8 flex flex-col md:flex-row justify-between items-start gap-6">
+      <div class="space-y-1.5 text-white/95">
+        <p class="font-noto font-bold text-[16px] text-white">日タイ・ビジネスフォーラム 事務局</p>
+        <p class="font-noto text-[14px] leading-relaxed">
+          〒101-0051 東京都千代田区神田神保町1-15 内山ビル4階（日本タイ協会気付）
+        </p>
+        <p class="font-noto text-[14px]">
+          事務局長 野澤 俊夫　E-mail: <a href="mailto:jtbfjimukyoku@gmail.com"
+            class="hover:underline">jtbfjimukyoku@gmail.com</a>
+        </p>
+        <p class="font-noto text-[12px] text-white/70 pt-2">
+          Copyright © Since 2005 Japan-Thailand Business Forum. All Rights Reserved.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-[14px] font-noto">
+        <a href="privacy.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          個人情報の取扱い
+        </a>
+        <a href="help.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          サイトのご利用方法
+        </a>
+        <a href="../message/message-compose.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          お問い合わせ
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const REPORTS = {
+      '2026-08': {
+        label: '2026年8月',
+        lead: '2026年上半期の貿易・投資は総じて堅調。デジタルとAI関連のデータセンター投資が投資申請額を押し上げました。',
+        sec1: [
+          'タイ商務省は7月24日、2026年上半期の輸出額が前年同期比＋17.6%の1,967.4億米ドル、輸入額が同＋38.0%の2,284.9億米ドルとなり、貿易収支は▲317.4億米ドルの赤字だったと発表しました。品目別では、主要工業製品が同＋21.6%の1,645.7億米ドル、うち電子製品・部品が同＋53.6%の516.9億米ドルと大きく伸びた一方、農産品・加工品は同▲3.2%の265.6億米ドルとなりました。',
+          '国・地域別の輸出額では米国向けが同＋41.1%の471.5億米ドルで首位。ASEAN9ヵ国向けは同＋12.2%の411.7億米ドルとなりました。'
+        ],
+        sec2: [
+          'BOIは7月23日、2026年上半期の投資申請額が前年同期比＋37.0%の1.47兆バーツ（約436億米ドル）、申請件数は1,299件だったと発表しました。分野別ではデジタル分野が1.12兆バーツで最大、電気・電子分野が1,202億バーツで続きます。国・地域別ではシンガポールが首位、日本は328億バーツでした。'
+        ],
+        sec3: [
+          'タイ中央銀行（BOT）によると、2026年6月末時点の預金残高は27兆1,200億バーツ（前年同月比＋4.7%）、貸金残高は31兆2,000億バーツ（同＋2.6%）。政策金利は6月24日に1.00%で据え置かれました。'
+        ],
+        sec4: [
+          'タイ国鉄（SRT）はレッド・ライン延伸2区間の建設契約を締結し、7月23日に着工しました。2029年開通予定です。また、タイ空港公社（AOT）によると2026年7月の主要6空港の利用者数は前年同月比▲2.0%の958.8万人でした。'
+        ],
+        source: '当記事は、三井住友銀行バンコク支店がとりまとめた資料を、同支店のご好意により利用させていただいています。（2026年8月11日）'
+      },
+      '2026-07': {
+        label: '2026年7月',
+        lead: '電子部品およびコンピュータ関連製品の輸出が引き続き堅調に推移し、製造業の稼働率を支えました。',
+        sec1: [
+          'タイ商務省によると、2026年5月の輸出額は前年同月比＋14.2%となり、特に電子製品・半導体関連が全体を牽引しました。個人消費は緩やかな回復基調を維持しています。'
+        ],
+        sec2: [
+          'BOIへの新規投資申請では、クラウドインフラやデータセンター関連の大型案件が相次ぎ、東部経済回廊（EEC）への資本流入が続いています。'
+        ],
+        sec3: [
+          'タイ中央銀行（BOT）は金融政策委員会にて政策金利を1.00%に据え置き、家計債務の推移とインフレ動向を慎重に見極める姿勢を示しました。'
+        ],
+        sec4: [
+          '政府は観光振興策とインフラ整備計画の進捗を確認し、2026年後半に向けた外国人観光客誘致の強化方針を打ち出しました。'
+        ],
+        source: '当記事は、三井住友銀行バンコク支店がとりまとめた資料を、同支店のご好意により利用させていただいています。（2026年7月10日）'
+      },
+      '2026-06': {
+        label: '2026年6月',
+        lead: '外需の回復と観光収入の積み上がりを背景に、タイ経済は底堅い推移を続けています。',
+        sec1: [
+          '主要工業製品の輸出が前年同期を上回るペースで推移した一方、自動車国内販売は信用審査の厳格化により慎重な動きが続きました。'
+        ],
+        sec2: [
+          '日系企業による既存拠点の高付加価値化や省エネ設備投資の申請が増加傾向にあり、サプライチェーンの再編が進んでいます。'
+        ],
+        sec3: [
+          'バーツ相場は米ドル動向に連動しつつ比較的安定したレンジで推移し、短期金利は落ち着いた水準を維持しました。'
+        ],
+        sec4: [
+          'バンコク首都圏の都市鉄道網延伸やスワンナプーム空港の運用効率化に向けた取り組みが着実に進展しています。'
+        ],
+        source: '当記事は、三井住友銀行バンコク支店がとりまとめた資料を、同支店のご好意により利用させていただいています。（2026年6月11日）'
+      },
+      '2026-05': {
+        label: '2026年5月',
+        lead: '2026年第1四半期は観光業と輸出の持ち直しが下支えとなり、緩やかな拡大基調を維持しました。',
+        sec1: [
+          '国家経済社会開発評議会（NESDC）の発表によると、第1四半期の実質GDPはサービス輸出と民間消費に支えられ堅調に推移しました。'
+        ],
+        sec2: [
+          '再生可能エネルギーや次世代モビリティ分野への投資優遇措置が活用され、海外企業からの問い合わせが増加しています。'
+        ],
+        sec3: [
+          '消費者物価指数（CPI）はエネルギー価格の安定もあり落ち着いた水準で推移しており、金融環境は緩和的な状態が続きました。'
+        ],
+        sec4: [
+          'ソンクラーン連休期間の国内外旅行者数は前年を上回り、地方都市を含めた観光需要の広がりが確認されました。'
+        ],
+        source: '当記事は、三井住友銀行バンコク支店がとりまとめた資料を、同支店のご好意により利用させていただいています。（2026年5月12日）'
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function selectMonth(key) {
+      const r = REPORTS[key];
+      if (!r) return;
+      document.getElementById('breadcrumb-month').textContent = r.label;
+      document.getElementById('report-lead').textContent = `${r.label} — ${r.lead}`;
+      document.getElementById('report-sec-1').innerHTML = r.sec1.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+      document.getElementById('report-sec-2').innerHTML = r.sec2.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+      document.getElementById('report-sec-3').innerHTML = r.sec3.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+      document.getElementById('report-sec-4').innerHTML = r.sec4.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+      document.getElementById('report-source').textContent = r.source;
+
+      document.querySelectorAll('.sidebar-menu-item[data-month]').forEach((btn) => {
+        const m = btn.dataset.month;
+        const isCurrent = m === key;
+        btn.classList.toggle('active', isCurrent);
+        const labelSpan = btn.querySelector('span:last-child');
+        if (labelSpan && REPORTS[m]) {
+          labelSpan.textContent = isCurrent ? `${REPORTS[m].label}（表示中）` : REPORTS[m].label;
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openArchiveModal() {
+      document.getElementById('archive-modal').classList.remove('hidden');
+    }
+
+    function closeArchiveModal() {
+      document.getElementById('archive-modal').classList.add('hidden');
+    }
+
+    function setFontSize(size) {
+      document.documentElement.classList.remove('text-size-standard', 'text-size-large', 'text-size-xlarge');
+      document.querySelectorAll('#btn-size-standard, #btn-size-large, #btn-size-xlarge').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-jtbf-navy');
+        btn.classList.add('text-white');
+      });
+      const activeBtn = document.getElementById('btn-size-' + size);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-white');
+        activeBtn.classList.add('bg-white', 'text-jtbf-navy');
+      }
+      if (size !== 'standard') {
+        document.documentElement.classList.add('text-size-' + size);
+      }
+      localStorage.setItem('jtbf-font-size', size);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    const savedSize = localStorage.getItem('jtbf-font-size');
+    if (savedSize) {
+      setFontSize(savedSize);
+    }
+  </script>
+  <script src="../js/polish.js"></script>
+</body>
+
+</html>

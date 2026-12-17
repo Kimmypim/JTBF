@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>議事録・活動記録 ─ 運営委員会 議事録 ─ JTBF 事務局管理</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+    rel="stylesheet" />
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .minute-row {
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .minute-row:hover {
+      background-color: #f8faff;
+      border-color: #3b4183;
+    }
+  </style>
+</head>
+
+<body class="fs-normal min-h-screen flex flex-col bg-white">
+
+  <!-- ═══════════════════════════════════════════════════
+     1. TOP BAR
+════════════════════════════════════════════════════ -->
+  <div class="bg-[#2f3270] text-white flex items-center px-6 h-[54px] text-sm">
+    <div class="max-w-[1280px] w-full mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="text-white text-sm">文字サイズ</span>
+        <button onclick="setFontSize('normal')" id="fs-normal"
+          class="h-9 px-3.5 rounded bg-white text-[#2f3270] font-bold text-sm border-2 border-white transition-colors duration-200">
+          標準
+        </button>
+        <button onclick="setFontSize('large')" id="fs-large"
+          class="h-9 px-3 rounded text-white font-bold text-sm border-2 border-white hover:bg-white/10 transition-colors duration-200">
+          大
+        </button>
+        <button onclick="setFontSize('xlarge')" id="fs-xlarge"
+          class="h-9 px-3.5 rounded text-white font-bold text-sm border-2 border-white hover:bg-white/10 transition-colors duration-200">
+          特大
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+          <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+          <span class="text-[15.8px] font-medium underline">EN</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+     2. LOGIN BAR (Admin Status)
+════════════════════════════════════════════════════ -->
+  <div class="bg-[#fbf4f3] border-b border-[#eed9d6] h-[55px] flex items-center px-6">
+    <div
+      class="max-w-[1280px] w-full mx-auto flex items-center justify-between text-[15px] sm:text-[16px] text-[#262626]">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span>会員ページ　ログイン中：</span>
+        <strong class="font-bold">野澤 俊夫 様</strong>
+        <span class="text-gray-600">（事務局・教育労働委員会）</span>
+        <span class="bg-[#2f3270] text-white text-[11px] font-bold px-2 py-0.5 rounded ml-2">管理者認証済</span>
+      </div>
+      <button onclick="doLogout()"
+        class="bg-white hover:bg-[#b2352b] hover:text-white text-[#b2352b] font-bold text-[14px] sm:text-[15px] px-3.5 py-1.5 rounded-lg border-2 border-[#b2352b] transition-colors duration-200 shadow-xs cursor-pointer">
+        ログアウト
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+     3. HEADER
+════════════════════════════════════════════════════ -->
+  <header class="bg-white border-b-[3px] border-[#3b4183] py-4 px-6">
+    <div class="max-w-[1280px] w-full mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <!-- Logo & Title -->
+      <a href="../index.html" class="flex items-center gap-3.5 text-inherit no-underline">
+        <img src="../assets/logo.png" alt="JTBF Logo" class="w-[58px] h-[58px] object-contain flex-shrink-0" />
+        <div>
+          <div class="font-mincho font-bold text-[22px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px]">
+            日タイ・ビジネスフォーラム
+          </div>
+          <div class="text-[13px] sm:text-[14px] text-[#514e5e] tracking-[1.97px] font-normal">
+            JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+          </div>
+        </div>
+      </a>
+
+      <!-- Top Navigation Buttons -->
+      <div class="flex items-center gap-3">
+        <a href="../message/message-compose.html"
+          class="border-2 border-[#3b4183] text-[#3b4183] hover:bg-[#3b4183] hover:text-white font-bold text-[15.8px] h-[46px] px-4 rounded flex items-center gap-2 transition-colors duration-200">
+          <img src="../assets/mail.png" alt="Mail" class="w-[22px] h-[22px] object-contain" />
+          <span>メッセージ送信</span>
+        </a>
+        <a href="../index.html"
+          class="border-2 border-[#3b4183] text-[#3b4183] hover:bg-[#3b4183] hover:text-white font-bold text-[15.8px] h-[46px] px-4 rounded flex items-center justify-center transition-colors duration-200">
+          ホームページ･トップ
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════
+     4. BREADCRUMB / BACK (Figma Node 1712:5270)
+════════════════════════════════════════════════════ -->
+  <div class="bg-white">
+    <div class="max-w-[1280px] w-full mx-auto px-6 py-4 flex items-center gap-3 text-[15px] sm:text-[15.8px]">
+      <a href="../member/member.html"
+        class="inline-flex items-center gap-1.5 text-[#2c3168] font-mincho font-bold hover:underline transition-colors">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        戻る
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+     5. MAIN WORKSPACE (Figma Node 1712:5269 ─ Section)
+════════════════════════════════════════════════════ -->
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-4 pb-16">
+
+    <!-- Big Canvas Frame (#F7F8FA / rounded-24px) -->
+    <div class="w-full bg-[#F7F8FA] rounded-[24px] p-6 sm:p-10 lg:p-12 space-y-6 border border-gray-100">
+
+      <!-- Header area of Frame -->
+      <div class="flex items-center gap-3 flex-wrap">
+        <div class="bg-[#2e3170] w-[3.5px] h-[32px] rounded-[6px]"></div>
+        <h1 class="font-bold text-[24px] sm:text-[26px] text-[#333]">
+          議事録・活動記録
+        </h1>
+        <span class="bg-[#2f3270] text-white text-[13px] font-bold px-3 py-1 rounded-full">
+          運営委員会 議事録
+        </span>
+      </div>
+
+      <!-- 2 Columns Layout: Left Content + Right Sidebar -->
+      <div class="flex flex-col lg:flex-row items-start gap-8">
+
+        <!-- Left Column: Search Card + Records List -->
+        <div class="flex-1 w-full space-y-6">
+
+          <!-- PDF Search & Filter Card (Figma Node 1712:5276) -->
+          <div
+            class="bg-white rounded-[8px] p-6 shadow-[0px_4px_16px_0px_rgba(26,28,77,0.05)] border border-[#e1e4ef] space-y-5">
+            <!-- Search field -->
+            <div
+              class="flex items-center border-[1.5px] border-[#bfc4dc] focus-within:border-[#2f3270] rounded-[6px] h-[45px] pl-4 pr-1.5 transition-colors">
+              <svg class="w-5 h-5 text-[#838aa6] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input type="text" id="minutes-search-input" oninput="filterMinutes()"
+                class="flex-1 px-3 text-[16px] text-[#333] placeholder-[#838aa6] focus:outline-none bg-transparent"
+                placeholder="ファイル名・タイトルで検索" />
+              <button type="button" onclick="filterMinutes()"
+                class="bg-[#2f3270] hover:bg-[#25285c] text-white font-bold text-[15px] h-[35px] px-6 rounded-[4px] tracking-[1.2px] transition-colors cursor-pointer flex-shrink-0">
+                検索
+              </button>
+            </div>
+
+            <div class="h-px bg-[#e1e4ef]"></div>
+
+            <!-- Filters Row -->
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <!-- Year filter -->
+              <div class="relative">
+                <select id="filter-year" onchange="filterMinutes()"
+                  class="bg-white border-[1.5px] border-[#bfc4dc] text-[#2f3270] font-bold text-[15px] h-[36px] pl-4 pr-8 rounded-[22px] cursor-pointer focus:outline-none appearance-none hover:border-[#2f3270] transition-colors">
+                  <option value="all">年度</option>
+                  <option value="令和7年度">令和7年度</option>
+                  <option value="令和6年度">令和6年度</option>
+                  <option value="令和5年度">令和5年度</option>
+                  <option value="令和4年度以前">令和4年度以前</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-[#2f3270]">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Type filter -->
+              <div class="relative">
+                <select id="filter-type" onchange="filterMinutes()"
+                  class="bg-white border-[1.5px] border-[#bfc4dc] text-[#2f3270] font-bold text-[15px] h-[36px] pl-4 pr-8 rounded-[22px] cursor-pointer focus:outline-none appearance-none hover:border-[#2f3270] transition-colors">
+                  <option value="all">種別</option>
+                  <option value="議事録">議事録</option>
+                  <option value="活動報告">活動報告</option>
+                  <option value="資料">資料</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-[#2f3270]">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Sort filter -->
+              <div class="relative">
+                <select id="filter-sort" onchange="filterMinutes()"
+                  class="bg-white border-[1.5px] border-[#bfc4dc] text-[#2f3270] font-bold text-[15px] h-[36px] pl-4 pr-8 rounded-[22px] cursor-pointer focus:outline-none appearance-none hover:border-[#2f3270] transition-colors">
+                  <option value="newest">並び順</option>
+                  <option value="oldest">古い順</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-[#2f3270]">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Bar: Upload PDF button -->
+          <div class="flex justify-end">
+            <a href="admin-upload-pdf.html"
+              class="inline-flex items-center gap-2 bg-white border border-[#b02a2a] text-[#b02a2a] hover:bg-[#b02a2a] hover:text-white font-bold text-[14px] h-[40px] px-4 rounded-[6px] transition-colors shadow-xs">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              <span>PDFをアップロード</span>
+            </a>
+          </div>
+
+          <!-- ══════════════════════════════════════════
+             LIST OF MINUTES BY FISCAL YEAR
+        ═══════════════════════════════════════════ -->
+          <div id="minutes-list-container" class="space-y-8">
+
+            <!-- 1. 令和7年度 (Figma Node 1712:5345) -->
+            <div class="year-group space-y-3" data-year="令和7年度">
+              <div class="flex items-center gap-2 pb-1">
+                <div class="bg-[#2e3170] w-[3px] h-[18px] rounded-[3px]"></div>
+                <h2 class="font-bold text-[18px] text-[#333]">令和7年度</h2>
+              </div>
+
+              <!-- Item 1 -->
+              <div
+                class="minute-row bg-white rounded-[6px] p-4 border border-[#e1e4ef] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs"
+                data-title="令和7年度 第四回JTBF運営委員会の議事録" data-date="2026-06-18">
+                <div class="flex items-start sm:items-center gap-4 flex-wrap">
+                  <span class="text-[#777] text-[12px] font-mono w-[85px] shrink-0">2026-06-18</span>
+                  <div>
+                    <h3 class="font-bold text-[14px] text-[#333]">令和7年度 第四回JTBF運営委員会の議事録</h3>
+                    <span class="text-[#777] text-[11px]">PDF・412 KB</span>
+                  </div>
+                </div>
+                <button onclick="openPdfModal('令和7年度 第四回JTBF運営委員会の議事録', '2026-06-18', '412 KB')"
+                  class="border border-[#3b4183] bg-white text-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[12px] font-bold px-3.5 py-1.5 rounded-[4px] inline-flex items-center gap-1 self-start sm:self-auto transition-colors cursor-pointer">
+                  <span>PDFを開</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Item 2 -->
+              <div
+                class="minute-row bg-white rounded-[6px] p-4 border border-[#e1e4ef] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs"
+                data-title="令和7年度 第三回JTBF運営委員会の議事録" data-date="2026-03-14">
+                <div class="flex items-start sm:items-center gap-4 flex-wrap">
+                  <span class="text-[#777] text-[12px] font-mono w-[85px] shrink-0">2026-03-14</span>
+                  <div>
+                    <h3 class="font-bold text-[14px] text-[#333]">令和7年度 第三回JTBF運営委員会の議事録</h3>
+                    <span class="text-[#777] text-[11px]">PDF・388 KB</span>
+                  </div>
+                </div>
+                <button onclick="openPdfModal('令和7年度 第三回JTBF運営委員会の議事録', '2026-03-14', '388 KB')"
+                  class="border border-[#3b4183] bg-white text-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[12px] font-bold px-3.5 py-1.5 rounded-[4px] inline-flex items-center gap-1 self-start sm:self-auto transition-colors cursor-pointer">
+                  <span>PDFを開</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. 令和6年度 (Figma Node 1712:5365) -->
+            <div class="year-group space-y-3" data-year="令和6年度">
+              <div class="flex items-center gap-2 pb-1">
+                <div class="bg-[#2e3170] w-[3px] h-[18px] rounded-[3px]"></div>
+                <h2 class="font-bold text-[18px] text-[#333]">令和6年度</h2>
+              </div>
+
+              <!-- Item 3 -->
+              <div
+                class="minute-row bg-white rounded-[6px] p-4 border border-[#e1e4ef] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs"
+                data-title="令和6年度 第二回JTBF運営委員会の議事録" data-date="2025-12-27">
+                <div class="flex items-start sm:items-center gap-4 flex-wrap">
+                  <span class="text-[#777] text-[12px] font-mono w-[85px] shrink-0">2025-12-27</span>
+                  <div>
+                    <h3 class="font-bold text-[14px] text-[#333]">令和6年度 第二回JTBF運営委員会の議事録</h3>
+                    <span class="text-[#777] text-[11px]">PDF・401 KB</span>
+                  </div>
+                </div>
+                <button onclick="openPdfModal('令和6年度 第二回JTBF運営委員会の議事録', '2025-12-27', '401 KB')"
+                  class="border border-[#3b4183] bg-white text-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[12px] font-bold px-3.5 py-1.5 rounded-[4px] inline-flex items-center gap-1 self-start sm:self-auto transition-colors cursor-pointer">
+                  <span>PDFを開</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Item 4 -->
+              <div
+                class="minute-row bg-white rounded-[6px] p-4 border border-[#e1e4ef] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs"
+                data-title="令和6年度 第一回JTBF運営委員会の議事録" data-date="2025-09-13">
+                <div class="flex items-start sm:items-center gap-4 flex-wrap">
+                  <span class="text-[#777] text-[12px] font-mono w-[85px] shrink-0">2025-09-13</span>
+                  <div>
+                    <h3 class="font-bold text-[14px] text-[#333]">令和6年度 第一回JTBF運営委員会の議事録</h3>
+                    <span class="text-[#777] text-[11px]">PDF・366 KB</span>
+                  </div>
+                </div>
+                <button onclick="openPdfModal('令和6年度 第一回JTBF運営委員会の議事録', '2025-09-13', '366 KB')"
+                  class="border border-[#3b4183] bg-white text-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[12px] font-bold px-3.5 py-1.5 rounded-[4px] inline-flex items-center gap-1 self-start sm:self-auto transition-colors cursor-pointer">
+                  <span>PDFを開</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. 令和5年度 (Figma Node 1712:5385) -->
+            <div class="year-group space-y-3" data-year="令和5年度">
+              <div class="flex items-center gap-2 pb-1">
+                <div class="bg-[#2e3170] w-[3px] h-[18px] rounded-[3px]"></div>
+                <h2 class="font-bold text-[18px] text-[#333]">令和5年度</h2>
+              </div>
+
+              <!-- Item 5 -->
+              <div
+                class="minute-row bg-white rounded-[6px] p-4 border border-[#e1e4ef] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs"
+                data-title="令和5年度 第四回JTBF運営委員会の議事録" data-date="2024-06-18">
+                <div class="flex items-start sm:items-center gap-4 flex-wrap">
+                  <span class="text-[#777] text-[12px] font-mono w-[85px] shrink-0">2024-06-18</span>
+                  <div>
+                    <h3 class="font-bold text-[14px] text-[#333]">令和5年度 第四回JTBF運営委員会の議事録</h3>
+                    <span class="text-[#777] text-[11px]">PDF・420 KB</span>
+                  </div>
+                </div>
+                <button onclick="openPdfModal('令和5年度 第四回JTBF運営委員会の議事録', '2024-06-18', '420 KB')"
+                  class="border border-[#3b4183] bg-white text-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[12px] font-bold px-3.5 py-1.5 rounded-[4px] inline-flex items-center gap-1 self-start sm:self-auto transition-colors cursor-pointer">
+                  <span>PDFを開</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Item 6 -->
+              <div
+                class="minute-row bg-white rounded-[6px] p-4 border border-[#e1e4ef] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs"
+                data-title="令和5年度 第三回JTBF運営委員会の議事録" data-date="2024-03-14">
+                <div class="flex items-start sm:items-center gap-4 flex-wrap">
+                  <span class="text-[#777] text-[12px] font-mono w-[85px] shrink-0">2024-03-14</span>
+                  <div>
+                    <h3 class="font-bold text-[14px] text-[#333]">令和5年度 第三回JTBF運営委員会の議事録</h3>
+                    <span class="text-[#777] text-[11px]">PDF・397 KB</span>
+                  </div>
+                </div>
+                <button onclick="openPdfModal('令和5年度 第三回JTBF運営委員会の議事録', '2024-03-14', '397 KB')"
+                  class="border border-[#3b4183] bg-white text-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[12px] font-bold px-3.5 py-1.5 rounded-[4px] inline-flex items-center gap-1 self-start sm:self-auto transition-colors cursor-pointer">
+                  <span>PDFを開</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Item 7 -->
+              <div
+                class="minute-row bg-white rounded-[6px] p-4 border border-[#e1e4ef] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs"
+                data-title="令和5年度 第二回JTBF運営委員会の議事録" data-date="2023-12-27">
+                <div class="flex items-start sm:items-center gap-4 flex-wrap">
+                  <span class="text-[#777] text-[12px] font-mono w-[85px] shrink-0">2023-12-27</span>
+                  <div>
+                    <h3 class="font-bold text-[14px] text-[#333]">令和5年度 第二回JTBF運営委員会の議事録</h3>
+                    <span class="text-[#777] text-[11px]">PDF・385 KB</span>
+                  </div>
+                </div>
+                <button onclick="openPdfModal('令和5年度 第二回JTBF運営委員会の議事録', '2023-12-27', '385 KB')"
+                  class="border border-[#3b4183] bg-white text-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[12px] font-bold px-3.5 py-1.5 rounded-[4px] inline-flex items-center gap-1 self-start sm:self-auto transition-colors cursor-pointer">
+                  <span>PDFを開</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Item 8 -->
+              <div
+                class="minute-row bg-white rounded-[6px] p-4 border border-[#e1e4ef] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs"
+                data-title="令和5年度 第一回JTBF運営委員会の議事録" data-date="2023-09-13">
+                <div class="flex items-start sm:items-center gap-4 flex-wrap">
+                  <span class="text-[#777] text-[12px] font-mono w-[85px] shrink-0">2023-09-13</span>
+                  <div>
+                    <h3 class="font-bold text-[14px] text-[#333]">令和5年度 第一回JTBF運営委員会の議事録</h3>
+                    <span class="text-[#777] text-[11px]">PDF・372 KB</span>
+                  </div>
+                </div>
+                <button onclick="openPdfModal('令和5年度 第一回JTBF運営委員会の議事録', '2023-09-13', '372 KB')"
+                  class="border border-[#3b4183] bg-white text-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[12px] font-bold px-3.5 py-1.5 rounded-[4px] inline-flex items-center gap-1 self-start sm:self-auto transition-colors cursor-pointer">
+                  <span>PDFを開</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. 令和4年度以前 (Collapsible Accordion) -->
+            <div class="space-y-4">
+              <!-- Collapsible Items (placed above button so they flow seamlessly from 令和5年度) -->
+              <div id="older-archives-container" class="hidden space-y-6">
+                <div class="space-y-3">
+                  <div class="flex items-center gap-2 pb-1">
+                    <div class="bg-[#2e3170] w-[3px] h-[18px] rounded-[3px]"></div>
+                    <h2 class="font-bold text-[18px] text-[#333]">令和4年度</h2>
+                  </div>
+                  <div
+                    class="minute-row bg-white rounded-[6px] p-4 border border-[#e1e4ef] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+                    <div class="flex items-start sm:items-center gap-4 flex-wrap">
+                      <span class="text-[#777] text-[12px] font-mono w-[85px] shrink-0">2022-12-20</span>
+                      <div>
+                        <h3 class="font-bold text-[14px] text-[#333]">令和4年度 第二回JTBF運営委員会の議事録</h3>
+                        <span class="text-[#777] text-[11px]">PDF・350 KB</span>
+                      </div>
+                    </div>
+                    <button onclick="openPdfModal('令和4年度 第二回JTBF運営委員会の議事録', '2022-12-20', '350 KB')"
+                      class="border border-[#3b4183] bg-white text-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[12px] font-bold px-3.5 py-1.5 rounded-[4px] inline-flex items-center gap-1 self-start sm:self-auto transition-colors cursor-pointer">
+                      <span>PDFを開</span>
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="space-y-3">
+                  <div class="flex items-center gap-2 pb-1">
+                    <div class="bg-[#2e3170] w-[3px] h-[18px] rounded-[3px]"></div>
+                    <h2 class="font-bold text-[18px] text-[#333]">令和3年度</h2>
+                  </div>
+                  <div
+                    class="minute-row bg-white rounded-[6px] p-4 border border-[#e1e4ef] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+                    <div class="flex items-start sm:items-center gap-4 flex-wrap">
+                      <span class="text-[#777] text-[12px] font-mono w-[85px] shrink-0">2021-12-15</span>
+                      <div>
+                        <h3 class="font-bold text-[14px] text-[#333]">令和3年度 第二回JTBF運営委員会の議事録</h3>
+                        <span class="text-[#777] text-[11px]">PDF・342 KB</span>
+                      </div>
+                    </div>
+                    <button onclick="openPdfModal('令和3年度 第二回JTBF運営委員会の議事録', '2021-12-15', '342 KB')"
+                      class="border border-[#3b4183] bg-white text-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[12px] font-bold px-3.5 py-1.5 rounded-[4px] inline-flex items-center gap-1 self-start sm:self-auto transition-colors cursor-pointer">
+                      <span>PDFを開</span>
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" onclick="toggleOlderArchives()"
+                class="w-full bg-white border border-[#bfc4dc] hover:border-[#3b4183] hover:bg-[#3b4183] hover:text-white rounded-[6px] p-3.5 text-[#2f3270] font-bold text-[14px] flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-2xs">
+                <span id="older-archives-text">令和4年度以前を表示する（平成29年度まで）</span>
+                <svg id="older-archives-chevron" class="w-4 h-4 transition-transform duration-200" fill="none"
+                  stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Right Column: Sidebar (Side Menu - Figma Node 1712:5300) -->
+        <aside class="w-full lg:w-[270px] flex-shrink-0">
+          <div
+            class="bg-white rounded-[6px] p-4 drop-shadow-[0px_1px_1px_rgba(26,31,79,0.04)] border border-[#e4e7f0] space-y-4">
+
+            <!-- 1. ダウンロード -->
+            <div class="space-y-1">
+              <h3 class="font-bold text-[16px] sm:text-[18px] text-[#3b4183] tracking-[1.5px] px-2 py-1">
+                ダウンロード
+              </h3>
+              <a href="../member/member-roster.html" class="sidebar-menu-item">
+                <span class="sidebar-dot w-1.5 h-1.5 bg-[#c5cadb] rounded-full shrink-0"></span>
+                <span>会員名簿（6月30日版）</span>
+              </a>
+              <a href="admin-members.html" class="sidebar-menu-item">
+                <span class="sidebar-dot w-1.5 h-1.5 bg-[#c5cadb] rounded-full shrink-0"></span>
+                <span>名刺作成</span>
+              </a>
+              <a href="#" onclick="alert('入会申込み用紙のダウンロード（デモ）')" class="sidebar-menu-item">
+                <span class="sidebar-dot w-1.5 h-1.5 bg-[#c5cadb] rounded-full shrink-0"></span>
+                <span>入会申込み用紙</span>
+              </a>
+            </div>
+
+            <!-- 2. アップロード -->
+            <div class="space-y-1 pt-2 border-t border-gray-100">
+              <h3 class="font-bold text-[16px] sm:text-[18px] text-[#3b4183] tracking-[1.5px] px-2 py-1">
+                アップロード
+              </h3>
+              <a href="../post/post-compose.html" class="sidebar-menu-item">
+                <span class="sidebar-dot w-1.5 h-1.5 bg-[#c5cadb] rounded-full shrink-0"></span>
+                <span>新規投稿</span>
+              </a>
+              <a href="admin-relay-essay.html" class="sidebar-menu-item">
+                <span class="sidebar-dot w-1.5 h-1.5 bg-[#c5cadb] rounded-full shrink-0"></span>
+                <span>リレーエッセイの投稿</span>
+              </a>
+            </div>
+
+            <!-- 3. アーカイブズ (Active Section) -->
+            <div class="space-y-1 pt-2 border-t border-gray-100">
+              <h3 class="font-bold text-[16px] sm:text-[18px] text-[#3b4183] tracking-[1.5px] px-2 py-1">
+                アーカイブズ
+              </h3>
+              <!-- Active Item: 運営委員会 議事録 (Figma 1712:5322) -->
+              <a href="admin-minutes.html" class="sidebar-menu-item active">
+                <span class="sidebar-dot w-1.5 h-1.5 bg-[#c5cadb] rounded-full shrink-0"></span>
+                <span>運営委員会 議事録</span>
+              </a>
+              <a href="#" onclick="alert('JTBF 活動記録アーカイブ（デモ）')" class="sidebar-menu-item">
+                <span class="sidebar-dot w-1.5 h-1.5 bg-[#c5cadb] rounded-full shrink-0"></span>
+                <span>JTBF 活動記録</span>
+              </a>
+            </div>
+
+            <!-- 4. 組織関係 -->
+            <div class="space-y-1 pt-2 border-t border-gray-100">
+              <h3 class="font-bold text-[16px] sm:text-[18px] text-[#3b4183] tracking-[1.5px] px-2 py-1">
+                組織関係
+              </h3>
+              <a href="../info/rules.html" class="sidebar-menu-item">
+                <span class="sidebar-dot w-1.5 h-1.5 bg-[#c5cadb] rounded-full shrink-0"></span>
+                <span>規約</span>
+              </a>
+              <a href="../member/member-org.html" class="sidebar-menu-item">
+                <span class="sidebar-dot w-1.5 h-1.5 bg-[#c5cadb] rounded-full shrink-0"></span>
+                <span>会員組織</span>
+              </a>
+              <a href="../info/privacy.html" class="sidebar-menu-item">
+                <span class="sidebar-dot w-1.5 h-1.5 bg-[#c5cadb] rounded-full shrink-0"></span>
+                <span>個人情報の扱い</span>
+              </a>
+            </div>
+
+          </div>
+        </aside>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════
+     6. PDF PREVIEW MODAL
+════════════════════════════════════════════════════ -->
+  <div id="pdf-view-modal"
+    class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-xl w-full p-6 space-y-5 border border-gray-200">
+      <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+        <div class="flex items-center gap-2">
+          <svg class="w-6 h-6 text-[#b02a2a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          <h3 id="modal-doc-title" class="font-bold text-[16px] text-[#333] truncate">議事録プレビュー</h3>
+        </div>
+        <button onclick="closePdfModal()"
+          class="text-gray-400 hover:text-gray-600 text-2xl font-light leading-none cursor-pointer">×</button>
+      </div>
+
+      <div class="bg-[#f8f9fc] border border-gray-200 rounded-lg p-6 text-center space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-full bg-red-100 flex items-center justify-center text-red-700">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <p id="modal-doc-meta" class="text-xs text-gray-500 font-mono">日付: 2026-06-18　|　サイズ: 412 KB</p>
+        <p class="text-sm text-gray-700">このPDF資料は事務局サーバーから安全に暗号化されて読み込まれます。</p>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" onclick="closePdfModal()"
+          class="border border-gray-300 hover:bg-gray-50 text-gray-700 text-sm font-bold px-4 py-2 rounded cursor-pointer">
+          閉じる
+        </button>
+        <button type="button" onclick="alert('PDFのダウンロードを開始しました。')"
+          class="bg-[#2f3270] hover:bg-[#25285c] text-white text-sm font-bold px-5 py-2 rounded shadow-xs cursor-pointer">
+          ダウンロード
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+     7. FOOTER
+════════════════════════════════════════════════════ -->
+  <footer class="bg-[#2c3168] text-white mt-auto py-8 px-6 sm:px-12">
+    <div class="max-w-[1280px] w-full mx-auto flex flex-col md:flex-row justify-between gap-6 text-sm">
+      <div class="space-y-2">
+        <p class="font-bold text-[17px] sm:text-[18px] leading-relaxed">日タイ・ビジネスフォーラム 事務局</p>
+        <p class="text-gray-300 text-[14px] leading-relaxed">〒101-0051 東京都千代田区神田神保町1-15 内山ビル4階（日本タイ協会気付）</p>
+        <p class="text-gray-300 text-[14px] leading-relaxed">
+          事務局長 野澤 俊夫　E-mail: <a href="mailto:jtbfjimukyoku@gmail.com"
+            class="underline text-blue-200 hover:text-white">jtbfjimukyoku@gmail.com</a>
+        </p>
+        <p class="text-gray-400 text-xs pt-2">
+          Copyright © Since 2005 Japan-Thailand Business Forum. All Rights Reserved.
+        </p>
+      </div>
+
+      <div class="flex md:justify-end items-start pt-2">
+        <div class="space-x-4 text-[15px] sm:text-[16px]">
+          <a href="../info/rules.html" class="underline hover:text-blue-200 transition-colors">個人情報の取扱い</a>
+          <a href="../info/help.html" class="underline hover:text-blue-200 transition-colors">サイトのご利用方法</a>
+          <a href="../message/message-compose.html" class="underline hover:text-blue-200 transition-colors">お問い合わせ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+  class="fixed bottom-6 right-6 z-40 bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white border-2 border-jtbf-navy px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-noto font-bold text-[13px] sm:text-[14px] transition-all duration-300 opacity-0 translate-y-4 pointer-events-none focus:outline-none focus:ring-2 focus:ring-jtbf-royal cursor-pointer"
+  aria-label="ページの一番上へ戻る">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+  </svg>
+  <span>ページ上部へ</span>
+</button>
+
+  <!-- ═══════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════ -->
+  <script>
+    /* ── Font Size Switcher ─── */
+    function setFontSize(size) {
+      document.body.classList.remove('fs-normal', 'fs-large', 'fs-xlarge');
+      document.body.classList.add('fs-' + size);
+      localStorage.setItem('jtbf-font-size', size);
+
+      ['normal', 'large', 'xlarge'].forEach(s => {
+        const btn = document.getElementById('fs-' + s);
+        if (!btn) return;
+        if (s === size) {
+          btn.classList.add('bg-white', 'text-[#2f3270]');
+          btn.classList.remove('text-white');
+        } else {
+          btn.classList.remove('bg-white', 'text-[#2f3270]');
+          btn.classList.add('text-white');
+        }
+      });
+    }
+
+    /* ── Logout ─── */
+    function doLogout() {
+      sessionStorage.removeItem('jtbf-logged-in');
+      sessionStorage.removeItem('jtbf-admin-logged-in');
+      sessionStorage.removeItem('jtbf-user');
+      window.location.href = '../index.html';
+    }
+
+    /* ── Search & Filter Functionality ─── */
+    function filterMinutes() {
+      const query = document.getElementById('minutes-search-input').value.trim().toLowerCase();
+      const yearFilter = document.getElementById('filter-year').value;
+      const rows = document.querySelectorAll('.minute-row');
+
+      rows.forEach(row => {
+        const title = (row.dataset.title || '').toLowerCase();
+        const parentYear = row.closest('.year-group') ? row.closest('.year-group').dataset.year : '令和4年度以前';
+
+        const matchQuery = !query || title.includes(query);
+        const matchYear = yearFilter === 'all' || parentYear === yearFilter;
+
+        if (matchQuery && matchYear) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+
+      // Hide empty year groups
+      document.querySelectorAll('.year-group').forEach(yg => {
+        const visibleRows = yg.querySelectorAll('.minute-row:not([style*="display: none"])');
+        yg.style.display = visibleRows.length > 0 ? '' : 'none';
+      });
+    }
+
+    /* ── Older Archives Toggle ─── */
+    function toggleOlderArchives() {
+      const container = document.getElementById('older-archives-container');
+      const chevron = document.getElementById('older-archives-chevron');
+      const text = document.getElementById('older-archives-text');
+      const isHidden = container.classList.contains('hidden');
+
+      if (isHidden) {
+        container.classList.remove('hidden');
+        chevron.style.transform = 'rotate(180deg)';
+        text.textContent = '令和4年度以前を閉じる';
+      } else {
+        container.classList.add('hidden');
+        chevron.style.transform = 'rotate(0deg)';
+        text.textContent = '令和4年度以前を表示する（平成29年度まで）';
+      }
+    }
+
+    /* ── PDF Preview Modal ─── */
+    function openPdfModal(title, date, size) {
+      document.getElementById('modal-doc-title').textContent = title;
+      document.getElementById('modal-doc-meta').textContent = `日付: ${date}　|　サイズ: ${size}`;
+      document.getElementById('pdf-view-modal').classList.remove('hidden');
+    }
+
+    function closePdfModal() {
+      document.getElementById('pdf-view-modal').classList.add('hidden');
+    }
+
+    /* ── Back to Top ─── */
+    window.addEventListener('scroll', () => {
+    const btn = document.getElementById('back-to-top');
+    if (!btn) return;
+    if (window.scrollY > 300) {
+      btn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      btn.classList.add('opacity-100', 'translate-y-0');
+    } else {
+      btn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      btn.classList.remove('opacity-100', 'translate-y-0');
+    }
+  });
+
+    /* ── Init ─── */
+    (function init() {
+      const savedSize = localStorage.getItem('jtbf-font-size') || 'normal';
+      setFontSize(savedSize);
+    })();
+  </script>
+  <script src="../js/polish.js"></script>
+</body>
+
+</html>
+
+
+

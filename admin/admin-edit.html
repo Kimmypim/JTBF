@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>タイ国経済概況 ─ 本文の編集 | 日タイ・ビジネスフォーラム 事務局管理</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Shippori+Mincho:wght@700;800&family=Zen+Old+Mincho:wght@700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+
+  <style>
+    /* Font size scaling */
+    html.text-size-standard {
+      font-size: 16px;
+    }
+
+    html.text-size-large {
+      font-size: 18px;
+    }
+
+    html.text-size-xlarge {
+      font-size: 20px;
+    }
+
+    /* Drag handle cursor */
+    .drag-grip {
+      cursor: grab;
+      user-select: none;
+    }
+
+    .drag-grip:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-white font-noto text-jtbf-darkText antialiased min-h-screen flex flex-col selection:bg-jtbf-royal selection:text-white">
+
+  <!-- 1. TOP BAR -->
+  <header class="bg-jtbf-navy text-white text-sm">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[54px] flex items-center justify-between">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="text-[13px] sm:text-[14px] font-normal text-white/90 whitespace-nowrap">文字サイズ</span>
+        <div class="inline-flex items-center gap-1.5" role="group" aria-label="Font size controls">
+          <button id="btn-size-standard"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded bg-white text-jtbf-navy border-2 border-white transition-all shadow-sm">
+            標準
+          </button>
+          <button id="btn-size-large"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            大
+          </button>
+          <button id="btn-size-xlarge"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            特大
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#english" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+          <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+          <span class="text-[15.8px] font-medium underline">EN</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. LOGIN STATUS BAR -->
+  <div class="bg-[#fbf4f3] border-b border-[#eed9d6]">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 text-sm sm:text-base">
+      <div class="flex items-center gap-2 text-[#262626]">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        <span class="text-[15px] sm:text-[16px]">会員ページ　ログイン中：</span>
+        <span class="font-bold text-[15px] sm:text-[16px] text-jtbf-navy">野澤 俊夫 様</span>
+        <span class="text-slate-600 text-[14px] sm:text-[15px]">（事務局・教育労働委員会）</span>
+        <span class="bg-jtbf-navy text-white text-xs font-bold px-2 py-0.5 rounded ml-1">管理者</span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="logout-btn"
+          class="bg-white hover:bg-jtbf-red hover:text-white text-jtbf-red font-bold text-[14px] sm:text-[15px] px-3.5 py-1.5 rounded-lg border-2 border-jtbf-red transition-all shadow-xs">
+          ログアウト
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. BRAND HEADER -->
+  <div class="bg-white border-b-[3px] border-[#3b4183]">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3.5 group">
+        <div class="w-[50px] sm:w-[61px] h-[48px] sm:h-[58px] flex-shrink-0">
+          <img src="../assets/logo.png" alt="日タイ・ビジネスフォーラム ロゴ" class="w-full h-full object-contain">
+        </div>
+        <div class="flex flex-col justify-center">
+          <h1
+            class="font-zen font-bold text-[19px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px] leading-tight group-hover:text-jtbf-royal transition-colors">
+            日タイ・ビジネスフォーラム
+          </h1>
+          <p class="font-noto text-[11px] sm:text-[13px] text-slate-500 tracking-[1.5px] sm:tracking-[1.97px] mt-0.5">
+            JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+          </p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <a href="../message/message-compose.html"
+          class="inline-flex items-center gap-2 border-2 border-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold text-[15px] sm:text-[16px] px-4 py-2.5 rounded transition-all">
+          <img src="../assets/mail.png" alt="" class="w-5 h-5 object-contain">
+          <span>メッセージ送信</span>
+        </a>
+        <a href="../index.html"
+          class="inline-flex items-center justify-center border-2 border-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold text-[15px] sm:text-[16px] px-4 py-2.5 rounded transition-all">
+          ホームページ･トップ
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. BREADCRUMB -->
+  <div class="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-9 pt-6 pb-3">
+    <div class="flex items-center gap-4 text-sm sm:text-base">
+      <a href="admin.html"
+        class="inline-flex items-center gap-1.5 text-[#2c3168] hover:text-jtbf-royal font-zen font-bold transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>戻る</span>
+      </a>
+      <span class="text-slate-300">|</span>
+      <nav class="flex items-center gap-2 text-xs sm:text-[13px] text-[#4a4a58]" aria-label="Breadcrumb">
+        <a href="admin.html" class="text-jtbf-navy hover:underline">事務局管理</a>
+        <span>〉</span>
+        <a href="../member/member.html" class="text-jtbf-navy hover:underline">ページ一覧</a>
+        <span>〉</span>
+        <span class="text-[#4a4a58] font-medium">タイ国経済概況</span>
+        <span class="text-slate-300 mx-1">|</span>
+        <a href="admin-members.html" class="text-jtbf-navy hover:underline font-bold">会員名簿 ↗</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 5. MAIN CMS WORKSPACE -->
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-9 py-4 pb-20">
+
+    <!-- Big Admin Canvas Container -->
+    <div
+      class="w-full bg-[#f5f5f5]/60 border border-slate-200/80 rounded-[25px] p-6 sm:p-10 lg:p-12 relative shadow-xs">
+
+      <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
+
+        <!-- Left Main Column -->
+        <div class="flex-1 min-w-0 max-w-[800px] space-y-6">
+
+          <!-- Title & Description -->
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-[3.5px] h-8 bg-jtbf-navy rounded-full inline-block shrink-0"></span>
+              <h2 class="font-serif font-semibold text-2xl sm:text-[27px] text-jtbf-navy tracking-[1.6px]">
+                タイ国経済概況 ─ 本文の編集
+              </h2>
+            </div>
+            <p class="font-noto text-xs sm:text-[13px] text-[#4a4a58] pl-4 leading-relaxed max-w-[660px]">
+              ブロックを追加して並べます。下の「＋」ボタンでブロックを挿入し、<span class="font-bold text-slate-700">⠿</span> をつかんで順番を入れ替えます。
+            </p>
+          </div>
+
+          <!-- BLOCKS CONTAINER -->
+          <div id="blocks-container" class="space-y-4">
+
+        <!-- BLOCK 1: 見出し (Heading 1) -->
+        <div
+          class="block-item bg-white border border-slate-200 rounded-[8px] p-4 sm:p-5 flex items-center justify-between gap-3 shadow-xs hover:border-jtbf-navy/40 transition-all">
+          <div class="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+            <span class="drag-grip text-[#9a9aa6] text-base hover:text-slate-700 p-1" title="ドラッグして並べ替え">⠿</span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-noto font-bold text-[10.5px] text-[#6b6b78] tracking-widest uppercase">見出し</span>
+              <div class="flex items-center gap-2.5 mt-0.5">
+                <div
+                  class="w-[30px] h-[30px] rounded-full bg-jtbf-navy text-white font-serif font-semibold text-sm flex items-center justify-center shrink-0">
+                  1
+                </div>
+                <h3 class="font-serif font-semibold text-base sm:text-[17px] text-[#1f2033] truncate">
+                  [トピック]
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button"
+              class="btn-edit-block border border-[#3b4183] bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white font-medium text-xs px-2.5 py-1.5 rounded transition-all flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+              <span class="underline underline-offset-2">編集</span>
+            </button>
+            <button type="button"
+              class="btn-delete-block border border-slate-300 hover:bg-[#b02a2a] hover:text-white hover:border-[#b02a2a] text-jtbf-redDark font-medium text-xs px-2.5 py-1.5 rounded transition-all flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              <span class="underline underline-offset-2">削除</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BLOCK 2: 本文 (Body 1) -->
+        <div
+          class="block-item bg-white border border-slate-200 rounded-[8px] p-4 sm:p-5 flex items-center justify-between gap-3 shadow-xs hover:border-jtbf-navy/40 transition-all">
+          <div class="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+            <span class="drag-grip text-[#9a9aa6] text-base hover:text-slate-700 p-1" title="ドラッグして並べ替え">⠿</span>
+            <div class="flex flex-col min-w-0 flex-1">
+              <span class="font-noto font-bold text-[10.5px] text-[#6b6b78] tracking-widest uppercase">本文</span>
+              <p class="font-noto text-xs sm:text-[12.5px] text-[#4a4a58] leading-relaxed line-clamp-2 mt-0.5">
+                Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incidi
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button"
+              class="btn-edit-block border border-[#3b4183] bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white font-medium text-xs px-2.5 py-1.5 rounded transition-all flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+              <span class="underline underline-offset-2">編集</span>
+            </button>
+            <button type="button"
+              class="btn-delete-block border border-slate-300 hover:bg-[#b02a2a] hover:text-white hover:border-[#b02a2a] text-jtbf-redDark font-medium text-xs px-2.5 py-1.5 rounded transition-all flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              <span class="underline underline-offset-2">削除</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BLOCK 3: 見出し (Heading 2) -->
+        <div
+          class="block-item bg-white border border-slate-200 rounded-[8px] p-4 sm:p-5 flex items-center justify-between gap-3 shadow-xs hover:border-jtbf-navy/40 transition-all">
+          <div class="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+            <span class="drag-grip text-[#9a9aa6] text-base hover:text-slate-700 p-1" title="ドラッグして並べ替え">⠿</span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-noto font-bold text-[10.5px] text-[#6b6b78] tracking-widest uppercase">見出し</span>
+              <div class="flex items-center gap-2.5 mt-0.5">
+                <div
+                  class="w-[30px] h-[30px] rounded-full bg-jtbf-navy text-white font-serif font-semibold text-sm flex items-center justify-center shrink-0">
+                  2
+                </div>
+                <h3 class="font-serif font-semibold text-base sm:text-[17px] text-[#1f2033] truncate">
+                  [トピック]
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button"
+              class="btn-edit-block border border-[#3b4183] bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white font-medium text-xs px-2.5 py-1.5 rounded transition-all flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+              <span class="underline underline-offset-2">編集</span>
+            </button>
+            <button type="button"
+              class="btn-delete-block border border-slate-300 hover:bg-[#b02a2a] hover:text-white hover:border-[#b02a2a] text-jtbf-redDark font-medium text-xs px-2.5 py-1.5 rounded transition-all flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              <span class="underline underline-offset-2">削除</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BLOCK 4: 本文 (Body 2) -->
+        <div
+          class="block-item bg-white border border-slate-200 rounded-[8px] p-4 sm:p-5 flex items-center justify-between gap-3 shadow-xs hover:border-jtbf-navy/40 transition-all">
+          <div class="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+            <span class="drag-grip text-[#9a9aa6] text-base hover:text-slate-700 p-1" title="ドラッグして並べ替え">⠿</span>
+            <div class="flex flex-col min-w-0 flex-1">
+              <span class="font-noto font-bold text-[10.5px] text-[#6b6b78] tracking-widest uppercase">本文</span>
+              <p class="font-noto text-xs sm:text-[12.5px] text-[#4a4a58] leading-relaxed line-clamp-2 mt-0.5">
+                Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incidi
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button"
+              class="btn-edit-block border border-[#3b4183] bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white font-medium text-xs px-2.5 py-1.5 rounded transition-all flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+              <span class="underline underline-offset-2">編集</span>
+            </button>
+            <button type="button"
+              class="btn-delete-block border border-slate-300 hover:bg-[#b02a2a] hover:text-white hover:border-[#b02a2a] text-jtbf-redDark font-medium text-xs px-2.5 py-1.5 rounded transition-all flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              <span class="underline underline-offset-2">削除</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BLOCK 5: 見出し (Heading 3) -->
+        <div
+          class="block-item bg-white border border-slate-200 rounded-[8px] p-4 sm:p-5 flex items-center justify-between gap-3 shadow-xs hover:border-jtbf-navy/40 transition-all">
+          <div class="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+            <span class="drag-grip text-[#9a9aa6] text-base hover:text-slate-700 p-1" title="ドラッグして並べ替え">⠿</span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-noto font-bold text-[10.5px] text-[#6b6b78] tracking-widest uppercase">見出し</span>
+              <div class="flex items-center gap-2.5 mt-0.5">
+                <div
+                  class="w-[30px] h-[30px] rounded-full bg-jtbf-navy text-white font-serif font-semibold text-sm flex items-center justify-center shrink-0">
+                  3
+                </div>
+                <h3 class="font-serif font-semibold text-base sm:text-[17px] text-[#1f2033] truncate">
+                  [トピック]
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button"
+              class="btn-edit-block border border-[#3b4183] bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white font-medium text-xs px-2.5 py-1.5 rounded transition-all flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+              <span class="underline underline-offset-2">編集</span>
+            </button>
+            <button type="button"
+              class="btn-delete-block border border-slate-300 hover:bg-[#b02a2a] hover:text-white hover:border-[#b02a2a] text-jtbf-redDark font-medium text-xs px-2.5 py-1.5 rounded transition-all flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              <span class="underline underline-offset-2">削除</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BLOCK 6: ACTIVE WYSIWYG EDITOR (本文 - 編集中のブロック) -->
+        <div class="block-item bg-white border-2 border-jtbf-royal rounded-[8px] p-5 sm:p-6 shadow-md space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="drag-grip text-[#9a9aa6] text-base hover:text-slate-700" title="ドラッグして並べ替え">⠿</span>
+              <span class="font-noto font-bold text-sm sm:text-base text-jtbf-navy">
+                本文（編集中）
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button"
+                class="border border-[#3b4183] bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white font-medium text-xs px-2.5 py-1.5 rounded transition-all">
+                完了
+              </button>
+              <button type="button"
+                class="btn-delete-block border border-slate-300 hover:bg-[#b02a2a] hover:text-white hover:border-[#b02a2a] text-jtbf-redDark font-medium text-xs px-2.5 py-1.5 rounded transition-all flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span class="underline underline-offset-2">削除</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Textarea Content -->
+          <div class="relative">
+            <textarea id="wysiwyg-content" rows="4"
+              class="w-full p-4 border border-[#b7b7ba] rounded-[5px] font-noto text-sm sm:text-[13px] text-black leading-relaxed focus:outline-none focus:ring-2 focus:ring-jtbf-royal transition-all resize-y">Nulla pariatur lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute </textarea>
+          </div>
+
+          <!-- Rich Text Formatting Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="inline-flex items-center gap-1 sm:gap-2 text-[#4a4a58]" role="toolbar"
+              aria-label="Editor toolbar">
+              <!-- Bold -->
+              <button type="button" id="tool-bold"
+                class="w-8 h-8 rounded hover:bg-slate-100 flex items-center justify-center font-bold text-sm transition-colors"
+                title="太字 (Bold)">
+                B
+              </button>
+              <!-- Italic -->
+              <button type="button" id="tool-italic"
+                class="w-8 h-8 rounded hover:bg-slate-100 flex items-center justify-center italic font-serif text-sm transition-colors"
+                title="斜体 (Italic)">
+                I
+              </button>
+              <!-- Underline -->
+              <button type="button" id="tool-underline"
+                class="w-8 h-8 rounded hover:bg-slate-100 flex items-center justify-center underline text-sm transition-colors"
+                title="下線 (Underline)">
+                U
+              </button>
+              <!-- Link -->
+              <button type="button" id="tool-link"
+                class="w-8 h-8 rounded hover:bg-slate-100 flex items-center justify-center text-sm transition-colors"
+                title="リンク挿入">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                </svg>
+              </button>
+
+              <div class="w-px h-5 bg-slate-300 mx-1"></div>
+
+              <!-- Bullet List -->
+              <button type="button" id="tool-list"
+                class="w-8 h-8 rounded hover:bg-slate-100 flex items-center justify-center text-sm transition-colors"
+                title="箇条書きリスト">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+
+              <div class="w-px h-5 bg-slate-300 mx-1"></div>
+
+              <!-- Alignment Left -->
+              <button type="button" id="tool-align-left"
+                class="w-8 h-8 rounded hover:bg-slate-100 flex items-center justify-center text-sm transition-colors"
+                title="左揃え">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h14" />
+                </svg>
+              </button>
+              <!-- Alignment Center -->
+              <button type="button" id="tool-align-center"
+                class="w-8 h-8 rounded hover:bg-slate-100 flex items-center justify-center text-sm transition-colors"
+                title="中央揃え">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M7 12h10M5 18h14" />
+                </svg>
+              </button>
+              <!-- Alignment Justify -->
+              <button type="button" id="tool-align-justify"
+                class="w-8 h-8 rounded hover:bg-slate-100 flex items-center justify-center text-sm transition-colors"
+                title="両端揃え">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+              <!-- Alignment Right -->
+              <button type="button" id="tool-align-right"
+                class="w-8 h-8 rounded hover:bg-slate-100 flex items-center justify-center text-sm transition-colors"
+                title="右揃え">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M10 12h10M6 18h14" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Character Counter -->
+            <div class="text-right">
+              <span id="wysiwyg-char-count" class="font-noto text-xs sm:text-[11px] text-[#b02a2a] font-medium">
+                1,240字
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ADD BLOCK BUTTONS (見出し追加 / 本文追加) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-[800px]">
+        <button type="button" id="btn-add-heading"
+          class="h-[53px] bg-white/60 hover:bg-white border-2 border-dashed border-jtbf-navy/50 hover:border-jtbf-navy text-jtbf-navy font-noto font-bold text-sm sm:text-[15.8px] rounded-[4px] flex items-center justify-center transition-all shadow-2xs">
+          ＋　見出し
+        </button>
+        <button type="button" id="btn-add-body"
+          class="h-[53px] bg-white/60 hover:bg-white border-2 border-dashed border-jtbf-navy/50 hover:border-jtbf-navy text-jtbf-navy font-noto font-bold text-sm sm:text-[15.8px] rounded-[4px] flex items-center justify-center transition-all shadow-2xs">
+          ＋　本文
+        </button>
+      </div>
+
+      <!-- SECTION: 添付ファイル (Attachments) -->
+      <div class="space-y-4 max-w-[800px] pt-4">
+
+        <!-- Section Title -->
+        <div class="flex items-center gap-3">
+          <span class="w-[3.5px] h-6 bg-jtbf-navy rounded-full inline-block shrink-0"></span>
+          <h3 class="font-noto text-lg sm:text-[20px] text-jtbf-darkText font-medium">
+            添付ファイル
+          </h3>
+        </div>
+
+        <!-- Attachment Item 1 -->
+        <div
+          class="file-item bg-white border border-jtbf-navy/25 rounded-[5px] h-[50px] px-3 sm:px-4 flex items-center justify-between gap-3 shadow-xs">
+          <div class="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+            <span class="drag-grip text-[#9a9aa6] text-xs" title="ドラッグして並べ替え">⠿</span>
+            <span class="font-noto text-xs sm:text-[12.5px] text-jtbf-darkText truncate">
+              ICD貨物量_2016-2026.jpg
+            </span>
+            <span class="font-noto text-[11px] text-[#666] shrink-0">
+              1.2MB
+            </span>
+          </div>
+
+          <button type="button"
+            class="btn-delete-file border border-slate-300 hover:bg-[#b02a2a] hover:text-white hover:border-[#b02a2a] text-jtbf-redDark font-medium text-xs px-2 py-1 rounded transition-all flex items-center gap-1 shrink-0">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            <span class="underline underline-offset-2">削除</span>
+          </button>
+        </div>
+
+        <!-- Attachment Item 2 -->
+        <div
+          class="file-item bg-white border border-jtbf-navy/25 rounded-[5px] h-[50px] px-3 sm:px-4 flex items-center justify-between gap-3 shadow-xs">
+          <div class="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+            <span class="drag-grip text-[#9a9aa6] text-xs" title="ドラッグして並べ替え">⠿</span>
+            <span class="font-noto text-xs sm:text-[12.5px] text-jtbf-darkText truncate">
+              経済概況レポート 2026Q2.pdf
+            </span>
+            <span class="font-noto text-[11px] text-[#666] shrink-0">
+              2.4MB
+            </span>
+          </div>
+
+          <button type="button"
+            class="btn-delete-file border border-slate-300 hover:bg-[#b02a2a] hover:text-white hover:border-[#b02a2a] text-jtbf-redDark font-medium text-xs px-2 py-1 rounded transition-all flex items-center gap-1 shrink-0">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            <span class="underline underline-offset-2">削除</span>
+          </button>
+        </div>
+
+        <!-- Add File Button -->
+        <input type="file" id="admin-file-picker" class="hidden">
+        <button type="button" id="btn-add-file"
+          class="w-full h-[53px] bg-white/60 hover:bg-white border-2 border-dashed border-jtbf-navy/50 hover:border-jtbf-navy text-jtbf-navy font-noto font-bold text-sm sm:text-[15.8px] rounded-[4px] flex items-center justify-center transition-all shadow-2xs">
+          ＋　ファイルを追加
+        </button>
+
+        <!-- File Upload Constraints Hint -->
+        <p class="font-noto text-xs text-[#6b6b78] pl-1">
+          PDF・PNG・JPG・画像　1ファイル 10MB まで　3ファイルまで
+        </p>
+
+      </div>
+
+      <hr class="border-t border-slate-300 max-w-[800px]">
+
+      <!-- ACTION BUTTONS BAR (公開する / 下書きとして保存 / プレビュー) -->
+      <div class="space-y-3 max-w-[800px] pt-2">
+        <div class="flex flex-wrap items-center gap-3.5">
+          <!-- Primary Publish Button -->
+          <button type="button" id="btn-publish"
+            class="bg-jtbf-navy hover:bg-jtbf-royal text-white font-noto font-bold text-sm sm:text-base px-7 py-3 rounded-[4px] transition-all shadow-md">
+            公開する
+          </button>
+
+          <!-- Draft Button -->
+          <button type="button" id="btn-save-draft"
+            class="bg-white hover:bg-[#3b4183] hover:text-white border border-[#3b4183] text-[#3b4183] font-noto font-bold text-xs sm:text-sm px-6 py-3 rounded-[4px] transition-all shadow-xs">
+            下書きとして保存
+          </button>
+
+          <!-- Preview Button -->
+          <button type="button" id="btn-preview"
+            class="bg-white hover:bg-[#3b4183] hover:text-white border border-[#3b4183] text-[#3b4183] font-noto font-bold text-xs sm:text-sm px-6 py-3 rounded-[4px] transition-all shadow-xs">
+            公開前のプレビュー
+          </button>
+        </div>
+
+        <!-- Help text -->
+        <p class="font-noto text-xs text-[#6b6b78] pl-0.5">
+          公開すると、トップページの「よく見られている情報」にも反映されます。
+        </p>
+      </div>
+
+        </div>
+
+        <!-- Meta Info Card (Top Right in Figma) -->
+        <div
+          class="bg-white border border-jtbf-navy/20 rounded-[10px] p-4 sm:p-4.5 w-full sm:w-[260px] shadow-xs space-y-3 shrink-0">
+          <div>
+            <span class="block font-noto font-bold text-xs text-jtbf-navy tracking-wider mb-1">
+              最終更新
+            </span>
+            <div class="bg-[#f2f2f3] rounded px-2.5 py-1 text-xs text-[#1a1a1a] font-mono">
+              2026/08/28 10:40
+            </div>
+          </div>
+          <div>
+            <span class="block font-noto font-bold text-xs text-jtbf-navy tracking-wider mb-1">
+              記入者
+            </span>
+            <div class="bg-[#f2f2f3] rounded px-2.5 py-1 text-xs text-[#1a1a1a] font-medium">
+              江戸川コナン
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- 6. COMPACT FOOTER -->
+  <footer class="bg-[#2e3170] text-white py-6 border-t border-slate-700/30">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-[11px]">
+      <div>
+        <p class="font-bold text-white text-[12px]">日タイ・ビジネスフォーラム事務局</p>
+        <p class="text-[#d6d8ec] mt-0.5">受付：平日 10:00〜17:00　事務局長 野澤 俊夫</p>
+      </div>
+
+      <div>
+        <a href="../info/rules.html" class="text-[#d6d8ec] underline underline-offset-2 hover:text-white transition-colors">
+          個人情報の扱い　／　サイトのご利用について
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Button -->
+  <button id="back-to-top"
+    class="fixed bottom-6 right-6 z-40 bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white border-2 border-jtbf-navy px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-noto font-bold text-[13px] sm:text-[14px] transition-all duration-300 opacity-0 translate-y-4 pointer-events-none focus:outline-none focus:ring-2 focus:ring-jtbf-royal"
+    aria-label="ページの一番上へ戻る">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
+    <span>ページ上部へ</span>
+  </button>
+
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. WYSIWYG Character Counter
+      const wysiwygContent = document.getElementById('wysiwyg-content');
+      const charCountEl = document.getElementById('wysiwyg-char-count');
+
+      function updateCharCount() {
+        if (!wysiwygContent || !charCountEl) return;
+        const count = wysiwygContent.value.length;
+        charCountEl.textContent = `${count.toLocaleString()}字`;
+      }
+
+      wysiwygContent?.addEventListener('input', updateCharCount);
+      updateCharCount();
+
+      // 2. Editor toolbar formatting simulation
+      const toolBold = document.getElementById('tool-bold');
+      const toolItalic = document.getElementById('tool-italic');
+      const toolUnderline = document.getElementById('tool-underline');
+      const toolLink = document.getElementById('tool-link');
+
+      function wrapSelection(prefix, suffix) {
+        if (!wysiwygContent) return;
+        const start = wysiwygContent.selectionStart;
+        const end = wysiwygContent.selectionEnd;
+        const text = wysiwygContent.value;
+        const selected = text.substring(start, end) || 'テキスト';
+        wysiwygContent.value = text.substring(0, start) + prefix + selected + suffix + text.substring(end);
+        updateCharCount();
+        wysiwygContent.focus();
+      }
+
+      toolBold?.addEventListener('click', () => wrapSelection('**', '**'));
+      toolItalic?.addEventListener('click', () => wrapSelection('*', '*'));
+      toolUnderline?.addEventListener('click', () => wrapSelection('<u>', '</u>'));
+      toolLink?.addEventListener('click', () => {
+        const url = prompt('リンク先URLを入力してください：', 'https://');
+        if (url) wrapSelection(`[`, `](${url})`);
+      });
+
+      // 3. Add Heading & Add Body blocks
+      const blocksContainer = document.getElementById('blocks-container');
+      const btnAddHeading = document.getElementById('btn-add-heading');
+      const btnAddBody = document.getElementById('btn-add-body');
+
+      btnAddHeading?.addEventListener('click', () => {
+        const title = prompt('追加する見出しを入力してください：', '新規トピック');
+        if (!title) return;
+        const count = blocksContainer.querySelectorAll('.block-item').length + 1;
+        const newBlock = document.createElement('div');
+        newBlock.className = 'block-item bg-white border border-slate-200 rounded-[8px] p-4 sm:p-5 flex items-center justify-between gap-3 shadow-xs hover:border-jtbf-navy/40 transition-all';
+        newBlock.innerHTML = `
+          <div class="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+            <span class="drag-grip text-[#9a9aa6] text-base hover:text-slate-700 p-1" title="ドラッグして並べ替え">⠿</span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-noto font-bold text-[10.5px] text-[#6b6b78] tracking-widest uppercase">見出し</span>
+              <div class="flex items-center gap-2.5 mt-0.5">
+                <div class="w-[30px] h-[30px] rounded-full bg-jtbf-navy text-white font-serif font-semibold text-sm flex items-center justify-center shrink-0">
+                  ${count}
+                </div>
+                <h3 class="font-serif font-semibold text-base sm:text-[17px] text-[#1f2033] truncate">
+                  ${title}
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" class="btn-edit-block border border-[#3b4183] bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white font-medium text-xs px-2.5 py-1.5 rounded transition-all flex items-center gap-1.5">
+              <span class="underline underline-offset-2">編集</span>
+            </button>
+            <button type="button" class="btn-delete-block border border-slate-300 hover:bg-[#b02a2a] hover:text-white hover:border-[#b02a2a] text-jtbf-redDark font-medium text-xs px-2.5 py-1.5 rounded transition-all flex items-center gap-1.5">
+              <span class="underline underline-offset-2">削除</span>
+            </button>
+          </div>
+        `;
+        blocksContainer.appendChild(newBlock);
+      });
+
+      btnAddBody?.addEventListener('click', () => {
+        const bodyText = prompt('追加する本文を入力してください：', 'ここに本文を入力します。');
+        if (!bodyText) return;
+        const newBlock = document.createElement('div');
+        newBlock.className = 'block-item bg-white border border-slate-200 rounded-[8px] p-4 sm:p-5 flex items-center justify-between gap-3 shadow-xs hover:border-jtbf-navy/40 transition-all';
+        newBlock.innerHTML = `
+          <div class="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+            <span class="drag-grip text-[#9a9aa6] text-base hover:text-slate-700 p-1" title="ドラッグして並べ替え">⠿</span>
+            <div class="flex flex-col min-w-0 flex-1">
+              <span class="font-noto font-bold text-[10.5px] text-[#6b6b78] tracking-widest uppercase">本文</span>
+              <p class="font-noto text-xs sm:text-[12.5px] text-[#4a4a58] leading-relaxed line-clamp-2 mt-0.5">
+                ${bodyText}
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" class="btn-edit-block border border-[#3b4183] bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white font-medium text-xs px-2.5 py-1.5 rounded transition-all flex items-center gap-1.5">
+              <span class="underline underline-offset-2">編集</span>
+            </button>
+            <button type="button" class="btn-delete-block border border-slate-300 hover:bg-[#b02a2a] hover:text-white hover:border-[#b02a2a] text-jtbf-redDark font-medium text-xs px-2.5 py-1.5 rounded transition-all flex items-center gap-1.5">
+              <span class="underline underline-offset-2">削除</span>
+            </button>
+          </div>
+        `;
+        blocksContainer.appendChild(newBlock);
+      });
+
+      // 4. Block deletion & edit delegation
+      blocksContainer?.addEventListener('click', (e) => {
+        const target = e.target;
+        if (target.closest('.btn-delete-block')) {
+          if (confirm('このブロックを削除しますか？')) {
+            target.closest('.block-item')?.remove();
+          }
+        } else if (target.closest('.btn-edit-block')) {
+          const item = target.closest('.block-item');
+          const textEl = item?.querySelector('h3, p');
+          const currentText = textEl?.textContent?.trim() || '';
+          const updated = prompt('テキストを編集してください：', currentText);
+          if (updated && textEl) textEl.textContent = updated;
+        }
+      });
+
+      // 5. Attachment handling
+      const btnAddFile = document.getElementById('btn-add-file');
+      const filePicker = document.getElementById('admin-file-picker');
+
+      btnAddFile?.addEventListener('click', () => {
+        filePicker?.click();
+      });
+
+      filePicker?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+        const fileItem = document.createElement('div');
+        fileItem.className = 'file-item bg-white border border-jtbf-navy/25 rounded-[5px] h-[50px] px-3 sm:px-4 flex items-center justify-between gap-3 shadow-xs';
+        fileItem.innerHTML = `
+          <div class="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+            <span class="drag-grip text-[#9a9aa6] text-xs">⠿</span>
+            <span class="font-noto text-xs sm:text-[12.5px] text-jtbf-darkText truncate">
+              ${file.name}
+            </span>
+            <span class="font-noto text-[11px] text-[#666] shrink-0">
+              ${sizeMb}MB
+            </span>
+          </div>
+          <button type="button" class="btn-delete-file border border-slate-300 hover:bg-[#b02a2a] hover:text-white hover:border-[#b02a2a] text-jtbf-redDark font-medium text-xs px-2 py-1 rounded transition-all flex items-center gap-1 shrink-0">
+            <span class="underline underline-offset-2">削除</span>
+          </button>
+        `;
+        btnAddFile.parentNode.insertBefore(fileItem, btnAddFile);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('.btn-delete-file')) {
+          if (confirm('この添付ファイルを削除しますか？')) {
+            e.target.closest('.file-item')?.remove();
+          }
+        }
+      });
+
+      // 6. Action buttons (Publish, Draft)
+      const btnPublish = document.getElementById('btn-publish');
+      const btnSaveDraft = document.getElementById('btn-save-draft');
+
+      btnPublish?.addEventListener('click', () => {
+        alert('【公開完了】\n\n「タイ国経済概況」の編集内容を公開しました！\nトップページの「よく見られている情報」にもリアルタイムで反映されます。');
+      });
+
+      btnSaveDraft?.addEventListener('click', () => {
+        alert('【下書き保存完了】\n\n現在までの編集内容を下書きとして保存しました。\n最終更新日時が更新されました。');
+      });
+    });
+  </script>
+  <script src="../js/polish.js"></script>
+</body>
+
+</html>
+
+
+

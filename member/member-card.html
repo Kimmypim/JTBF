@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>名刺作成 ─ 日タイ・ビジネスフォーラム (JTBF)</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+    rel="stylesheet" />
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .card-preview-frame {
+      aspect-ratio: 91 / 55;
+      border: 1.5px solid #3b4183;
+      border-left: 7px solid #2e3170;
+      background: #ffffff;
+      box-shadow: 0 6px 20px rgba(46, 49, 112, 0.08);
+    }
+    .card-middle-row {
+      display: grid;
+      grid-template-columns: 1fr 38%;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    #prev-name {
+      font-size: 35px;
+      line-height: 1.2;
+    }
+    @media (max-width: 640px) {
+      #prev-name {
+        font-size: 29px;
+      }
+    }
+    .card-contact-box {
+      font-size: 9.5px;
+      color: #444444;
+      line-height: 1.45;
+      min-width: 0;
+    }
+    .card-contact-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .card-contact-key {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .card-contact-val {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-all;
+    }
+    .form-table-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .form-table-row:last-child {
+      border-bottom: none;
+    }
+    .card-label-cell {
+      background-color: #EFF0F8;
+      color: #243a7c !important;
+      border-right: 1px solid #e5e7eb;
+    }
+    .card-note-box {
+      background-color: #f4f5fa;
+      border: 1px solid #d8dced;
+    }
+    .card-input {
+      flex: 1 1 0%;
+      min-width: 0;
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 5px;
+      font-size: 14px;
+      color: #262626;
+      box-sizing: border-box;
+      background-color: #ffffff;
+    }
+    .card-input:focus {
+      outline: none;
+      border-color: #2f3270;
+    }
+    .card-char-limit {
+      width: 56px;
+      flex-shrink: 0;
+      font-size: 11px;
+      color: #777777;
+      text-align: left;
+    }
+    .card-multi-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+    .card-multi-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+    .card-add-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      align-self: flex-start;
+      background: transparent;
+      border: 1px dashed #3b4183;
+      color: #3b4183;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .card-add-btn:hover {
+      background-color: #EFF0F8;
+    }
+    .card-remove-btn {
+      width: 56px;
+      flex-shrink: 0;
+      height: 32px;
+      background: #ffffff;
+      border: 1px solid #d9827b;
+      color: #b2352b;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .card-remove-btn:hover {
+      background-color: #b2352b;
+      color: #ffffff;
+    }
+    .lang-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #2e3170;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    .lang-toggle-btn:hover {
+      background-color: #232659;
+    }
+    @media (max-width: 640px) {
+      .form-table-row {
+        grid-template-columns: 1fr;
+      }
+      .card-label-cell {
+        border-right: none;
+        border-bottom: 1px solid #e5e7eb;
+      }
+    }
+  </style>
+</head>
+
+<body class="fs-normal min-h-screen flex flex-col bg-white">
+
+  <!-- ═══════════════════════════════════════════════════
+     1. TOP BAR
+════════════════════════════════════════════════════ -->
+  <div class="bg-[#2f3270] text-white flex items-center px-6 h-[54px] text-sm">
+    <div class="max-w-[1280px] w-full mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="text-white text-sm">文字サイズ</span>
+        <button onclick="setFontSize('normal')" id="fs-normal"
+          class="h-9 px-3.5 rounded bg-white text-[#2f3270] font-bold text-sm border-2 border-white transition-colors duration-200 cursor-pointer">
+          標準
+        </button>
+        <button onclick="setFontSize('large')" id="fs-large"
+          class="h-9 px-3 rounded text-white font-bold text-sm border-2 border-white hover:bg-white/10 transition-colors duration-200 cursor-pointer">
+          大
+        </button>
+        <button onclick="setFontSize('xlarge')" id="fs-xlarge"
+          class="h-9 px-3.5 rounded text-white font-bold text-sm border-2 border-white hover:bg-white/10 transition-colors duration-200 cursor-pointer">
+          特大
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#english" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+          <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+          <span class="text-[15.8px] font-medium underline">EN</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+     2. LOGIN BAR
+════════════════════════════════════════════════════ -->
+  <div class="bg-[#fbf4f3] border-b border-[#eed9d6] h-[55px] flex items-center px-6">
+    <div
+      class="max-w-[1280px] w-full mx-auto flex items-center justify-between text-[15px] sm:text-[16px] text-[#262626]">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span>会員ページ　ログイン中：</span>
+        <strong class="font-bold">野澤 俊夫 様</strong>
+        <span class="text-gray-600">（事務局・教育労働委員会）</span>
+      </div>
+      <button onclick="doLogout()"
+        class="bg-white hover:bg-[#b2352b] hover:text-white text-[#b2352b] font-bold text-[14px] sm:text-[15px] px-3.5 py-1.5 rounded-lg border-2 border-[#b2352b] transition-colors duration-200 shadow-xs cursor-pointer">
+        ログアウト
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+     3. HEADER
+════════════════════════════════════════════════════ -->
+  <header class="bg-white border-b-[3px] border-[#3b4183] py-4 px-6">
+    <div class="max-w-[1280px] w-full mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3.5 text-inherit no-underline">
+        <img src="../assets/logo.png" alt="JTBF Logo" class="w-[58px] h-[58px] object-contain flex-shrink-0" />
+        <div>
+          <div class="font-mincho font-bold text-[22px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px]">
+            日タイ・ビジネスフォーラム
+          </div>
+          <div class="text-[13px] sm:text-[14px] text-[#514e5e] tracking-[1.97px] font-normal">
+            JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <a href="../message/message-compose.html"
+          class="border-2 border-[#3b4183] text-[#3b4183] hover:bg-[#3b4183] hover:text-white font-bold text-[15.8px] h-[46px] px-4 rounded flex items-center gap-2 transition-colors duration-200">
+          <img src="../assets/mail.png" alt="Mail" class="w-[22px] h-[22px] object-contain" />
+          <span>メッセージ送信</span>
+        </a>
+        <a href="../index.html"
+          class="border-2 border-[#3b4183] text-[#3b4183] hover:bg-[#3b4183] hover:text-white font-bold text-[15.8px] h-[46px] px-4 rounded flex items-center justify-center transition-colors duration-200">
+          ホームページ･トップ
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════
+     4. BREADCRUMB
+════════════════════════════════════════════════════ -->
+  <div class="bg-white">
+    <div class="max-w-[1280px] w-full mx-auto px-6 py-4 flex items-center gap-4 text-[15px] sm:text-[15.8px]">
+      <a href="member.html"
+        class="inline-flex items-center gap-1.5 text-[#2c3168] font-mincho font-bold hover:underline transition-colors">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        戻る
+      </a>
+      <span class="text-[#2c2e35]">名刺作成</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+     5. MAIN WORKSPACE (名刺作成)
+════════════════════════════════════════════════════ -->
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-4 pb-16">
+
+    <!-- Big Canvas Frame (#F7F8FA / rounded-24px) -->
+    <div class="w-full bg-[#F7F8FA] rounded-[24px] p-6 sm:p-10 lg:p-12 space-y-6 border border-gray-100">
+
+      <!-- Page Heading -->
+      <div class="space-y-2">
+        <div class="flex items-center gap-3">
+          <div class="bg-[#2e3170] w-[3.5px] h-[34px] rounded-[6px]"></div>
+          <h1 class="font-mincho font-bold text-[26px] sm:text-[32px] text-[#2c3168] leading-tight">
+            名刺作成
+          </h1>
+        </div>
+        <p class="font-noto text-[13px] sm:text-[14px] text-[#666] pl-4">
+          JTBF会員としての名刺（91×55mm）を作ります。氏名・会社は名簿から読み込んでいます。
+        </p>
+      </div>
+
+      <!-- 2-Column Layout: Left Form (7 cols) + Right Preview (5 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- ─────────────── LEFT: FORM TABLE & ACTIONS (7 cols) ─── -->
+        <div class="lg:col-span-7 space-y-5">
+
+          <!-- Sub-header with Language Toggle Button -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-[3.5px] h-5 bg-jtbf-red rounded-full inline-block"></span>
+              <h2 id="card-mode-heading" class="font-mincho font-bold text-[18px] sm:text-[20px] text-[#1e1c25]">
+                名刺作成（日本語）
+              </h2>
+            </div>
+
+            <button type="button" onclick="toggleCardLang()" class="lang-toggle-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 8 6 6" />
+                <path d="m4 14 6-6 2-3" />
+                <path d="M2 5h12" />
+                <path d="M7 2h1" />
+                <path d="m22 22-5-10-5 10" />
+                <path d="M14 18h6" />
+              </svg>
+              <span id="card-lang-btn-text">名刺作成（英語）</span>
+            </button>
+          </div>
+
+          <!-- Form Table Card -->
+          <form id="card-form" onsubmit="handleGeneratePdf(event)" class="space-y-5">
+            <div class="bg-white border border-gray-200 rounded-[10px] overflow-hidden shadow-xs">
+
+            <!-- Row 1: 役職・肩書（1行目） -->
+            <div class="form-table-row">
+              <label for="card-title1" id="label-title1"
+                class="card-label-cell px-4 py-3.5 sm:py-4 font-bold text-[13px] flex items-center">
+                役職・肩書（1行目）
+              </label>
+              <div class="px-4 py-3 flex items-center gap-3">
+                <input type="text" id="card-title1" maxlength="50" value="JTBF 会員" oninput="updateCardPreview()"
+                  class="card-input" />
+                <span class="card-char-limit">50字以内</span>
+              </div>
+            </div>
+
+            <!-- Row 2: 役職・肩書（2行目） -->
+            <div class="form-table-row">
+              <label for="card-title2" id="label-title2"
+                class="card-label-cell px-4 py-3.5 sm:py-4 font-bold text-[13px] flex items-center">
+                役職・肩書（2行目）
+              </label>
+              <div class="px-4 py-3 flex items-center gap-3">
+                <input type="text" id="card-title2" maxlength="50" value="株式会社サイアム物流" oninput="updateCardPreview()"
+                  class="card-input" />
+                <span class="card-char-limit">50字以内</span>
+              </div>
+            </div>
+
+            <!-- Row 3: 氏名 -->
+            <div class="form-table-row">
+              <label for="card-name" id="label-name"
+                class="card-label-cell px-4 py-3.5 sm:py-4 font-bold text-[13px] flex items-center">
+                氏名
+              </label>
+              <div class="px-4 py-3 flex items-center gap-3">
+                <input type="text" id="card-name" maxlength="30" value="工藤　新一" oninput="updateCardPreview()"
+                  class="card-input" />
+                <span class="card-char-limit">30字以内</span>
+              </div>
+            </div>
+
+            <!-- Row 4: メールアドレス (max 2) -->
+            <div class="form-table-row">
+              <label for="card-email-0" id="label-email"
+                class="card-label-cell px-4 py-3.5 sm:py-4 font-bold text-[13px] flex items-center">
+                メールアドレス
+              </label>
+              <div class="px-4 py-3">
+                <div class="card-multi-wrap">
+                  <div id="email-fields-list" class="card-multi-wrap"></div>
+                  <button type="button" id="add-email-btn" onclick="addEmailField()" class="card-add-btn">
+                    ＋ メールアドレスを追加（最大2件）
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 5: 電話番号 (max 3) -->
+            <div class="form-table-row">
+              <label for="card-tel-0" id="label-tel"
+                class="card-label-cell px-4 py-3.5 sm:py-4 font-bold text-[13px] flex items-center">
+                電話番号
+              </label>
+              <div class="px-4 py-3">
+                <div class="card-multi-wrap">
+                  <div id="tel-fields-list" class="card-multi-wrap"></div>
+                  <button type="button" id="add-tel-btn" onclick="addTelField()" class="card-add-btn">
+                    ＋ 電話番号を追加（最大3件）
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Action Buttons Row -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <button type="submit"
+              class="bg-[#2e3170] hover:bg-[#25285c] text-white font-bold text-[14px] h-[46px] px-7 rounded-[4px] shadow-xs transition-colors cursor-pointer">
+              印刷用PDFを作る
+            </button>
+            <button type="button" onclick="saveCardSettings()"
+              class="bg-white border border-[#3b4183] text-[#3b4183] hover:bg-[#3b4183] hover:text-white font-bold text-[14px] h-[46px] px-6 rounded-[4px] transition-colors cursor-pointer">
+              この設定を保存
+            </button>
+            <span class="text-[12px] text-[#777]">10面付・トンボ付きで出力します</span>
+          </div>
+        </form>
+
+      </div>
+
+      <!-- ─────────────── RIGHT: LIVE CARD PREVIEW (5 cols) ─── -->
+      <div class="lg:col-span-5 space-y-4">
+        <p class="font-bold text-[13px] text-[#2c3168]">
+          プレビュー（91 × 55 mm・実寸の約1.4倍）
+        </p>
+
+        <!-- Business Card Preview Frame -->
+        <div class="card-preview-frame rounded-[4px] p-5 sm:p-6 flex flex-col justify-between">
+          <!-- Top Row: Title 1/2 (Left) + JTBF Brand (Right) -->
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-0.5 min-w-0">
+              <p id="prev-title1" class="text-[11px] text-[#666] leading-snug truncate">JTBF 会員</p>
+              <p id="prev-title2" class="text-[12px] font-bold text-[#1e1c25] leading-snug truncate">株式会社サイアム物流</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <img src="../assets/logo.png" alt="JTBF" class="w-6 h-6 object-contain" />
+              <div class="leading-tight">
+                <div class="font-mincho font-bold text-[10px] text-[#2e3170]">日タイ・ビジネスフォーラム</div>
+                <div class="text-[#666] tracking-wider" style="font-size: 7px;">JAPAN-THAILAND BUSINESS FORUM</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Middle Row: Member Name (Left) + Personal Contact (Right) -->
+          <div class="card-middle-row">
+            <div id="prev-name" class="font-mincho font-bold text-[22px] sm:text-[26px] text-[#1e1c25] tracking-wider leading-tight min-w-0">
+              工藤　新一
+            </div>
+            <div class="card-contact-box">
+              <p id="prev-personal-label" class="font-bold text-[#2e3170] mb-0.5">連絡先（個人）</p>
+              <div id="prev-email-list">
+                <p class="card-contact-line"><span class="card-contact-key">E-mail :</span><span class="card-contact-val">k.kudo@siam-logi.co.jp</span></p>
+              </div>
+              <div id="prev-tel-list">
+                <p class="card-contact-line"><span class="card-contact-key">Tel :</span><span class="card-contact-val">09012345678</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: JTBF Secretariat Contact -->
+          <div class="pt-3 border-t border-gray-200 text-[#666] leading-relaxed" style="font-size: 9.5px;">
+            <p id="prev-office-label" class="font-bold text-[#333]">連絡先</p>
+            <p id="prev-office-addr1">〒101-0051 東京都千代田区神田神保町1-15</p>
+            <p id="prev-office-addr2">内山ビル4階　日本タイ協会気付　JTBF事務局</p>
+            <p>E-Mail: jtbfjimukyoku@gmail.com</p>
+          </div>
+        </div>
+
+        <!-- Info Note Box -->
+        <div class="card-note-box rounded-[8px] p-4 text-[12px] text-[#4a4a58] leading-relaxed">
+          名刺の枠線・ロゴの位置は固定です。会社ロゴを入れる場合は事務局にご相談ください。
+        </div>
+      </div>
+
+    </div>
+
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════
+     6. FOOTER
+════════════════════════════════════════════════════ -->
+  <footer class="bg-[#2e3170] text-white mt-auto">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-8 flex flex-col md:flex-row justify-between items-start gap-6">
+      <div class="space-y-1.5 text-white/95">
+        <p class="font-noto font-bold text-[16px] text-white">日タイ・ビジネスフォーラム 事務局</p>
+        <p class="font-noto text-[14px] leading-relaxed">
+          〒101-0051 東京都千代田区神田神保町1-15 内山ビル4階（日本タイ協会気付）
+        </p>
+        <p class="font-noto text-[14px]">
+          事務局長 野澤 俊夫　E-mail: <a href="mailto:jtbfjimukyoku@gmail.com"
+            class="hover:underline">jtbfjimukyoku@gmail.com</a>
+        </p>
+        <p class="font-noto text-[12px] text-white/70 pt-2">
+          Copyright © Since 2005 Japan-Thailand Business Forum. All Rights Reserved.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-[14px] font-noto">
+        <a href="../info/privacy.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          個人情報の取扱い
+        </a>
+        <a href="../info/help.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          サイトのご利用方法
+        </a>
+        <a href="../message/message-compose.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          お問い合わせ
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════ -->
+  <script>
+    const MAX_EMAILS = 2;
+    const MAX_TELS = 3;
+    let cardLang = 'ja';
+    let emailValues = ['k.kudo@siam-logi.co.jp'];
+    let telValues = ['09012345678'];
+
+    const presets = {
+      ja: {
+        title1: 'JTBF 会員',
+        title2: '株式会社サイアム物流',
+        name: '工藤　新一',
+        emails: ['k.kudo@siam-logi.co.jp'],
+        tels: ['09012345678']
+      },
+      en: {
+        title1: 'JTBF Member',
+        title2: 'Siam Logistics Co., Ltd.',
+        name: 'Shinichi Kudo',
+        emails: ['k.kudo@siam-logi.co.jp'],
+        tels: ['819012345678']
+      }
+    };
+
+    function doLogout() {
+      sessionStorage.removeItem('jtbf-logged-in');
+      sessionStorage.removeItem('jtbf-admin-logged-in');
+      sessionStorage.removeItem('jtbf-user');
+      window.location.href = '../index.html';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderEmailFields() {
+      const container = document.getElementById('email-fields-list');
+      const removeLabel = cardLang === 'en' ? 'Remove' : '削除';
+      container.innerHTML = emailValues.map((val, idx) => `
+        <div class="card-multi-row">
+          <input type="email" id="card-email-${idx}" maxlength="50" value="${escapeHtml(val)}"
+            placeholder="example@domain.co.jp"
+            oninput="emailValues[${idx}] = this.value; updateCardPreview()"
+            class="card-input" />
+          ${idx === 0
+            ? '<span class="card-char-limit">50字以内</span>'
+            : `<button type="button" onclick="removeEmailField(${idx})" class="card-remove-btn">${removeLabel}</button>`
+          }
+        </div>
+      `).join('');
+
+      const addBtn = document.getElementById('add-email-btn');
+      addBtn.style.display = emailValues.length >= MAX_EMAILS ? 'none' : 'inline-flex';
+      addBtn.textContent = cardLang === 'en'
+        ? '+ Add Email (max 2)'
+        : '＋ メールアドレスを追加（最大2件）';
+    }
+
+    function renderTelFields() {
+      const container = document.getElementById('tel-fields-list');
+      const removeLabel = cardLang === 'en' ? 'Remove' : '削除';
+      container.innerHTML = telValues.map((val, idx) => `
+        <div class="card-multi-row">
+          <input type="tel" id="card-tel-${idx}" maxlength="30" inputmode="numeric" pattern="[0-9]*" value="${escapeHtml(val)}"
+            placeholder="09012345678"
+            oninput="this.value = this.value.replace(/[^0-9]/g, ''); telValues[${idx}] = this.value; updateCardPreview()"
+            class="card-input" />
+          ${idx === 0
+            ? '<span class="card-char-limit" aria-hidden="true"></span>'
+            : `<button type="button" onclick="removeTelField(${idx})" class="card-remove-btn">${removeLabel}</button>`
+          }
+        </div>
+      `).join('');
+
+      const addBtn = document.getElementById('add-tel-btn');
+      addBtn.style.display = telValues.length >= MAX_TELS ? 'none' : 'inline-flex';
+      addBtn.textContent = cardLang === 'en'
+        ? '+ Add Telephone (max 3)'
+        : '＋ 電話番号を追加（最大3件）';
+    }
+
+    function addEmailField() {
+      if (emailValues.length >= MAX_EMAILS) return;
+      emailValues.push('');
+      renderEmailFields();
+      updateCardPreview();
+      const newInput = document.getElementById(`card-email-${emailValues.length - 1}`);
+      if (newInput) newInput.focus();
+    }
+
+    function removeEmailField(idx) {
+      if (emailValues.length <= 1) return;
+      emailValues.splice(idx, 1);
+      renderEmailFields();
+      updateCardPreview();
+    }
+
+    function addTelField() {
+      if (telValues.length >= MAX_TELS) return;
+      telValues.push('');
+      renderTelFields();
+      updateCardPreview();
+      const newInput = document.getElementById(`card-tel-${telValues.length - 1}`);
+      if (newInput) newInput.focus();
+    }
+
+    function removeTelField(idx) {
+      if (telValues.length <= 1) return;
+      telValues.splice(idx, 1);
+      renderTelFields();
+      updateCardPreview();
+    }
+
+    function updateCardPreview() {
+      document.getElementById('prev-title1').textContent = document.getElementById('card-title1').value || ' ';
+      document.getElementById('prev-title2').textContent = document.getElementById('card-title2').value || ' ';
+      document.getElementById('prev-name').textContent = document.getElementById('card-name').value || ' ';
+
+      const activeEmails = emailValues.filter((v, i) => i === 0 || v.trim() !== '');
+      document.getElementById('prev-email-list').innerHTML = activeEmails.map((val) =>
+        `<p class="card-contact-line"><span class="card-contact-key">E-mail :</span><span class="card-contact-val">${escapeHtml(val)}</span></p>`
+      ).join('');
+
+      const activeTels = telValues.filter((v, i) => i === 0 || v.trim() !== '');
+      document.getElementById('prev-tel-list').innerHTML = activeTels.map((val) =>
+        `<p class="card-contact-line"><span class="card-contact-key">Tel :</span><span class="card-contact-val">${escapeHtml(val)}</span></p>`
+      ).join('');
+    }
+
+    function applyLangUI(lang) {
+      if (lang === 'en') {
+        document.getElementById('card-mode-heading').textContent = '名刺作成（英語）';
+        document.getElementById('card-lang-btn-text').textContent = '名刺作成（日本語）';
+        document.getElementById('label-title1').textContent = 'Title 1';
+        document.getElementById('label-title2').textContent = 'Title 2';
+        document.getElementById('label-name').textContent = 'Name';
+        document.getElementById('label-email').textContent = 'Mail Address';
+        document.getElementById('label-tel').textContent = 'Telephone';
+        document.getElementById('prev-personal-label').textContent = 'Contact (Personal)';
+        document.getElementById('prev-office-label').textContent = 'Secretariat Office';
+        document.getElementById('prev-office-addr1').textContent = 'Uchiyama Bldg. 4F, 1-15 Kanda-Jimbocho, Chiyoda-ku, Tokyo 101-0051';
+        document.getElementById('prev-office-addr2').textContent = 'c/o Japan-Thailand Association, JTBF Secretariat';
+      } else {
+        document.getElementById('card-mode-heading').textContent = '名刺作成（日本語）';
+        document.getElementById('card-lang-btn-text').textContent = '名刺作成（英語）';
+        document.getElementById('label-title1').textContent = '役職・肩書（1行目）';
+        document.getElementById('label-title2').textContent = '役職・肩書（2行目）';
+        document.getElementById('label-name').textContent = '氏名';
+        document.getElementById('label-email').textContent = 'メールアドレス';
+        document.getElementById('label-tel').textContent = '電話番号';
+        document.getElementById('prev-personal-label').textContent = '連絡先（個人）';
+        document.getElementById('prev-office-label').textContent = '連絡先';
+        document.getElementById('prev-office-addr1').textContent = '〒101-0051 東京都千代田区神田神保町1-15';
+        document.getElementById('prev-office-addr2').textContent = '内山ビル4階　日本タイ協会気付　JTBF事務局';
+      }
+      renderEmailFields();
+      renderTelFields();
+    }
+
+    function toggleCardLang() {
+      cardLang = cardLang === 'ja' ? 'en' : 'ja';
+      const p = presets[cardLang];
+      document.getElementById('card-title1').value = p.title1;
+      document.getElementById('card-title2').value = p.title2;
+      document.getElementById('card-name').value = p.name;
+      emailValues = [...p.emails];
+      telValues = [...p.tels];
+      applyLangUI(cardLang);
+      updateCardPreview();
+    }
+
+    function saveCardSettings() {
+      const data = {
+        lang: cardLang,
+        title1: document.getElementById('card-title1').value,
+        title2: document.getElementById('card-title2').value,
+        name: document.getElementById('card-name').value,
+        emails: emailValues.slice(0, MAX_EMAILS),
+        tels: telValues.slice(0, MAX_TELS).map((v) => String(v).replace(/[^0-9]/g, ''))
+      };
+      localStorage.setItem('jtbf-member-business-card', JSON.stringify(data));
+      alert('名刺の設定を保存しました。');
+    }
+
+    function handleGeneratePdf(e) {
+      e.preventDefault();
+      alert('印刷用PDF（10面付・トンボ付き）を作成しました。');
+    }
+
+    (function init() {
+      const saved = localStorage.getItem('jtbf-member-business-card');
+      if (saved) {
+        try {
+          const data = JSON.parse(saved);
+          if (data.lang === 'en' || data.lang === 'ja') {
+            cardLang = data.lang;
+          }
+          if (data.title1 !== undefined) document.getElementById('card-title1').value = data.title1;
+          if (data.title2 !== undefined) document.getElementById('card-title2').value = data.title2;
+          if (data.name !== undefined) document.getElementById('card-name').value = data.name;
+          if (Array.isArray(data.emails) && data.emails.length > 0) {
+            emailValues = data.emails.slice(0, MAX_EMAILS).map(String);
+          } else if (data.email !== undefined) {
+            emailValues = [String(data.email)];
+          }
+          if (Array.isArray(data.tels) && data.tels.length > 0) {
+            telValues = data.tels.slice(0, MAX_TELS).map((v) => String(v).replace(/[^0-9]/g, ''));
+          } else if (data.tel !== undefined) {
+            telValues = [String(data.tel).replace(/[^0-9]/g, '')];
+          }
+        } catch (_) {}
+      }
+      applyLangUI(cardLang);
+      updateCardPreview();
+    })();
+  </script>
+  <script src="../js/polish.js"></script>
+</body>
+
+</html>

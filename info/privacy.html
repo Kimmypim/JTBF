@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>個人情報の扱い | 日タイ・ビジネスフォーラム (JTBF)</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700;800&family=Zen+Old+Mincho:wght@700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+
+  <style>
+    html.text-size-standard { font-size: 16px; }
+    html.text-size-large { font-size: 18px; }
+    html.text-size-xlarge { font-size: 20px; }
+  </style>
+</head>
+
+<body
+  class="bg-white font-noto text-jtbf-dark antialiased min-h-screen flex flex-col selection:bg-jtbf-royal selection:text-white">
+
+  <!-- TOP BAR -->
+  <header class="bg-jtbf-navy text-white text-sm">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[54px] flex items-center justify-between">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="text-[13px] sm:text-[14px] font-normal text-white/90 whitespace-nowrap">文字サイズ</span>
+        <div class="inline-flex items-center gap-1.5" role="group" aria-label="Font size controls">
+          <button id="btn-size-standard"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded bg-white text-jtbf-navy border-2 border-white transition-all shadow-sm">
+            標準
+          </button>
+          <button id="btn-size-large"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            大
+          </button>
+          <button id="btn-size-xlarge"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            特大
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#english" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+          <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+          <span class="text-[15.8px] font-medium underline">EN</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN STATUS BAR -->
+  <div class="bg-[#fbf4f3] border-b border-[#eed9d6]">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 text-sm sm:text-base">
+      <div class="flex items-center gap-1.5 text-[#262626]">
+        <span class="text-[15px] sm:text-[16px]">会員ページ　ログイン中：</span>
+        <span class="font-bold text-[15px] sm:text-[16px] text-[#262626]">野澤 俊夫 様</span>
+        <span class="text-slate-600 text-[14px] sm:text-[15px]">（事務局・教育労働委員会）</span>
+      </div>
+
+      <button id="logout-btn"
+        class="bg-white hover:bg-jtbf-red hover:text-white text-jtbf-red font-bold text-[14px] sm:text-[15px] px-3.5 py-1.5 rounded-lg border-2 border-jtbf-red transition-all shadow-xs cursor-pointer">
+        ログアウト
+      </button>
+    </div>
+  </div>
+
+  <!-- BRAND HEADER WITH ACTION BUTTONS -->
+  <div class="bg-white border-b-[3px] border-[#3b4183]">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3.5 group">
+        <div class="w-[50px] sm:w-[61px] h-[48px] sm:h-[58px] flex-shrink-0">
+          <img src="../assets/logo.png" alt="日タイ・ビジネスフォーラム ロゴ" class="w-full h-full object-contain">
+        </div>
+        <div class="flex flex-col justify-center">
+          <h1
+            class="font-zen font-bold text-[19px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px] leading-tight group-hover:text-jtbf-royal transition-colors">
+            日タイ・ビジネスフォーラム
+          </h1>
+          <p class="font-noto text-[11px] sm:text-[13px] text-jtbf-muted tracking-[1.5px] sm:tracking-[1.97px] mt-0.5">
+            JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+          </p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <a href="../message/message-compose.html"
+          class="inline-flex items-center gap-2 border-2 border-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold text-[15px] sm:text-[16px] px-4 py-2.5 rounded transition-all">
+          <img src="../assets/mail.png" alt="" class="w-5 h-5 object-contain">
+          <span>メッセージ送信</span>
+        </a>
+        <a href="../index.html"
+          class="inline-flex items-center justify-center border-2 border-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold text-[15px] sm:text-[16px] px-4 py-2.5 rounded transition-all">
+          ホームページ･トップ
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BREADCRUMB BAR -->
+  <div class="bg-white">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-3.5 flex items-center gap-2.5 text-[14px] sm:text-[15px]">
+      <a href="../member/member.html"
+        class="font-bold text-[#3b4183] hover:underline flex items-center gap-1.5 transition-colors">
+        <span>‹ 戻る</span>
+      </a>
+      <a href="../member/member.html" class="text-slate-500 hover:underline">フォーラム・トップへ戻る</a>
+      <span class="text-slate-400">〉</span>
+      <span class="text-slate-500">個人情報の扱い</span>
+    </div>
+  </div>
+
+  <!-- HERO BAND -->
+  <section class="bg-[#2e3170] text-white py-10 px-4">
+    <div class="max-w-[900px] mx-auto border border-white/40 p-7 sm:p-10 rounded-xs relative text-center">
+      <div class="absolute inset-1.5 border border-white/30 pointer-events-none"></div>
+
+      <div class="w-9 h-9 mx-auto mb-2.5">
+        <img src="../assets/sakura.svg" alt="Sakura" class="w-full h-full object-contain">
+      </div>
+
+      <p class="font-noto font-medium text-[13px] sm:text-[14px] tracking-[4px] text-[#d5d8ed] mb-1.5">
+        日タイ・ビジネスフォーラム
+      </p>
+
+      <h2 class="font-noto font-bold text-[32px] sm:text-[44px] leading-tight mb-2.5 text-white">
+        個人情報の扱い
+      </h2>
+
+      <p class="font-noto text-[14px] sm:text-[16px] text-[#dde0f2]">
+        JTBFホームページにおける会員情報と投稿記事の取り扱い
+      </p>
+    </div>
+  </section>
+
+  <!-- BODY CONTENT (5 Numbered Items) -->
+  <main class="max-w-[920px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 flex-1">
+    <div class="divide-y divide-slate-200 border-b border-slate-200">
+
+      <!-- Item 1 -->
+      <div class="py-8 sm:py-10 flex items-start gap-6 sm:gap-10">
+        <span class="font-shippori font-bold text-[36px] sm:text-[42px] leading-none text-[#3b4183] w-10 sm:w-12 text-center shrink-0 pt-0.5">
+          1
+        </span>
+        <p class="text-[15.5px] sm:text-[16.5px] leading-[1.95] text-[#262626]">
+          JTBF会員のコーナー（このページ）およびその下部に配置されるページは、<strong class="font-bold text-[#3b4183]">会員のみアクセス可能</strong>とします。そのために、ID、PASS によるアクセス制限を設けます。
+        </p>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="py-8 sm:py-10 flex items-start gap-6 sm:gap-10">
+        <span class="font-shippori font-bold text-[36px] sm:text-[42px] leading-none text-[#3b4183] w-10 sm:w-12 text-center shrink-0 pt-0.5">
+          2
+        </span>
+        <p class="text-[15.5px] sm:text-[16.5px] leading-[1.95] text-[#262626]">
+          また、機械的網羅的に情報検索を行う<strong class="font-bold text-[#3b4183]">ロボット型検索エンジンによる検索を制限</strong>する対策を講じています。
+        </p>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="py-8 sm:py-10 flex items-start gap-6 sm:gap-10">
+        <span class="font-shippori font-bold text-[36px] sm:text-[42px] leading-none text-[#3b4183] w-10 sm:w-12 text-center shrink-0 pt-0.5">
+          3
+        </span>
+        <p class="text-[15.5px] sm:text-[16.5px] leading-[1.95] text-[#262626]">
+          ホームページで取り扱うフォーラム会員の個人情報は、<strong class="font-bold text-[#3b4183]">氏名、役職、勤務先</strong>、に限定します。これらの個人情報は、<strong class="font-bold text-[#3b4183]">本人の承諾なしに外部に提供されることはありません。</strong>また、住所、電話番号、ファックス番号、メールアドレス、等の個人情報は、このホームページの対象外とします。
+        </p>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="py-8 sm:py-10 flex items-start gap-6 sm:gap-10">
+        <span class="font-shippori font-bold text-[36px] sm:text-[42px] leading-none text-[#3b4183] w-10 sm:w-12 text-center shrink-0 pt-0.5">
+          4
+        </span>
+        <p class="text-[15.5px] sm:text-[16.5px] leading-[1.95] text-[#262626]">
+          ただし配信先が限定されるメール通信では、<strong class="font-bold text-[#3b4183]">住所、電話番号、ファックス番号、メールアドレスも含んだ会員名簿を配信すること</strong>があります。
+        </p>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="py-8 sm:py-10 flex items-start gap-6 sm:gap-10">
+        <span class="font-shippori font-bold text-[36px] sm:text-[42px] leading-none text-[#3b4183] w-10 sm:w-12 text-center shrink-0 pt-0.5">
+          5
+        </span>
+        <p class="text-[15.5px] sm:text-[16.5px] leading-[1.95] text-[#262626]">
+          ホームページのトップページは一般に公開されます。ここからID、PASSの制限なしにアクセス出来る寄稿記事等は、<strong class="font-bold text-[#3b4183]">著作者の事前承諾</strong>のもとに掲載されます。また、匿名やペンネームによる掲載も可能なものとします。<strong class="font-bold text-[#3b4183]">著作権は寄稿者に属し</strong>、ＪＴＢＦは優先使用権を有します。
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-jtbf-navy text-white mt-auto">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-9 flex flex-col md:flex-row justify-between items-start gap-8">
+      <div class="space-y-1.5 text-white/95">
+        <p class="font-noto font-bold text-[16px] text-white">日タイ・ビジネスフォーラム 事務局</p>
+        <p class="font-noto text-[14px] sm:text-[15px] leading-relaxed">
+          〒101-0051 東京都千代田区神田神保町1-15 内山ビル4階（日本タイ協会気付）
+        </p>
+        <p class="font-noto text-[14px] sm:text-[15px]">
+          事務局長 野澤 俊夫　E-mail: <a href="mailto:jtbfjimukyoku@gmail.com"
+            class="hover:underline">jtbfjimukyoku@gmail.com</a>
+        </p>
+        <p class="font-noto text-[12px] text-white/70 pt-2">
+          Copyright © Since 2005 Japan-Thailand Business Forum. All Rights Reserved.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-[14px] font-noto">
+        <a href="privacy.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">個人情報の取扱い</a>
+        <a href="help.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">サイトのご利用方法</a>
+        <a href="../message/message-compose.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">お問い合わせ</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING BACK TO TOP BUTTON -->
+  <button id="back-to-top"
+    class="fixed bottom-6 right-6 z-40 bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white border-2 border-jtbf-navy px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-noto font-bold text-[13px] sm:text-[14px] transition-all duration-300 opacity-0 translate-y-4 pointer-events-none focus:outline-none focus:ring-2 focus:ring-jtbf-royal"
+    aria-label="ページの一番上へ戻る">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+    </svg>
+    <span>ページ上部へ</span>
+  </button>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/polish.js"></script>
+</body>
+
+</html>
+
+
+

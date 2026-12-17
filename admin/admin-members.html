@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>会員名簿 ─ JTBF 事務局管理</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    body.fs-normal  { font-size: 15px; }
+    body.fs-large   { font-size: 17px; }
+    body.fs-xlarge  { font-size: 20px; }
+
+    .row-check {
+      width: 17px;
+      height: 17px;
+      accent-color: #2e3170;
+      cursor: pointer;
+    }
+
+    .pg-btn {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid #d2d5da;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: #fff;
+      color: #333;
+      transition: all 180ms ease;
+    }
+    .pg-btn:hover { background: #2e3170; border-color: #2e3170; color: #fff; }
+    .pg-btn.active { background: #2e3170; color: #fff; border-color: #2e3170; font-weight: 700; }
+  </style>
+</head>
+<body class="fs-normal min-h-screen flex flex-col bg-white">
+
+<!-- ═══════════════════════════════════════════════════
+     1. TOP BAR
+════════════════════════════════════════════════════ -->
+<div class="bg-[#2f3270] text-white flex items-center px-6 h-[54px] text-sm">
+  <div class="max-w-[1280px] w-full mx-auto flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <span class="text-white text-sm">文字サイズ</span>
+      <button onclick="setFontSize('normal')" id="fs-normal"
+        class="h-9 px-3.5 rounded bg-white text-[#2f3270] font-bold text-sm border-2 border-white transition-colors duration-200 cursor-pointer">
+        標準
+      </button>
+      <button onclick="setFontSize('large')" id="fs-large"
+        class="h-9 px-3 rounded text-white font-bold text-sm border-2 border-white hover:bg-white/10 transition-colors duration-200 cursor-pointer">
+        大
+      </button>
+      <button onclick="setFontSize('xlarge')" id="fs-xlarge"
+        class="h-9 px-3.5 rounded text-white font-bold text-sm border-2 border-white hover:bg-white/10 transition-colors duration-200 cursor-pointer">
+        特大
+      </button>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href="../index.html" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+        <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+        <span class="text-[15.8px] font-medium underline">EN</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     2. LOGIN BAR
+════════════════════════════════════════════════════ -->
+<div class="bg-[#fbf4f3] border-b border-[#eed9d6] h-[55px] flex items-center px-6">
+  <div class="max-w-[1280px] w-full mx-auto flex items-center justify-between text-[15px] sm:text-[16px] text-[#262626]">
+    <div class="flex items-center gap-1.5 flex-wrap">
+      <span>会員ページ　ログイン中：</span>
+      <strong class="font-bold">野澤 俊夫 様</strong>
+      <span class="text-gray-600">（事務局・教育労働委員会）</span>
+    </div>
+    <button onclick="doLogout()"
+      class="bg-white hover:bg-[#b2352b] hover:text-white text-[#b2352b] font-bold text-[14px] sm:text-[15px] px-3.5 py-1.5 rounded-lg border-2 border-[#b2352b] transition-colors duration-200 shadow-xs cursor-pointer">
+      ログアウト
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     3. BRAND HEADER
+════════════════════════════════════════════════════ -->
+<header class="bg-white border-b-[3px] border-[#3b4183] py-4 px-6">
+  <div class="max-w-[1280px] w-full mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <a href="../index.html" class="flex items-center gap-3.5 text-inherit no-underline">
+      <img src="../assets/logo.png" alt="JTBF Logo" class="w-[58px] h-[58px] object-contain flex-shrink-0" />
+      <div>
+        <div class="font-mincho font-bold text-[22px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px]">
+          日タイ・ビジネスフォーラム
+        </div>
+        <div class="text-[13px] sm:text-[14px] text-[#514e5e] tracking-[1.97px] font-normal">
+          JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+        </div>
+      </div>
+    </a>
+
+    <div class="flex items-center gap-3">
+      <a href="../message/message-compose.html"
+        class="border-2 border-[#3b4183] text-[#3b4183] hover:bg-[#3b4183] hover:text-white font-bold text-[15.8px] h-[46px] px-4 rounded flex items-center gap-2 transition-colors duration-200">
+        <img src="../assets/mail.png" alt="Mail" class="w-[22px] h-[22px] object-contain" />
+        <span>メッセージ送信</span>
+      </a>
+      <a href="../index.html"
+        class="border-2 border-[#3b4183] text-[#3b4183] hover:bg-[#3b4183] hover:text-white font-bold text-[15.8px] h-[46px] px-4 rounded flex items-center justify-center transition-colors duration-200">
+        ホームページ･トップ
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════
+     4. BREADCRUMB
+════════════════════════════════════════════════════ -->
+<div class="bg-white">
+  <div class="max-w-[1280px] w-full mx-auto px-6 py-4 flex items-center gap-3 text-[14px] sm:text-[15px]">
+    <a href="admin.html" class="inline-flex items-center gap-1 text-[#2c3168] hover:underline font-bold transition-colors">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      戻る
+    </a>
+    <a href="admin.html" class="text-gray-500 underline hover:text-[#3b4183]">事務局管理</a>
+    <span class="text-gray-400">〉</span>
+    <span class="text-[#3b4183] underline font-medium">会員名簿</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     5. MAIN WORKSPACE
+════════════════════════════════════════════════════ -->
+<main class="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 pb-16">
+  <div class="w-full bg-[#F7F8FA] rounded-[24px] p-6 sm:p-10 border border-gray-100">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- ─────────────────────────── LEFT: MAIN TABLE AREA (9 cols) ─── -->
+      <div class="lg:col-span-9 min-w-0 space-y-4">
+
+        <!-- Title & Subtitle -->
+        <div>
+          <div class="flex items-center gap-3 mb-1.5">
+            <div class="bg-[#2e3170] w-[3.5px] h-[30px] rounded-[6px]"></div>
+            <h1 class="font-serif text-[26px] font-bold text-[#3b4183] tracking-wide">会員名簿</h1>
+          </div>
+          <p class="text-xs text-gray-500 pl-4">
+            全53名（2026年8月28日現在）　うち事務局 4名・新規 2名
+          </p>
+        </div>
+
+        <!-- Search & Filter Row -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="flex-1">
+            <input id="search-input" type="text" placeholder="氏名・会社名・会員IDで検索"
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg bg-white text-sm text-[#262626] focus:outline-none focus:border-[#3b4183] transition-colors"
+              oninput="applyFilters()" />
+          </div>
+          <div class="relative">
+            <select id="filter-committee" onchange="applyFilters()"
+              class="appearance-none w-full border border-gray-200 rounded-lg pl-4 pr-10 py-2.5 text-sm bg-white text-[#262626] focus:outline-none focus:border-[#3b4183] cursor-pointer">
+              <option value="">委員会：すべて</option>
+              <option value="工業">工業</option>
+              <option value="教育労働">教育労働</option>
+              <option value="調査企画金融">調査企画金融</option>
+              <option value="投資">投資</option>
+              <option value="TAT">TAT</option>
+              <option value="商務農業">商務農業</option>
+              <option value="事務局">事務局</option>
+              <option value="バンコク支部">バンコク支部</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[#262626]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
+          <div class="relative">
+            <select id="filter-status" onchange="applyFilters()"
+              class="appearance-none w-full border border-gray-200 rounded-lg pl-4 pr-10 py-2.5 text-sm bg-white text-[#262626] focus:outline-none focus:border-[#3b4183] cursor-pointer">
+              <option value="在籍" selected>状態：在籍</option>
+              <option value="">状態：すべて</option>
+              <option value="新規">状態：新規</option>
+              <option value="退会">状態：退会</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[#262626]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bulk Action Bar -->
+        <div id="bulk-bar" class="flex flex-wrap items-center gap-2.5 pt-1 text-xs">
+          <span id="bulk-count" class="text-gray-600 font-medium mr-1">1件を選択中</span>
+          <button type="button" onclick="window.location.href='admin-card.html'"
+            class="bg-white hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold px-3.5 py-1.5 rounded-[6px] border border-[#3b4183] transition-colors cursor-pointer">
+            名刺を作成
+          </button>
+          <button type="button" onclick="exportCSV()"
+            class="bg-white hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold px-3.5 py-1.5 rounded-[6px] border border-[#3b4183] transition-colors cursor-pointer">
+            CSVで出力
+          </button>
+          <button type="button" onclick="window.location.href='admin-upload-pdf.html'"
+            class="bg-white hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold px-3.5 py-1.5 rounded-[6px] border border-[#3b4183] transition-colors cursor-pointer">
+            PDFをアップロード
+          </button>
+          <button type="button" onclick="confirmWithdraw()"
+            class="bg-white hover:bg-[#b2352b] hover:text-white text-[#b2352b] font-bold px-3.5 py-1.5 rounded-[6px] border border-[#b2352b] transition-colors cursor-pointer">
+            退会にする
+          </button>
+        </div>
+
+        <!-- Table Header -->
+        <div class="overflow-x-auto">
+          <div class="min-w-[680px] space-y-2.5">
+            <!-- Header Bar -->
+            <div class="bg-[#2e3170] text-white rounded-[8px] px-4 py-3 grid grid-cols-12 items-center text-xs font-bold">
+              <div class="col-span-1 flex items-center justify-center">
+                <input type="checkbox" id="check-all" class="row-check" onchange="toggleAll(this)" />
+              </div>
+              <div class="col-span-2">会員ID</div>
+              <div class="col-span-3">氏名／会社・役職</div>
+              <div class="col-span-2">所属委員会</div>
+              <div class="col-span-2">最終ログイン</div>
+              <div class="col-span-1 text-center">種別</div>
+              <div class="col-span-1 text-center">操作</div>
+            </div>
+
+            <!-- Card Rows Container -->
+            <div id="member-tbody" class="space-y-2.5">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Empty state -->
+            <div id="empty-state" class="hidden bg-white rounded-[8px] border border-gray-200 py-12 text-center text-gray-400">
+              <p class="text-sm">該当する会員が見つかりませんでした</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="flex items-center justify-center gap-2 pt-4" id="pagination-bar">
+          <button class="pg-btn" onclick="goPage(currentPage-1)">前へ</button>
+          <div id="pg-numbers" class="flex gap-1.5"></div>
+          <button class="pg-btn" onclick="goPage(currentPage+1)">次へ</button>
+        </div>
+
+      </div>
+
+      <!-- ─────────────────────────── RIGHT SIDEBAR (3 cols) ─── -->
+      <aside class="lg:col-span-3 space-y-5 lg:pt-14">
+
+        <!-- Export Card -->
+        <div class="bg-white border border-gray-200/90 rounded-[12px] p-5 shadow-2xs space-y-3">
+          <div class="flex items-center gap-2">
+            <div class="bg-[#2e3170] w-[3px] h-4 rounded-[4px]"></div>
+            <h3 class="font-bold text-[15px] text-[#3b4183]">名簿の出力</h3>
+          </div>
+          <ul class="divide-y divide-gray-100 text-xs">
+            <li class="py-2">
+              <button type="button" onclick="alert('会員名簿 PDF（6月30日版）を出力します（デモ）')"
+                class="flex items-center gap-2 text-[#3b4183] hover:underline font-bold w-full text-left cursor-pointer">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#2e3170] shrink-0"></span>
+                <span>会員名簿 PDF（6月30日版）</span>
+              </button>
+            </li>
+            <li class="py-2">
+              <button type="button" onclick="exportCSV()"
+                class="flex items-center gap-2 text-[#3b4183] hover:underline font-bold w-full text-left cursor-pointer">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#2e3170] shrink-0"></span>
+                <span>CSV（全項目）</span>
+              </button>
+            </li>
+            <li class="pt-2">
+              <button type="button" onclick="alert('宛名ラベル用データを出力します（デモ）')"
+                class="flex items-center gap-2 text-[#3b4183] hover:underline font-bold w-full text-left cursor-pointer">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#2e3170] shrink-0"></span>
+                <span>宛名ラベル用データ</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Committee Stats Card -->
+        <div class="bg-white border border-gray-200/90 rounded-[12px] p-5 shadow-2xs space-y-3">
+          <div class="flex items-center gap-2">
+            <div class="bg-[#2e3170] w-[3px] h-4 rounded-[4px]"></div>
+            <h3 class="font-bold text-[15px] text-[#3b4183]">委員会別の人数</h3>
+          </div>
+          <ul class="divide-y divide-gray-100 text-xs">
+            <li class="flex justify-between items-center py-2">
+              <span class="text-gray-700">教育労働委員会</span>
+              <span class="font-bold text-[#1e1c25]">15</span>
+            </li>
+            <li class="flex justify-between items-center py-2">
+              <span class="text-gray-700">調査企画金融委員会</span>
+              <span class="font-bold text-[#1e1c25]">12</span>
+            </li>
+            <li class="flex justify-between items-center py-2">
+              <span class="text-gray-700">投資委員会</span>
+              <span class="font-bold text-[#1e1c25]">11</span>
+            </li>
+            <li class="flex justify-between items-center py-2">
+              <span class="text-gray-700">TAT委員会</span>
+              <span class="font-bold text-[#1e1c25]">9</span>
+            </li>
+            <li class="flex justify-between items-center pt-2">
+              <span class="text-gray-700">バンコク支部</span>
+              <span class="font-bold text-[#1e1c25]">5</span>
+            </li>
+          </ul>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════════════════════
+     6. FOOTER
+════════════════════════════════════════════════════ -->
+<footer class="bg-[#2e3170] text-white mt-auto h-[86px] flex items-center px-6">
+  <div class="max-w-[1280px] w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]">
+    <div>
+      <p class="font-bold text-white leading-[20.9px]">日タイ・ビジネスフォーラム事務局</p>
+      <p class="text-[#d6d8ec] leading-[20.9px]">受付：平日 10:00〜17:00　事務局長 野澤 俊夫</p>
+    </div>
+    <div>
+      <a href="../info/privacy.html" class="text-[#d6d8ec] hover:text-white underline transition-colors">
+        個人情報の扱い　／　サイトのご利用について
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════
+     EDIT MODAL
+════════════════════════════════════════════════════ -->
+<div id="edit-modal" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50 hidden" onclick="closeModal(event)">
+  <div class="bg-white rounded-xl shadow-2xl w-full max-w-md mx-4 overflow-hidden" onclick="event.stopPropagation()">
+    <div class="bg-[#2e3170] text-white px-6 py-4 flex items-center justify-between">
+      <h2 class="font-serif font-bold text-lg">会員情報の編集</h2>
+      <button onclick="document.getElementById('edit-modal').classList.add('hidden')" class="text-white/70 hover:text-white text-xl leading-none cursor-pointer">✕</button>
+    </div>
+    <div class="px-6 py-5 space-y-4" id="modal-body"></div>
+    <div class="px-6 pb-5 flex gap-3 justify-end border-t border-gray-100 pt-4">
+      <button onclick="document.getElementById('edit-modal').classList.add('hidden')"
+        class="px-5 py-2 border border-gray-300 rounded-md text-sm text-gray-600 hover:bg-gray-50 transition-colors cursor-pointer">
+        キャンセル
+      </button>
+      <button onclick="saveEdit()"
+        class="px-5 py-2 bg-[#2e3170] text-white rounded-md text-sm font-bold hover:bg-[#3b4183] transition-colors cursor-pointer">
+        保存する
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const MEMBERS = [
+    { id:'jtbf-murakami', name:'村上 健一',  company:'株式会社サイアム物流',   role:'バンコク支店長',       committee:'工業・バンコク支部',    lastLogin:'未ログイン',  type:'新規',  status:'在籍' },
+    { id:'jtbf-nozawa',   name:'野澤 俊夫',  company:'JTBF',                 role:'事務局長',               committee:'教育労働・事務局',      lastLogin:'2026/08/28', type:'事務局',status:'在籍' },
+    { id:'jtbf-tachi',    name:'舘 逸志',    company:'調査企画金融委員会',     role:'委員長',                 committee:'調査企画金融',          lastLogin:'2026/08/20', type:'一般',  status:'在籍' },
+    { id:'jtbf-sakurai',  name:'桜井 正明',  company:'桜井コンサルティング',   role:'代表',                   committee:'教育労働・投資',         lastLogin:'2026/08/18', type:'一般',  status:'在籍' },
+    { id:'jtbf-okamoto',  name:'岡本 昌彦',  company:'YMP株式会社 日本支社',   role:'部長',                   committee:'工業・商務農業',         lastLogin:'2026/08/14', type:'一般',  status:'在籍' },
+    { id:'jtbf-egawa',    name:'江川 直樹',  company:'元 在タイ日系商工会議所', role:'顧問',                   committee:'TAT・バンコク支部',      lastLogin:'2026/07/29', type:'一般',  status:'在籍' },
+    { id:'jtbf-morita',   name:'森田 佳奈',  company:'株式会社Fam Lab.',       role:'代表',                   committee:'商務農業',               lastLogin:'2026/08/01', type:'一般',  status:'在籍' },
+    { id:'jtbf-tanaka',   name:'田中 誠一',  company:'バンコク日本人商工会議所', role:'副会頭',                 committee:'工業',                   lastLogin:'2026/08/10', type:'一般',  status:'在籍' },
+    { id:'jtbf-yamamoto', name:'山本 裕子',  company:'YKK（タイランド）',      role:'人事部長',               committee:'教育労働',               lastLogin:'2026/08/05', type:'一般',  status:'在籍' },
+    { id:'jtbf-watanabe', name:'渡辺 健二',  company:'三菱商事（タイ）',       role:'バンコク支店長',         committee:'調査企画金融',           lastLogin:'2026/07/22', type:'一般',  status:'在籍' },
+    { id:'jtbf-ito',      name:'伊藤 明子',  company:'日本大使館',             role:'一等書記官',              committee:'教育労働・事務局',       lastLogin:'2026/08/15', type:'事務局',status:'在籍' },
+    { id:'jtbf-suzuki',   name:'鈴木 大輔',  company:'JTB（タイ）',           role:'代表取締役',              committee:'TAT',                   lastLogin:'2026/08/12', type:'一般',  status:'在籍' },
+    { id:'jtbf-kobayashi',name:'小林 武',    company:'みずほ銀行バンコク支店',  role:'支店長',                 committee:'調査企画金融',           lastLogin:'2026/08/02', type:'一般',  status:'在籍' },
+    { id:'jtbf-hayashi',  name:'林 恵美',    company:'在タイ日系商工会議所',   role:'事務局次長',             committee:'事務局',                 lastLogin:'2026/08/25', type:'事務局',status:'在籍' },
+    { id:'jtbf-kimura',   name:'木村 正義',  company:'キヤノン（タイランド）', role:'取締役',                 committee:'工業',                   lastLogin:'2026/07/30', type:'一般',  status:'在籍' },
+    { id:'jtbf-inoue',    name:'井上 敦',    company:'帝人フロンティア（タイ）', role:'総務部長',              committee:'投資',                   lastLogin:'2026/08/08', type:'一般',  status:'在籍' }
+  ];
+
+  const PAGE_SIZE = 7;
+  let currentPage = 1;
+  let filteredData = [...MEMBERS];
+  const selectedIds = new Set(['jtbf-murakami']);
+
+  function badgeHTML(type) {
+    if (type === '新規')   return '<span style="background: linear-gradient(90deg, #982520 0%, #e11d1d 100%);" class="inline-block text-white text-[11px] font-bold px-3.5 py-0.5 rounded-full">新規</span>';
+    if (type === '事務局') return '<span style="background: linear-gradient(90deg, #252968 0%, #3b5bdb 100%);" class="inline-block text-white text-[11px] font-bold px-3.5 py-0.5 rounded-full">事務局</span>';
+    return '<span class="inline-block bg-white border border-[#3b4183] text-[#3b4183] text-[11px] font-bold px-3.5 py-0.5 rounded-full">一般</span>';
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById('member-tbody');
+    const empty = document.getElementById('empty-state');
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const slice = filteredData.slice(start, start + PAGE_SIZE);
+
+    if (filteredData.length === 0) {
+      tbody.innerHTML = '';
+      empty.classList.remove('hidden');
+    } else {
+      empty.classList.add('hidden');
+      tbody.innerHTML = slice.map(m => {
+        const isChecked = selectedIds.has(m.id);
+        return `
+        <div class="bg-white rounded-[8px] px-4 py-3.5 grid grid-cols-12 items-center text-xs transition-all ${isChecked ? 'border-2 border-[#3b4183] shadow-xs' : 'border border-gray-200/90 hover:border-gray-300'}" data-id="${m.id}">
+          <div class="col-span-1 flex items-center justify-center">
+            <input type="checkbox" class="row-check row-cb" data-id="${m.id}" ${isChecked ? 'checked' : ''} onchange="onRowCheck('${m.id}', this.checked)" />
+          </div>
+          <div class="col-span-2 text-gray-600 font-mono text-[12px] pr-2">${m.id}</div>
+          <div class="col-span-3 pr-2">
+            <div class="font-bold text-[14px] text-[#1e1c25]">${m.name}</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">${m.company}／<br class="sm:hidden" />${m.role}</div>
+          </div>
+          <div class="col-span-2 text-[#262626] pr-2">${m.committee}</div>
+          <div class="col-span-2 ${m.lastLogin === '未ログイン' ? 'text-gray-400' : 'text-[#262626]'}">${m.lastLogin}</div>
+          <div class="col-span-1 text-center">${badgeHTML(m.type)}</div>
+          <div class="col-span-1 text-center">
+            <button type="button" onclick="openEdit('${m.id}')"
+              class="inline-flex items-center gap-1 bg-white hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold text-[11px] px-2.5 py-1 rounded border border-[#3b4183] transition-colors cursor-pointer">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              <span>編集</span>
+            </button>
+          </div>
+        </div>
+        `;
+      }).join('');
+    }
+
+    renderPagination();
+    updateBulkBar();
+  }
+
+  function onRowCheck(id, checked) {
+    if (checked) selectedIds.add(id);
+    else selectedIds.delete(id);
+    renderTable();
+  }
+
+  function renderPagination() {
+    const totalPages = Math.ceil(filteredData.length / PAGE_SIZE);
+    const pgBar = document.getElementById('pagination-bar');
+    const pgNums = document.getElementById('pg-numbers');
+
+    if (totalPages <= 1) { pgBar.classList.add('hidden'); return; }
+    pgBar.classList.remove('hidden');
+
+    pgNums.innerHTML = '';
+    for (let p = 1; p <= totalPages; p++) {
+      const btn = document.createElement('button');
+      btn.className = `pg-btn ${p === currentPage ? 'active' : ''}`;
+      btn.textContent = p;
+      btn.onclick = () => goPage(p);
+      pgNums.appendChild(btn);
+    }
+  }
+
+  function goPage(p) {
+    const totalPages = Math.ceil(filteredData.length / PAGE_SIZE);
+    if (p < 1 || p > totalPages) return;
+    currentPage = p;
+    renderTable();
+  }
+
+  function applyFilters() {
+    const q = document.getElementById('search-input').value.toLowerCase().trim();
+    const com = document.getElementById('filter-committee').value;
+    const sts = document.getElementById('filter-status').value;
+
+    filteredData = MEMBERS.filter(m => {
+      const matchQ = !q || m.id.toLowerCase().includes(q) || m.name.toLowerCase().includes(q) || m.company.toLowerCase().includes(q);
+      const matchC = !com || m.committee.includes(com);
+      const matchS = !sts || m.status === sts || m.type === sts;
+      return matchQ && matchC && matchS;
+    });
+
+    currentPage = 1;
+    renderTable();
+  }
+
+  function toggleAll(masterCb) {
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const slice = filteredData.slice(start, start + PAGE_SIZE);
+    slice.forEach(m => {
+      if (masterCb.checked) selectedIds.add(m.id);
+      else selectedIds.delete(m.id);
+    });
+    renderTable();
+  }
+
+  function updateBulkBar() {
+    document.getElementById('bulk-count').textContent = `${selectedIds.size}件を選択中`;
+  }
+
+  function confirmWithdraw() {
+    if (selectedIds.size === 0) return alert('対象を選択してください。');
+    if (window.confirm(`選択した ${selectedIds.size} 件を退会にしますか？`)) {
+      alert('退会処理（デモ）が完了しました。');
+    }
+  }
+
+  let editingId = null;
+  function openEdit(id) {
+    editingId = id;
+    const m = MEMBERS.find(x => x.id === id);
+    if (!m) return;
+
+    document.getElementById('modal-body').innerHTML = `
+      <div class="grid gap-3 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-gray-500 mb-1">会員ID</label>
+          <input value="${m.id}" readonly class="w-full px-3 py-2 border border-gray-200 rounded-md bg-gray-50 text-gray-500 font-mono text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-500 mb-1">氏名</label>
+          <input id="edit-name" value="${m.name}" class="w-full px-3 py-2 border border-gray-200 rounded-md focus:outline-none focus:border-[#3b4183]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-500 mb-1">会社名</label>
+          <input id="edit-company" value="${m.company}" class="w-full px-3 py-2 border border-gray-200 rounded-md focus:outline-none focus:border-[#3b4183]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-500 mb-1">役職</label>
+          <input id="edit-role" value="${m.role}" class="w-full px-3 py-2 border border-gray-200 rounded-md focus:outline-none focus:border-[#3b4183]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-500 mb-1">所属委員会</label>
+          <input id="edit-committee" value="${m.committee}" class="w-full px-3 py-2 border border-gray-200 rounded-md focus:outline-none focus:border-[#3b4183]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-500 mb-1">種別</label>
+          <select id="edit-type" class="w-full px-3 py-2 border border-gray-200 rounded-md focus:outline-none focus:border-[#3b4183] bg-white">
+            <option ${m.type==='一般'?'selected':''}>一般</option>
+            <option ${m.type==='事務局'?'selected':''}>事務局</option>
+            <option ${m.type==='新規'?'selected':''}>新規</option>
+          </select>
+        </div>
+      </div>
+    `;
+    document.getElementById('edit-modal').classList.remove('hidden');
+  }
+
+  function saveEdit() {
+    const m = MEMBERS.find(x => x.id === editingId);
+    if (!m) return;
+    m.name      = document.getElementById('edit-name').value.trim();
+    m.company   = document.getElementById('edit-company').value.trim();
+    m.role      = document.getElementById('edit-role').value.trim();
+    m.committee = document.getElementById('edit-committee').value.trim();
+    m.type      = document.getElementById('edit-type').value;
+    document.getElementById('edit-modal').classList.add('hidden');
+    applyFilters();
+  }
+
+  function closeModal(e) {
+    if (e.target.id === 'edit-modal') e.target.classList.add('hidden');
+  }
+
+  function exportCSV() {
+    const bom = '\uFEFF';
+    const header = '会員ID,氏名,会社名,役職,所属委員会,最終ログイン,種別,状態\n';
+    const rows = filteredData.map(m =>
+      `"${m.id}","${m.name}","${m.company}","${m.role}","${m.committee}","${m.lastLogin}","${m.type}","${m.status}"`
+    ).join('\n');
+    const blob = new Blob([bom + header + rows], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'jtbf_members.csv';
+    a.click();
+  }
+
+  function setFontSize(size) {
+    document.body.classList.remove('fs-normal', 'fs-large', 'fs-xlarge');
+    document.body.classList.add('fs-' + size);
+    ['normal', 'large', 'xlarge'].forEach(s => {
+      const el = document.getElementById('fs-' + s);
+      if (el) {
+        if (s === size) {
+          el.classList.add('bg-white', 'text-[#2f3270]');
+          el.classList.remove('text-white');
+        } else {
+          el.classList.remove('bg-white', 'text-[#2f3270]');
+          el.classList.add('text-white');
+        }
+      }
+    });
+  }
+
+  function doLogout() {
+    if (confirm('ログアウトしますか？')) {
+      sessionStorage.removeItem('jtbf_admin');
+      window.location.href = '../index.html';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderTable();
+  });
+</script>
+
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+  class="fixed bottom-6 right-6 z-40 bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white border-2 border-jtbf-navy px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-noto font-bold text-[13px] sm:text-[14px] transition-all duration-300 opacity-0 translate-y-4 pointer-events-none focus:outline-none focus:ring-2 focus:ring-jtbf-royal cursor-pointer"
+  aria-label="ページの一番上へ戻る">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+  </svg>
+  <span>ページ上部へ</span>
+</button>
+
+<script>
+  window.addEventListener('scroll', function () {
+    var b = document.getElementById('back-to-top');
+    if (!b) return;
+    if (window.scrollY > 300) {
+      b.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      b.classList.add('opacity-100', 'translate-y-0');
+    } else {
+      b.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      b.classList.remove('opacity-100', 'translate-y-0');
+    }
+  });
+</script>
+  <script src="../js/polish.js"></script>
+</body>
+</html>
+
+
+
+

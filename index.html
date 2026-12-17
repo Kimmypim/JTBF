@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日タイ・ビジネスフォーラム (JTBF) | JAPAN–THAILAND BUSINESS FORUM</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700;800&family=Zen+Old+Mincho:wght@700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* Font size scaling */
+    html.text-size-standard {
+      font-size: 16px;
+    }
+
+    html.text-size-large {
+      font-size: 18px;
+    }
+
+    html.text-size-xlarge {
+      font-size: 20px;
+    }
+
+    /* Centered Navy Hero (Figma Hero B) */
+    .hero-centered-navy {
+      background: linear-gradient(to bottom, #ffffff 0%, #d3dbf4 55%, rgba(142, 155, 214, 0.64) 100%);
+      min-height: calc(100vh - 120px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 84px;
+      padding-bottom: 240px;
+    }
+    .hero-eyebrow {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 4px;
+      color: rgba(47, 50, 112, 0.8);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .hero-main-title {
+      font-family: 'Shippori Mincho', 'Zen Old Mincho', serif;
+      font-weight: 800;
+      font-size: clamp(32px, 5.2vw, 68px);
+      line-height: 1.24;
+      letter-spacing: 4px;
+      color: #2f3270;
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .hero-description {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 34px;
+      color: #2f3270;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 40px;
+    }
+    .hero-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 56px;
+      padding: 0 28px;
+      border-radius: 8px;
+      background-color: #2f3270;
+      color: #ffffff;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 12px rgba(47, 50, 112, 0.18);
+    }
+    .hero-btn-primary:hover {
+      background-color: #232659;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(47, 50, 112, 0.24);
+    }
+    .hero-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 56px;
+      padding: 0 28px;
+      border-radius: 8px;
+      background-color: #ffffff;
+      border: 2px solid #2f3270;
+      color: #2f3270;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .hero-btn-secondary:hover {
+      background-color: #2f3270;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .hero-overlap-wrap {
+      margin-top: -90px;
+      position: relative;
+      z-index: 20;
+    }
+    .hero-overlap-card {
+      background-color: #ffffff;
+      border: 2px solid #2f3270;
+      border-radius: 6px;
+      box-shadow: 0 14px 20px rgba(46, 51, 112, 0.2);
+      overflow: hidden;
+    }
+    @media (max-width: 640px) {
+      .hero-centered-navy {
+        padding-top: 64px;
+        padding-bottom: 140px;
+      }
+      .hero-eyebrow {
+        font-size: 11px;
+        letter-spacing: 2.5px;
+      }
+      .hero-main-title {
+        letter-spacing: 1.5px;
+      }
+      .hero-description {
+        font-size: 15.5px;
+        line-height: 29px;
+      }
+      .hero-btn-primary,
+      .hero-btn-secondary {
+        height: 50px;
+        padding: 0 22px;
+        font-size: 15.5px;
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="bg-white font-noto text-jtbf-dark antialiased min-h-screen flex flex-col selection:bg-jtbf-royal selection:text-white">
+
+  <!-- TOP BAR -->
+  <header class="bg-jtbf-navy text-white text-sm">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[54px] flex items-center justify-between">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="text-[13px] sm:text-[14px] font-normal text-white/90 whitespace-nowrap">文字サイズ</span>
+        <div class="inline-flex items-center gap-1.5" role="group" aria-label="Font size controls">
+          <button id="btn-size-standard"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded bg-white text-jtbf-navy border-2 border-white transition-all shadow-sm">
+            標準
+          </button>
+          <button id="btn-size-large"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            大
+          </button>
+          <button id="btn-size-xlarge"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            特大
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#english" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+          <img src="assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+          <span class="text-[15.8px] font-medium underline">EN</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGO & BRAND HEADER -->
+  <div class="bg-white border-b-[3px] border-[#3b4183]">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3.5 group">
+        <div class="w-[50px] sm:w-[61px] h-[48px] sm:h-[58px] flex-shrink-0">
+          <img src="assets/logo.png" alt="日タイ・ビジネスフォーラム ロゴ" class="w-full h-full object-contain">
+        </div>
+        <div class="flex flex-col justify-center">
+          <h1
+            class="font-zen font-bold text-[19px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px] leading-tight group-hover:text-jtbf-royal transition-colors">
+            日タイ・ビジネスフォーラム
+          </h1>
+          <p class="font-noto text-[11px] sm:text-[13px] text-jtbf-muted tracking-[1.5px] sm:tracking-[1.97px] mt-0.5">
+            JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+          </p>
+        </div>
+      </a>
+
+      <!-- Header Member Login Button -->
+      <div class="flex items-center">
+        <button id="open-login-btn-header"
+          class="hidden sm:inline-flex items-center justify-center bg-[#3b4183] hover:bg-jtbf-royal-hover text-white font-bold text-[16px] sm:text-[18px] px-5 sm:px-6 py-2.5 sm:py-3 rounded border-2 border-[#3b4183] transition-all shadow-sm hover:shadow">
+          会員ログイン
+        </button>
+        <!-- Mobile menu toggle button -->
+        <button id="mobile-menu-btn"
+          class="sm:hidden p-2 rounded-md text-jtbf-navy hover:bg-slate-100 transition-colors"
+          aria-label="Toggle Navigation">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="bg-white border-y border-jtbf-border relative z-20">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center justify-center gap-3 lg:gap-6 py-3 min-h-[72px]">
+        <a href="#"
+          class="bg-jtbf-navy text-white font-bold text-[16px] lg:text-[17px] px-5 lg:px-6 py-2.5 rounded-full transition-all shadow-sm">
+          ホーム
+        </a>
+        <a href="info/about.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors">
+          JTBFのご案内
+        </a>
+        <a href="info/economy.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors">
+          タイ国経済概況
+        </a>
+        <a href="info/relay-essays.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors">
+          リレーエッセイ
+        </a>
+        <a href="info/booklets.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors">
+          刊行冊子
+        </a>
+        <a href="info/links.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors">
+          タイ関連リンク集
+        </a>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden py-4 border-t border-slate-100 space-y-2">
+        <a href="#" class="block bg-jtbf-navy text-white font-bold text-[16px] px-4 py-2.5 rounded-lg">
+          ホーム
+        </a>
+        <a href="info/about.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          JTBFのご案内
+        </a>
+        <a href="info/economy.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          タイ国経済概況
+        </a>
+        <a href="info/relay-essays.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          リレーエッセイ
+        </a>
+        <a href="info/booklets.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          刊行冊子
+        </a>
+        <a href="info/links.html"
+          class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          タイ関連リンク集
+        </a>
+        <div class="pt-2">
+          <button id="open-login-btn-mobile"
+            class="w-full bg-[#3b4183] text-white font-bold text-[16px] py-3 rounded-lg text-center">
+            会員ログイン
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1">
+
+    <!-- HERO SECTION (Figma Hero B: Centered Navy) -->
+    <section id="hero-section" class="hero-centered-navy relative overflow-hidden">
+      <!-- Parallax Ambient Background Layer -->
+      <div id="hero-parallax-bg" class="pointer-events-none absolute inset-0 overflow-hidden"
+        style="will-change: transform;">
+        <div
+          style="position:absolute; top:-80px; right:-60px; width:420px; height:420px; border-radius:9999px; background:radial-gradient(circle, rgba(59,64,136,0.14) 0%, rgba(59,64,136,0) 70%);">
+        </div>
+        <div
+          style="position:absolute; top:30%; left:18%; width:300px; height:300px; border-radius:9999px; background:radial-gradient(circle, rgba(46,49,112,0.08) 0%, rgba(46,49,112,0) 70%);">
+        </div>
+      </div>
+
+      <div id="hero-parallax-copy" class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10"
+        style="will-change: transform;">
+        <p class="hero-eyebrow">
+          JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+        </p>
+
+        <h2 class="hero-main-title">
+          日タイ・ビジネスフォーラム
+        </h2>
+
+        <p class="hero-description">
+          タイ国に駐在経験のある日本人ビジネスマン（現役＆OB）が個人の立場で参加しています。これまでの日本・タイ両国におけるビジネス経験を生かし、両国間友好関係の促進に寄与したいと考えています。
+        </p>
+
+        <div id="hero-cta-row" class="hero-cta-row">
+          <a href="info/about.html" class="hero-btn-primary">
+            JTBFのご案内
+          </a>
+          <button id="open-login-btn-hero" type="button" class="hero-btn-secondary">
+            会員ログイン
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERLAPPING CARD: ESSAY & NOTICES -->
+    <div id="hero-parallax-card" class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 hero-overlap-wrap"
+      style="will-change: transform;">
+      <div
+        class="bg-white border-2 border-jtbf-navy rounded-lg shadow-card grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+        <!-- Left: Essay Section -->
+        <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-jtbf-red"></span>
+              <p class="font-noto font-bold text-[13px] sm:text-[14px] text-jtbf-red">
+                最新のリレーエッセイ ・ 第45回 ・ 2026.08.01
+              </p>
+            </div>
+
+            <h2
+              class="font-shippori font-extrabold text-[22px] sm:text-[26px] lg:text-[28px] leading-[1.4] text-jtbf-navy mb-4">
+              日本酒外交が繋ぐ未来<br class="hidden sm:inline">
+              <span class="text-[19px] sm:text-[23px] lg:text-[25px]">—タイで感じた「文化としての日本酒」の可能性</span>
+            </h2>
+
+            <p
+              class="font-noto text-[15px] sm:text-[16px] leading-[28px] sm:leading-[30px] text-[#262626] line-clamp-4">
+              私は初代Miss
+              SAKEとして、遠くはブラジル、身近なところでは地元の酒蔵にいたるまで、国内外で日本酒の魅力を伝える活動を行ってまいりました。日本酒を通じて多くの方々と深く繋がれることから、この活動を「日本酒外交」と呼んでいます。現在、日本酒の輸出量は年々増加しており、市場は順調に拡大を続けています。世界に目を向けると、特にタイへの輸出が非常に好調です。
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4 mt-6 pt-2">
+            <button id="read-essay-btn" type="button"
+              class="bg-jtbf-royal hover:bg-jtbf-royal-hover text-white font-bold text-[15px] sm:text-[17px] px-6 sm:px-7 py-3 sm:py-3.5 rounded-lg transition-all shadow-sm cursor-pointer">
+              続きを読む
+            </button>
+            <a href="info/relay-essays.html"
+              class="bg-white border-2 border-[#3b4183] text-[#3b4183] hover:bg-[#3b4183] hover:text-white font-bold text-[15px] sm:text-[17px] px-5 sm:px-6 py-3 sm:py-3.5 rounded-lg transition-all">
+              過去の配信を見る（全45回）
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Notices Section -->
+        <div
+          class="lg:col-span-5 bg-white lg:border-l border-t lg:border-t-0 border-[#e5e5ee] p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <h3 class="font-noto font-bold text-[19px] sm:text-[20px] text-jtbf-navy mb-3">
+              <span>事務局からのお知らせ</span>
+            </h3>
+
+            <!-- Notice list -->
+            <div class="divide-y divide-jtbf-noticeBorder">
+
+              <!-- Item 1 -->
+              <a href="info/economy.html"
+                class="block py-3 px-2 rounded-md hover:bg-slate-200/50 transition-colors duration-200 group cursor-pointer text-inherit no-underline">
+                <span class="font-noto text-[14px] text-[#777] block mb-0.5">2026.08.11</span>
+                <p
+                  class="font-noto font-medium text-[16px] text-[#262626] group-hover:text-jtbf-royal transition-colors">
+                  タイ国経済概況（2026年8月）を更新しました
+                </p>
+              </a>
+
+              <!-- Item 2 -->
+              <div onclick="document.getElementById('open-login-btn-header')?.click()"
+                class="py-3 px-2 rounded-md hover:bg-slate-200/50 transition-colors duration-200 group cursor-pointer">
+                <span class="font-noto text-[14px] text-[#777] block mb-0.5">2026.07.25</span>
+                <p
+                  class="font-noto font-medium text-[16px] text-[#262626] group-hover:text-jtbf-royal transition-colors">
+                  2026年度JTBF総会・懇親会 式次第のご案内
+                </p>
+                <p class="font-noto text-[12px] sm:text-[13px] text-[#777] mt-0.5 flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5 text-jtbf-royal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                    </path>
+                  </svg>
+                  会員の皆さまへ（ログインが必要です）
+                </p>
+              </div>
+
+              <!-- Item 3 -->
+              <a href="info/relay-essays.html"
+                class="block py-3 px-2 rounded-md hover:bg-slate-200/50 transition-colors duration-200 group cursor-pointer text-inherit no-underline">
+                <span class="font-noto text-[14px] text-[#777] block mb-0.5">2026.07.03</span>
+                <p
+                  class="font-noto font-medium text-[16px] text-[#262626] group-hover:text-jtbf-royal transition-colors">
+                  第26回タイフェスティバル東京 参加報告を掲載しました
+                </p>
+              </a>
+
+            </div>
+          </div>
+
+          <div class="pt-4 mt-2">
+            <a href="info/relay-essays.html"
+              class="inline-flex items-center gap-1.5 font-noto font-bold text-[15px] text-jtbf-royal hover:text-jtbf-navy transition-colors">
+              <span>お知らせ一覧を見る</span>
+              <span class="text-lg">→</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MAIN BODY SECTION -->
+    <section id="main-body-section" class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 pt-8 sm:pt-10 pb-16 space-y-16"
+      style="will-change: transform;">
+
+      <!-- SECTION 1: ENTRY CARDS (ご案内) -->
+      <div id="about" class="space-y-6">
+        <!-- Section Heading -->
+        <div class="border-l-[6px] border-jtbf-red pl-4">
+          <h2 class="font-shippori font-bold text-[24px] sm:text-[26px] leading-[36px] text-jtbf-navy">
+            ご案内
+          </h2>
+        </div>
+
+        <!-- 3 Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+          <!-- Card 1 -->
+          <div
+            class="bg-white border border-jtbf-border rounded-lg p-6 flex flex-col justify-between hover:shadow-lg hover:border-jtbf-navy/40 hover:-translate-y-1 transition-all duration-300 ease-out group">
+            <div>
+              <h3
+                class="font-shippori font-bold text-[19px] leading-[28px] text-jtbf-navy group-hover:text-jtbf-royal transition-colors mb-2">
+                タイ国経済概況
+              </h3>
+              <p class="font-noto text-[14px] leading-[25px] text-[#5a5a5a]">
+                2026年8月版。景気・投資・金融・政治の4分野を毎月更新しています。
+              </p>
+            </div>
+            <div class="pt-5 mt-auto">
+              <a href="info/economy.html"
+                class="inline-flex items-center gap-1 font-noto font-bold text-[14px] text-jtbf-royal group-hover:translate-x-1 transition-transform">
+                <span>概況を読む</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div
+            class="bg-white border border-jtbf-border rounded-lg p-6 flex flex-col justify-between hover:shadow-lg hover:border-jtbf-navy/40 hover:-translate-y-1 transition-all duration-300 ease-out group">
+            <div>
+              <h3
+                class="font-shippori font-bold text-[19px] leading-[28px] text-jtbf-navy group-hover:text-jtbf-royal transition-colors mb-2">
+                JTBFのご案内
+              </h3>
+              <p class="font-noto text-[14px] leading-[25px] text-[#5a5a5a]">
+                設立目的、顧問・名誉顧問、7つの委員会と組織構成、事務局の連絡先。
+              </p>
+            </div>
+            <div class="pt-5 mt-auto">
+              <a href="info/about.html#sec-org"
+                class="inline-flex items-center gap-1 font-noto font-bold text-[14px] text-jtbf-royal group-hover:translate-x-1 transition-transform">
+                <span>組織を見る</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div
+            class="bg-white border border-jtbf-border rounded-lg p-6 flex flex-col justify-between hover:shadow-lg hover:border-jtbf-navy/40 hover:-translate-y-1 transition-all duration-300 ease-out group">
+            <div>
+              <h3
+                class="font-shippori font-bold text-[19px] leading-[28px] text-jtbf-navy group-hover:text-jtbf-royal transition-colors mb-2">
+                JTBF 刊行冊子集
+              </h3>
+              <p class="font-noto text-[14px] leading-[25px] text-[#5a5a5a]">
+                2015年以降に刊行した6冊。うち5冊はサイト内で e-book として閲覧できます。
+              </p>
+            </div>
+            <div class="pt-5 mt-auto">
+              <a href="info/booklets.html"
+                class="inline-flex items-center gap-1 font-noto font-bold text-[14px] text-jtbf-royal group-hover:translate-x-1 transition-transform">
+                <span>冊子を開く</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SECTION 2: MONTHLY SKETCH (今月のスケッチ) -->
+      <div id="monthly-sketch" class="space-y-6" style="margin-top: 72px;">
+        <!-- Section Heading -->
+        <div class="border-l-[6px] border-jtbf-red pl-4">
+          <h2 class="font-shippori font-bold text-[24px] sm:text-[26px] leading-[36px] text-jtbf-navy">
+            今月のスケッチ
+          </h2>
+        </div>
+
+        <!-- Sketch Card -->
+        <div
+          class="bg-white border border-jtbf-border rounded-lg p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 items-center hover:shadow-md transition-shadow">
+
+          <!-- Image Container (3:2 Aspect Ratio) with Gentle Hover & Click-to-Zoom -->
+          <div class="lg:col-span-7 overflow-hidden rounded-lg border border-slate-200 shadow-sm bg-slate-50">
+            <button id="open-sketch-modal-btn" type="button"
+              class="relative w-full aspect-[3/2] block group cursor-zoom-in text-left overflow-hidden focus:outline-none focus:ring-2 focus:ring-jtbf-royal"
+              aria-label="画像をクリックして拡大表示">
+              <img src="assets/monthly-sketch.png" alt="Benchasiri park, Bangkok sketched by H. Murata"
+                class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-out">
+
+              <!-- Calm, non-intrusive hover badge for seniors -->
+              <div
+                class="absolute bottom-3 right-3 bg-jtbf-navy/85 hover:bg-jtbf-navy text-white text-[12px] sm:text-[13px] px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-md opacity-90 group-hover:opacity-100 transition-opacity">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path>
+                </svg>
+                <span>拡大して見る</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Caption & Info -->
+          <div class="lg:col-span-5 space-y-3">
+            <p class="font-noto font-bold text-[13px] text-jtbf-red tracking-[1.04px]">
+              毎月1回、入れ替わります
+            </p>
+            <h3 class="font-shippori font-bold text-[22px] sm:text-[24px] leading-[32px] text-jtbf-navy">
+              Benchasiri park, Bangkok
+            </h3>
+            <p class="font-noto text-[16px] leading-[26px] text-[#333]">
+              sketched by H. Murata
+            </p>
+            <p class="font-noto text-[13px] leading-[20px] text-[#5a5a5a] pt-1">
+              ［年月 ／ 場所 ／ 作者名 は毎月差し替え］
+            </p>
+            <div class="pt-3">
+              <a href="#sketch-archive"
+                class="inline-block font-noto font-bold text-[16px] leading-[26px] text-jtbf-royal underline underline-offset-4 hover:text-jtbf-navy transition-colors">
+                過去のスケッチを見る
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-jtbf-navy text-white mt-auto">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-9 flex flex-col md:flex-row justify-between items-start gap-8">
+
+      <!-- Address & Info -->
+      <div class="space-y-1.5 text-white/95">
+        <p class="font-noto font-bold text-[16px] text-white">
+          日タイ・ビジネスフォーラム 事務局
+        </p>
+        <p class="font-noto text-[14px] sm:text-[15px] leading-relaxed">
+          〒101-0051 東京都千代田区神田神保町1-15 内山ビル4階（日本タイ協会気付）
+        </p>
+        <p class="font-noto text-[14px] sm:text-[15px]">
+          事務局長 野澤 俊夫　E-mail: <a href="mailto:jtbfjimukyoku@gmail.com"
+            class="hover:underline">jtbfjimukyoku@gmail.com</a>
+        </p>
+        <p class="font-noto text-[12px] text-white/70 pt-2">
+          Copyright © Since 2005 Japan-Thailand Business Forum. All Rights Reserved.
+        </p>
+      </div>
+
+      <!-- Footer Links -->
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-[14px] font-noto">
+        <a href="info/privacy.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          個人情報の取扱い
+        </a>
+        <a href="info/help.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          サイトのご利用方法
+        </a>
+        <a href="message/message-compose.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          お問い合わせ
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- LOGIN MODAL DIALOG -->
+  <div id="login-modal"
+    class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity"
+    role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div
+      class="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 sm:p-8 relative border border-slate-100 transform transition-all scale-95 opacity-0 duration-200"
+      id="login-modal-box">
+      <!-- Close button -->
+      <button id="close-login-btn"
+        class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 transition-colors"
+        aria-label="Close modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <!-- Modal Header -->
+      <div class="text-center mb-6">
+        <div
+          class="w-12 h-12 bg-jtbf-royal/10 text-jtbf-royal rounded-full flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+            </path>
+          </svg>
+        </div>
+        <h3 id="modal-title" class="font-zen font-bold text-2xl text-jtbf-navy">会員ログイン</h3>
+        <p class="font-noto text-sm text-jtbf-muted mt-1">JTBF会員専用ページへのログイン</p>
+      </div>
+
+      <!-- Login Type Switcher (Tabs) -->
+      <div class="flex rounded-lg bg-slate-100 p-1 mb-4">
+        <button type="button" id="tab-member" onclick="switchLoginTab('member')"
+          class="flex-1 py-2 text-xs sm:text-sm font-bold rounded-md bg-white text-jtbf-navy shadow-xs transition-all">
+          一般会員
+        </button>
+        <button type="button" id="tab-admin" onclick="switchLoginTab('admin')"
+          class="flex-1 py-2 text-xs sm:text-sm font-bold rounded-md text-slate-500 hover:text-slate-800 transition-all">
+          事務局管理者 (Admin)
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label for="login-email" id="login-id-label"
+            class="block font-noto font-bold text-sm text-jtbf-dark mb-1">会員ID / メールアドレス</label>
+          <input type="text" id="login-email" value="nozawa@jtbf.info" placeholder="example@jtbf.info"
+            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-jtbf-royal focus:border-transparent transition-all">
+        </div>
+        <div>
+          <label for="login-password" class="block font-noto font-bold text-sm text-jtbf-dark mb-1">パスワード</label>
+          <input type="password" id="login-password" value="jtbf2026demo" placeholder="••••••••"
+            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-jtbf-royal focus:border-transparent transition-all">
+        </div>
+        <div class="flex items-center justify-between text-xs text-jtbf-muted pt-1">
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input type="checkbox" checked class="rounded border-slate-300 text-jtbf-royal focus:ring-jtbf-royal">
+            <span>ログイン状態を保持</span>
+          </label>
+          <a href="#forgot" class="hover:underline text-jtbf-royal">パスワードをお忘れですか？</a>
+        </div>
+        <div class="pt-2">
+          <button type="submit" id="login-submit-btn"
+            class="w-full bg-jtbf-royal hover:bg-jtbf-royal-hover text-white font-bold py-3 rounded-lg text-[16px] transition-colors shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+            <span id="login-btn-text">ログイン（会員ページへ）</span>
+            <span>→</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ESSAY READ MODAL -->
+  <div id="essay-modal"
+    class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity"
+    role="dialog" aria-modal="true">
+    <div
+      class="bg-white rounded-xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 relative border border-slate-100 max-h-[85vh] overflow-y-auto"
+      id="essay-modal-box">
+      <button id="close-essay-btn"
+        class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 transition-colors"
+        aria-label="Close modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <span
+        class="inline-block text-xs font-bold text-jtbf-red bg-red-50 border border-red-200 px-2.5 py-1 rounded mb-3">
+        第45回 リレーエッセイ (2026.08.01)
+      </span>
+      <h3 class="font-shippori font-bold text-2xl text-jtbf-navy mb-4 leading-snug">
+        日本酒外交が繋ぐ未来<br>
+        <span class="text-xl">—タイで感じた「文化としての日本酒」の可能性</span>
+      </h3>
+      <div class="space-y-4 font-noto text-base text-[#262626] leading-relaxed">
+        <p>
+          私は初代Miss
+          SAKEとして、遠くはブラジル、身近なところでは地元の酒蔵にいたるまで、国内外で日本酒の魅力を伝える活動を行ってまいりました。日本酒を通じて多くの方々と深く繋がれることから、この活動を「日本酒外交」と呼んでいます。
+        </p>
+        <p>
+          現在、日本酒の輸出量は年々増加しており、市場は順調に拡大を続けています。世界に目を向けると、特にタイへの輸出が非常に好調です。バンコクをはじめとする都市部では日本食レストランの普及とともに、日本酒をワインのようにペアリングして楽しむ若い世代やビジネスリーダーが急増しています。
+        </p>
+        <p>
+          日本とタイの文化交流において、食と酒は国境を越えた温かい絆を生み出します。これからも両国の架け橋となる活動を続けてまいります。
+        </p>
+      </div>
+      <div class="mt-6 pt-4 border-t border-slate-200 flex justify-end">
+        <button id="close-essay-bottom-btn"
+          class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg text-sm transition-colors">
+          閉じる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKETCH LIGHTBOX MODAL (FOR HIGH-RES & SENIOR VIEWING) -->
+  <div id="sketch-modal"
+    class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm transition-opacity"
+    role="dialog" aria-modal="true" aria-labelledby="sketch-modal-title">
+    <div
+      class="bg-white rounded-xl shadow-2xl max-w-4xl w-full p-4 sm:p-6 relative border border-slate-100 overflow-hidden transform transition-all scale-95 opacity-0 duration-200"
+      id="sketch-modal-box">
+      <!-- Close Button -->
+      <button id="close-sketch-btn"
+        class="absolute top-3 right-3 sm:top-4 sm:right-4 bg-white/90 hover:bg-slate-100 text-slate-600 hover:text-slate-800 p-2 rounded-full shadow border border-slate-200 transition-colors z-10"
+        aria-label="閉じる">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <div class="relative rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+        <img id="sketch-modal-img" src="assets/monthly-sketch.png" alt="Benchasiri park, Bangkok sketched by H. Murata"
+          class="w-full h-auto max-h-[68vh] object-contain mx-auto transition-opacity duration-200">
+
+        <button type="button" id="sketch-prev-btn"
+          class="absolute left-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-[#3b4183] text-[#3b4183] hover:text-white border border-slate-200 w-10 h-10 rounded-full shadow flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="前のスケッチ">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button type="button" id="sketch-next-btn"
+          class="absolute right-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-[#3b4183] text-[#3b4183] hover:text-white border border-slate-200 w-10 h-10 rounded-full shadow flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="次のスケッチ">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-jtbf-navy">
+        <div>
+          <span id="sketch-modal-meta" class="text-xs font-bold text-jtbf-red block">今月のスケッチ（1 / 4）</span>
+          <h4 id="sketch-modal-title" class="font-shippori font-bold text-xl sm:text-2xl mt-0.5">Benchasiri park,
+            Bangkok</h4>
+          <p id="sketch-modal-author" class="font-noto text-sm text-slate-600">sketched by H. Murata</p>
+        </div>
+        <button id="close-sketch-bottom-btn"
+          class="px-6 py-2.5 bg-jtbf-navy hover:bg-jtbf-royal text-white font-bold rounded-lg text-sm transition-colors self-end sm:self-center shadow-sm">
+          閉じる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING BACK TO TOP BUTTON (ESSENTIAL FOR SENIOR USABILITY) -->
+  <button id="back-to-top"
+    class="fixed bottom-6 right-6 z-40 bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white border-2 border-jtbf-navy px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-noto font-bold text-[13px] sm:text-[14px] transition-all duration-300 opacity-0 translate-y-4 pointer-events-none focus:outline-none focus:ring-2 focus:ring-jtbf-royal"
+    aria-label="ページの一番上へ戻る">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+    </svg>
+    <span>ページ上部へ</span>
+  </button>
+
+  <!-- JavaScript file -->
+  <script src="js/app.js"></script>
+  <script>
+    (function initHeroScrollParallax() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const heroSection = document.getElementById('hero-section');
+      const heroCta = document.getElementById('hero-cta-row');
+      const heroCard = document.getElementById('hero-parallax-card');
+      const mainBody = document.getElementById('main-body-section');
+      if (!heroSection || !heroCard) return;
+
+      let currentScroll = window.scrollY || 0;
+      let targetScroll = currentScroll;
+      let currentCardY = 0;
+      let maxGlide = 0;
+      let rafId = null;
+
+      function measureMaxGlide() {
+        const heroRect = heroSection.getBoundingClientRect();
+        const cardRect = heroCard.getBoundingClientRect();
+        const naturalCardTop = cardRect.top - currentCardY;
+        const naturalCardBottom = cardRect.bottom - currentCardY;
+        const overhang = Math.max(0, naturalCardBottom - heroRect.bottom);
+
+        let safeButtonGap = overhang;
+        if (heroCta) {
+          const ctaRect = heroCta.getBoundingClientRect();
+          // Keep at least 24px breathing room below the hero buttons so the card never overlaps them
+          safeButtonGap = Math.max(0, naturalCardTop - ctaRect.bottom - 24);
+        }
+
+        maxGlide = Math.min(overhang, safeButtonGap);
+      }
+
+      measureMaxGlide();
+
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(() => {
+          measureMaxGlide();
+          if (!rafId) rafId = requestAnimationFrame(update);
+        });
+        ro.observe(heroSection);
+        ro.observe(heroCard);
+      } else {
+        window.addEventListener('resize', measureMaxGlide, { passive: true });
+      }
+
+      function update() {
+        currentScroll += (targetScroll - currentScroll) * 0.14;
+
+        // Background & hero text stay locked; only the overlapping card glides up smoothly
+        // and stops cleanly before reaching the hero buttons.
+        currentCardY = -Math.min(maxGlide, Math.max(0, currentScroll) * 0.45);
+        heroCard.style.transform = `translate3d(0, ${currentCardY}px, 0)`;
+        if (mainBody) {
+          mainBody.style.transform = `translate3d(0, ${currentCardY * 0.75}px, 0)`;
+        }
+
+        if (Math.abs(targetScroll - currentScroll) > 0.15) {
+          rafId = requestAnimationFrame(update);
+        } else {
+          rafId = null;
+        }
+      }
+
+      update();
+
+      window.addEventListener('scroll', () => {
+        targetScroll = window.scrollY || 0;
+        if (!rafId) {
+          rafId = requestAnimationFrame(update);
+        }
+      }, { passive: true });
+    })();
+
+    // Interactive Sketch Lightbox Carousel
+    (function initSketchCarousel() {
+      const sketches = [
+        { src: 'assets/monthly-sketch.png', title: 'Benchasiri park, Bangkok', author: 'sketched by H. Murata', meta: '今月のスケッチ（1 / 4）' },
+        { src: 'assets/gallery-phromphong.png', title: 'Phrom Phong Street, Bangkok', author: 'sketched by H. Murata', meta: '過去のスケッチ（2 / 4）' },
+        { src: 'assets/gallery-mahachai.png', title: 'Mahachai Fishing Port, Samut Sakhon', author: 'sketched by H. Murata', meta: '過去のスケッチ（3 / 4）' },
+        { src: 'assets/gallery-benchasiri.png', title: 'Benchasiri Morning Walk', author: 'sketched by H. Murata', meta: '過去のスケッチ（4 / 4）' }
+      ];
+      let current = 0;
+      const imgEl = document.getElementById('sketch-modal-img');
+      const titleEl = document.getElementById('sketch-modal-title');
+      const authorEl = document.getElementById('sketch-modal-author');
+      const metaEl = document.getElementById('sketch-modal-meta');
+      const prevBtn = document.getElementById('sketch-prev-btn');
+      const nextBtn = document.getElementById('sketch-next-btn');
+      if (!imgEl || !prevBtn || !nextBtn) return;
+
+      function renderSketch(idx) {
+        current = (idx + sketches.length) % sketches.length;
+        const item = sketches[current];
+        imgEl.style.opacity = '0.35';
+        setTimeout(() => {
+          imgEl.src = item.src;
+          imgEl.alt = item.title + ' ' + item.author;
+          if (titleEl) titleEl.textContent = item.title;
+          if (authorEl) authorEl.textContent = item.author;
+          if (metaEl) metaEl.textContent = item.meta;
+          imgEl.style.opacity = '1';
+        }, 120);
+      }
+
+      prevBtn.addEventListener('click', () => renderSketch(current - 1));
+      nextBtn.addEventListener('click', () => renderSketch(current + 1));
+    })();
+  </script>
+  <script src="js/polish.js"></script>
+</body>
+
+</html>

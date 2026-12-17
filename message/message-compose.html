@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>メッセージ【入力】 | 日タイ・ビジネスフォーラム (JTBF)</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700;800&family=Zen+Old+Mincho:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+
+  <style>
+    /* Font size scaling */
+    html.text-size-standard { font-size: 16px; }
+    html.text-size-large { font-size: 18px; }
+    html.text-size-xlarge { font-size: 20px; }
+  </style>
+</head>
+<body class="bg-white font-noto text-jtbf-darkText antialiased min-h-screen flex flex-col selection:bg-jtbf-royal selection:text-white">
+
+  <!-- 1. TOP BAR -->
+  <header class="bg-jtbf-navy text-white text-sm">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[54px] flex items-center justify-between">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="text-[13px] sm:text-[14px] font-normal text-white/90 whitespace-nowrap">文字サイズ</span>
+        <div class="inline-flex items-center gap-1.5" role="group" aria-label="Font size controls">
+          <button id="btn-size-standard" class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded bg-white text-jtbf-navy border-2 border-white transition-all shadow-sm">
+            標準
+          </button>
+          <button id="btn-size-large" class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            大
+          </button>
+          <button id="btn-size-xlarge" class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            特大
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#english" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+          <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+          <span class="text-[15.8px] font-medium underline">EN</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. LOGIN STATUS BAR -->
+  <div class="bg-[#fbf4f3] border-b border-[#eed9d6]">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 text-sm sm:text-base">
+      <div class="flex items-center gap-2 text-[#262626]">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        <span class="text-[15px] sm:text-[16px]">会員ページ　ログイン中：</span>
+        <span class="font-bold text-[15px] sm:text-[16px] text-jtbf-navy">野澤 俊夫</span>
+        <span class="text-slate-600 text-[14px] sm:text-[15px]">様（事務局・教育労働委員会）</span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="logout-btn" class="bg-white hover:bg-jtbf-red hover:text-white text-jtbf-red font-bold text-[14px] sm:text-[15px] px-3.5 py-1.5 rounded-lg border-2 border-jtbf-red transition-all shadow-xs">
+          ログアウト
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. BRAND HEADER -->
+  <div class="bg-white border-b-[3px] border-[#3b4183]">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3.5 group">
+        <div class="w-[50px] sm:w-[61px] h-[48px] sm:h-[58px] flex-shrink-0">
+          <img src="../assets/logo.png" alt="日タイ・ビジネスフォーラム ロゴ" class="w-full h-full object-contain">
+        </div>
+        <div class="flex flex-col justify-center">
+          <h1 class="font-zen font-bold text-[19px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px] leading-tight group-hover:text-jtbf-royal transition-colors">
+            日タイ・ビジネスフォーラム
+          </h1>
+          <p class="font-noto text-[11px] sm:text-[13px] text-slate-500 tracking-[1.5px] sm:tracking-[1.97px] mt-0.5">
+            JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+          </p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="inline-flex items-center justify-center border-2 border-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold text-[15px] sm:text-[16px] px-4 py-2.5 rounded transition-all">
+          ホームページ･トップ
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. BREADCRUMB -->
+  <div class="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-2">
+    <a href="../member/member.html" class="inline-flex items-center gap-2 text-jtbf-navy hover:text-jtbf-royal font-medium transition-colors">
+      <img src="../assets/icon-arrow-left.svg" alt="" class="w-5 h-5">
+      <span class="text-[17px] sm:text-[19px]">戻る</span>
+      <span class="text-slate-400 text-sm">/</span>
+      <span class="text-sm sm:text-base text-slate-600">メッセージ送信</span>
+    </a>
+  </div>
+
+  <!-- 5. MAIN FORM AREA (BIG GRAY CARD CONTAINER) -->
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 pb-16 flex flex-col items-center">
+    
+    <div class="w-full max-w-[800px] bg-gradient-to-b from-white to-[#e6e8f4] border border-[#d6dae6]/60 rounded-xl p-5 sm:p-8 shadow-sm space-y-6">
+
+      <!-- STEPPER (1 入力 -> 2 確認 -> 3 完了) -->
+      <div class="jtbf-stepper flex items-center justify-center gap-3 sm:gap-4 overflow-x-auto py-1">
+        <!-- Step 1 -->
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-jtbf-navy border-2 border-jtbf-navy text-white font-noto font-bold text-base flex items-center justify-center shadow-xs">
+            1
+          </div>
+          <span class="font-noto font-bold text-base text-jtbf-darkText">入力</span>
+        </div>
+
+        <div class="w-12 sm:w-28 h-[2px] bg-[#9aa0c0]"></div>
+
+        <!-- Step 2 -->
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-white border-2 border-[#9aa0c0] text-[#6b7196] font-noto font-normal text-base flex items-center justify-center">
+            2
+          </div>
+          <span class="font-noto font-normal text-base text-[#6b7196]">確認</span>
+        </div>
+
+        <div class="w-12 sm:w-28 h-[2px] bg-[#9aa0c0]"></div>
+
+        <!-- Step 3 -->
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-white border-2 border-[#9aa0c0] text-[#6b7196] font-noto font-normal text-base flex items-center justify-center">
+            3
+          </div>
+          <span class="font-noto font-normal text-base text-[#6b7196]">完了</span>
+        </div>
+      </div>
+
+      <!-- MAIN COLUMN -->
+      <div class="max-w-[640px] mx-auto space-y-4">
+
+        <!-- Page Heading -->
+        <div class="pb-2 border-b border-slate-200">
+          <h2 class="font-noto font-bold text-2xl sm:text-[28px] text-jtbf-darkText tracking-tight">
+            メッセージ【入力】
+          </h2>
+        </div>
+
+        <form id="compose-form" class="space-y-4">
+
+          <!-- CARD 1: 氏名 & E-mail -->
+          <div class="bg-white border border-jtbf-borderCard rounded-lg p-5 space-y-4 shadow-xs">
+            
+            <!-- 氏名 -->
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <label for="input-name" class="font-noto font-bold text-[15px] text-jtbf-darkText">
+                  氏名
+                </label>
+                <span class="required-badge">必須</span>
+              </div>
+
+              <div class="relative flex items-center">
+                <input type="text" id="input-name" value="野澤 俊夫" required maxlength="40"
+                  class="w-full h-11 px-4 pr-12 bg-white border-[1.5px] border-jtbf-inputBorder rounded text-[15px] text-jtbf-darkText focus:outline-none focus:ring-2 focus:ring-jtbf-royal focus:border-transparent transition-all">
+                <div class="absolute right-3 w-6 h-6 rounded-full bg-[#ddf1e5] flex items-center justify-center pointer-events-none">
+                  <img src="../assets/icon-check-green.svg" alt="Valid" class="w-3.5 h-3.5 object-contain">
+                </div>
+              </div>
+              <p class="text-xs text-jtbf-subText">40字以内</p>
+            </div>
+
+            <!-- E-mail -->
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <label for="input-email" class="font-noto font-bold text-[15px] text-jtbf-darkText">
+                  E-mail
+                </label>
+                <span class="required-badge">必須</span>
+              </div>
+
+              <div class="relative flex items-center">
+                <input type="email" id="input-email" value="nozawa@jtbf.info" required maxlength="40" placeholder="E-mail"
+                  class="w-full h-11 px-4 bg-white border-[1.5px] border-jtbf-inputBorder rounded text-[15px] text-jtbf-darkText focus:outline-none focus:ring-2 focus:ring-jtbf-royal focus:border-transparent transition-all">
+              </div>
+              <p class="text-xs text-jtbf-subText">40字以内</p>
+            </div>
+
+          </div>
+
+          <!-- CARD 2: カテゴリー & 委員会名 -->
+          <div class="bg-white border border-jtbf-borderCard rounded-lg p-5 space-y-4 shadow-xs">
+            
+            <!-- カテゴリー -->
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <label for="input-category" class="font-noto font-bold text-[15px] text-jtbf-darkText">
+                  カテゴリー
+                </label>
+                <span class="required-badge">必須</span>
+              </div>
+
+              <div class="relative">
+                <select id="input-category" required
+                  class="w-full h-11 px-4 pr-10 bg-white border-[1.5px] border-jtbf-inputBorder rounded text-[15px] text-jtbf-darkText appearance-none focus:outline-none focus:ring-2 focus:ring-jtbf-royal focus:border-transparent transition-all cursor-pointer">
+                  <option value="委員会報告" selected>委員会報告</option>
+                  <option value="事務局連絡">事務局連絡</option>
+                  <option value="会員通信">会員通信</option>
+                  <option value="その他">その他</option>
+                </select>
+                <div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+                  <img src="../assets/icon-chevron-down.svg" alt="" class="w-4 h-4 opacity-70">
+                </div>
+              </div>
+              <p class="text-xs text-jtbf-subText">「委員会報告」を選ぶと「チェック」後に「委員会名」の選択が必要。</p>
+            </div>
+
+            <!-- 委員会名 (Visible when 委員会報告 is selected) -->
+            <div id="committee-wrap" class="space-y-1.5 pt-1">
+              <div class="flex items-center gap-2">
+                <label for="input-committee" class="font-noto font-bold text-[15px] text-jtbf-darkText">
+                  委員会名
+                </label>
+                <span class="required-badge">必須</span>
+              </div>
+
+              <div class="relative">
+                <select id="input-committee"
+                  class="w-full h-11 px-4 pr-10 bg-white border-[1.5px] border-jtbf-inputBorder rounded text-[15px] text-jtbf-darkText appearance-none focus:outline-none focus:ring-2 focus:ring-jtbf-royal focus:border-transparent transition-all cursor-pointer">
+                  <option value="バンコク支部" selected>バンコク支部</option>
+                  <option value="教育労働委員会">教育労働委員会</option>
+                  <option value="調査企画金融委員会">調査企画金融委員会</option>
+                  <option value="商務農業委員会">商務農業委員会</option>
+                  <option value="TAT委員会">TAT委員会</option>
+                  <option value="投資委員会">投資委員会</option>
+                  <option value="工業委員会">工業委員会</option>
+                </select>
+                <div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+                  <img src="../assets/icon-chevron-down.svg" alt="" class="w-4 h-4 opacity-70">
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- CARD 3: タイトル & コメント -->
+          <div class="bg-white border border-jtbf-borderCard rounded-lg p-5 space-y-4 shadow-xs">
+            
+            <!-- タイトル -->
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <label for="input-title" class="font-noto font-bold text-[15px] text-jtbf-darkText">
+                  タイトル
+                </label>
+                <span class="required-badge">必須</span>
+              </div>
+
+              <input type="text" id="input-title" required maxlength="100" placeholder="タイトルを入力してください"
+                class="w-full h-11 px-4 bg-white border-[1.5px] border-jtbf-inputBorder rounded text-[15px] text-jtbf-darkText focus:outline-none focus:ring-2 focus:ring-jtbf-royal focus:border-transparent transition-all">
+
+              <div class="flex items-center justify-between text-xs text-jtbf-subText pt-0.5">
+                <span>100字以内</span>
+                <span id="title-counter">0 / 100</span>
+              </div>
+            </div>
+
+            <!-- コメント -->
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <label for="input-comment" class="font-noto font-bold text-[15px] text-jtbf-darkText">
+                  コメント
+                </label>
+                <span class="required-badge">必須</span>
+              </div>
+
+              <textarea id="input-comment" rows="4" required maxlength="4000"
+                class="w-full p-3 bg-white border-[1.5px] border-jtbf-inputBorder rounded text-[15px] text-jtbf-darkText leading-relaxed focus:outline-none focus:ring-2 focus:ring-jtbf-royal focus:border-transparent transition-all">1）26年度第1回教育労働委員会 9月14日13時〜 YMP（岡本さんの日本支社）の会議室。参加者：桜井、村上、岡本、野澤（オンライン参加）江川、</textarea>
+
+              <div class="flex items-center justify-between text-xs text-jtbf-subText pt-0.5">
+                <span>4000字以内　改行は2字にカウント</span>
+                <span id="comment-counter">76 / 4000</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- CARD 4: 添付ファイル -->
+          <div class="bg-white border border-jtbf-borderCard rounded-lg p-5 space-y-4 shadow-xs">
+            
+            <div class="flex items-center gap-2">
+              <span class="font-noto font-bold text-[15px] text-jtbf-darkText">
+                添付ファイル
+              </span>
+              <span class="bg-[#e9ecf4] text-[#5b6178] font-bold text-xs px-2 py-0.5 rounded tracking-wider">
+                任意
+              </span>
+            </div>
+
+            <!-- Drop zone -->
+            <div class="bg-[#f8f9fe] border-2 border-[#aeb5e6] border-dashed rounded-md p-4 flex flex-col sm:flex-row items-center gap-4">
+              <img src="../assets/icon-upload.svg" alt="" class="w-7 h-7 opacity-80 shrink-0">
+              <input type="file" id="file-input" class="hidden">
+              <button type="button" id="select-file-btn" class="bg-white hover:bg-[#3b4183] border-2 border-[#3b4183] text-[#3b4183] hover:text-white font-bold text-sm h-10 px-4 rounded-md transition-all shadow-xs shrink-0 cursor-pointer">
+                ファイルを選ぶ
+              </button>
+              <div class="text-xs text-jtbf-subText leading-relaxed text-center sm:text-left">
+                <p>タイプ：txt/doc/docx/xls/xlsx/jpg/png/pdf/mp3/mp4</p>
+                <p>サイズ：10MB以内</p>
+              </div>
+            </div>
+
+            <!-- Sample Attached File Row -->
+            <div id="file-row" class="bg-white border-[1.5px] border-jtbf-borderCard rounded-md p-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded bg-jtbf-navy text-white font-bold text-xs flex items-center justify-center shrink-0">
+                  PNG
+                </div>
+                <div class="min-w-0">
+                  <p class="font-medium text-sm text-jtbf-darkText truncate">
+                    26年度第2回運営委員会_次第.png
+                  </p>
+                  <p class="text-xs text-jtbf-subText">
+                    PNG・840 KB
+                  </p>
+                </div>
+              </div>
+
+              <button type="button" id="remove-file-btn" class="border-2 border-[#3b4183] text-[#3b4183] hover:bg-[#3b4183] hover:text-white font-bold text-xs h-9 px-4 rounded-md transition-all shrink-0 cursor-pointer">
+                取り消す
+              </button>
+            </div>
+
+          </div>
+
+          <!-- ACTIONS BAR -->
+          <div class="space-y-2.5 pt-2">
+            <div class="flex flex-wrap items-center gap-3">
+              <!-- Primary Check Button -->
+              <button type="submit" id="submit-check-btn" class="bg-jtbf-navy hover:bg-jtbf-royal text-white font-bold text-base tracking-wide h-11 px-6 rounded flex items-center gap-2.5 transition-all shadow-md cursor-pointer">
+                <span>チェック</span>
+                <img src="../assets/icon-check-white.svg" alt="" class="w-4 h-4 object-contain">
+              </button>
+
+              <!-- Secondary Close Button -->
+              <a href="../member/member.html" class="bg-white hover:bg-[#3b4183] border-2 border-[#3b4183] text-[#3b4183] hover:text-white font-bold text-[15px] h-11 px-5 rounded flex items-center justify-center transition-all">
+                閉じる
+              </a>
+            </div>
+            
+            <p class="text-xs text-jtbf-subText">
+              入力が済んだらチェックボタンをクリックしてください。
+            </p>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 6. COMPACT FOOTER -->
+  <footer class="bg-[#2e3170] text-white py-6 border-t border-slate-700/30">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-[11px]">
+      <div>
+        <p class="font-bold text-white text-[12px]">日タイ・ビジネスフォーラム事務局</p>
+        <p class="text-[#d6d8ec] mt-0.5">受付：平日 10:00〜17:00　事務局長 野澤 俊夫</p>
+      </div>
+
+      <div>
+        <a href="../info/rules.html" class="text-[#d6d8ec] underline underline-offset-2 hover:text-white transition-colors">
+          個人情報の扱い　／　サイトのご利用について
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Button -->
+  <button id="back-to-top" class="fixed bottom-6 right-6 z-40 bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white border-2 border-jtbf-navy px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-noto font-bold text-[13px] sm:text-[14px] transition-all duration-300 opacity-0 translate-y-4 pointer-events-none focus:outline-none focus:ring-2 focus:ring-jtbf-royal" aria-label="ページの一番上へ戻る">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
+    <span>ページ上部へ</span>
+  </button>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/polish.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>会員組織 | 日タイ・ビジネスフォーラム (JTBF)</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700;800&family=Zen+Old+Mincho:wght@700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+
+  <style>
+    /* Font size scaling */
+    html.text-size-standard {
+      font-size: 16px;
+    }
+
+    html.text-size-large {
+      font-size: 18px;
+    }
+
+    html.text-size-xlarge {
+      font-size: 20px;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-white font-noto text-jtbf-dark antialiased min-h-screen flex flex-col selection:bg-jtbf-royal selection:text-white">
+
+  <!-- TOP BAR -->
+  <header class="bg-jtbf-navy text-white text-sm">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[54px] flex items-center justify-between">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="text-[13px] sm:text-[14px] font-normal text-white/90 whitespace-nowrap">文字サイズ</span>
+        <div class="inline-flex items-center gap-1.5" role="group" aria-label="Font size controls">
+          <button id="btn-size-standard"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded bg-white text-jtbf-navy border-2 border-white transition-all shadow-sm">
+            標準
+          </button>
+          <button id="btn-size-large"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            大
+          </button>
+          <button id="btn-size-xlarge"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            特大
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#english" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+          <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+          <span class="text-[15.8px] font-medium underline">EN</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN STATUS BAR -->
+  <div class="bg-[#fbf4f3] border-b border-[#eed9d6]">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 text-sm sm:text-base">
+      <div class="flex items-center gap-2 text-[#262626]">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        <span class="text-[15px] sm:text-[16px]">会員ページ　ログイン中：</span>
+        <span class="font-bold text-[15px] sm:text-[16px] text-jtbf-navy">野澤 俊夫</span>
+        <span class="text-slate-600 text-[14px] sm:text-[15px]">様（事務局・教育労働委員会）</span>
+      </div>
+
+      <button id="logout-btn"
+        class="bg-white hover:bg-jtbf-red hover:text-white text-jtbf-red font-bold text-[14px] sm:text-[15px] px-3.5 py-1.5 rounded-lg border-2 border-jtbf-red transition-all shadow-xs cursor-pointer">
+        ログアウト
+      </button>
+    </div>
+  </div>
+
+  <!-- BRAND HEADER WITH ACTION BUTTONS -->
+  <div class="bg-white border-b-[3px] border-[#3b4183]">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3.5 group">
+        <div class="w-[50px] sm:w-[61px] h-[48px] sm:h-[58px] flex-shrink-0">
+          <img src="../assets/logo.png" alt="日タイ・ビジネスフォーラム ロゴ" class="w-full h-full object-contain">
+        </div>
+        <div class="flex flex-col justify-center">
+          <h1
+            class="font-zen font-bold text-[19px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px] leading-tight group-hover:text-jtbf-royal transition-colors">
+            日タイ・ビジネスフォーラム
+          </h1>
+          <p class="font-noto text-[11px] sm:text-[13px] text-jtbf-muted tracking-[1.5px] sm:tracking-[1.97px] mt-0.5">
+            JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+          </p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <a href="../message/message-compose.html"
+          class="inline-flex items-center gap-2 border-2 border-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold text-[15px] sm:text-[16px] px-4 py-2.5 rounded transition-all">
+          <img src="../assets/mail.png" alt="" class="w-5 h-5 object-contain">
+          <span>メッセージ送信</span>
+        </a>
+        <a href="../index.html"
+          class="inline-flex items-center justify-center border-2 border-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold text-[15px] sm:text-[16px] px-4 py-2.5 rounded transition-all">
+          ホームページ･トップ
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BREADCRUMB BAR -->
+  <div class="bg-slate-50 border-b border-slate-200">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-3 flex items-center gap-3 text-[15px] sm:text-[17px]">
+      <a href="member.html"
+        class="font-bold text-jtbf-navy hover:text-jtbf-royal flex items-center gap-1.5 transition-colors">
+        <span>‹ 戻る</span>
+        <span>フォーラム・トップへ戻る</span>
+      </a>
+      <span class="text-slate-400">〉</span>
+      <span class="text-slate-600 font-medium">会員組織</span>
+    </div>
+  </div>
+
+  <!-- HERO BAND (DOUBLE FRAME WITH SAKURA) -->
+  <section class="bg-jtbf-navy text-white py-10 px-4">
+    <div class="max-w-[920px] mx-auto border border-white/45 p-7 sm:p-9 rounded-sm relative text-center">
+      <div class="absolute inset-1.5 border border-white/35 pointer-events-none"></div>
+
+      <div class="w-10 h-10 mx-auto mb-2">
+        <img src="../assets/sakura.svg" alt="Sakura" class="w-full h-full object-contain">
+      </div>
+
+      <p class="font-noto font-bold text-[13px] sm:text-[14px] tracking-[5px] text-[#c9cce6] mb-1">
+        日タイ・ビジネスフォーラム（JTBF）
+      </p>
+
+      <h2 class="font-noto font-bold text-[32px] sm:text-[46px] leading-tight mb-2 text-white">
+        会員組織
+      </h2>
+
+      <p class="font-noto text-[15px] sm:text-[18px] text-[#dde0f2]">
+        役員・顧問、フォーラム会員、委員会組織（2026年7月28日現在）
+      </p>
+    </div>
+  </section>
+
+  <!-- BODY CONTENT -->
+  <main class="max-w-[1000px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
+
+    <!-- TABLE OF CONTENTS (3 Quick Cards) -->
+    <div class="bg-[#fafafc] border border-slate-200 rounded-xl p-6 sm:p-8 shadow-xs">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <a href="#officers"
+          class="bg-white border border-[#111]/25 hover:border-jtbf-navy rounded-lg p-4 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all block">
+          <span class="font-noto font-bold text-xs text-jtbf-red tracking-wider block mb-0.5">組織1</span>
+          <span class="font-shippori font-bold text-lg text-[#111]">役員・顧問</span>
+        </a>
+
+        <a href="#members"
+          class="bg-white border border-[#111]/25 hover:border-jtbf-navy rounded-lg p-4 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all block">
+          <span class="font-noto font-bold text-xs text-jtbf-red tracking-wider block mb-0.5">組織2</span>
+          <span class="font-shippori font-bold text-lg text-[#111]">フォーラム会員</span>
+        </a>
+
+        <a href="#committees"
+          class="bg-white border border-[#111]/25 hover:border-jtbf-navy rounded-lg p-4 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all block">
+          <span class="font-noto font-bold text-xs text-jtbf-red tracking-wider block mb-0.5">組織3</span>
+          <span class="font-shippori font-bold text-lg text-[#111]">委員会組織</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SECTION 1: 役員・顧問                      -->
+    <!-- ========================================== -->
+    <article id="officers" class="scroll-mt-8">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="h-px bg-slate-300 flex-1"></div>
+        <div class="text-center">
+          <img src="../assets/sakura.svg" alt="" class="w-6 h-6 mx-auto mb-1 opacity-80">
+          <span class="font-noto font-bold text-xs text-jtbf-red tracking-widest block">役員構成</span>
+          <h3 class="font-shippori font-bold text-2xl sm:text-3xl text-jtbf-navy">役員・顧問</h3>
+        </div>
+        <div class="h-px bg-slate-300 flex-1"></div>
+      </div>
+
+      <!-- Officers Highlight Box -->
+      <div class="bg-[#eef0f7] border border-[#d6daea] rounded-xl p-6 sm:p-8 mb-10 space-y-5">
+        <div class="flex flex-wrap items-center justify-center gap-3 text-center">
+          <span class="bg-[#2e3170] text-white text-xs font-bold px-3 py-1 rounded">会長</span>
+          <span class="font-bold text-xl sm:text-2xl text-[#1e1c25]">野澤 俊夫</span>
+        </div>
+
+        <div class="border-t border-[#d6daea] pt-5 flex flex-col sm:flex-row items-center sm:items-start justify-center gap-3 sm:gap-5">
+          <span class="bg-[#2e3170] text-white text-xs font-bold px-3 py-1 rounded shrink-0">副会長</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-2 text-[15px] sm:text-base font-bold text-[#262626] text-center sm:text-left">
+            <span>桜井 正明</span>
+            <span>大場 治雄</span>
+            <span>荒木 忠興</span>
+            <span>中津川 俊弘</span>
+            <span>岩波 寿行</span>
+            <span>大西 哲夫</span>
+            <span>松本 智朗</span>
+          </div>
+        </div>
+
+        <div class="border-t border-[#d6daea] pt-4 flex flex-wrap items-center justify-center gap-3 text-center">
+          <span class="bg-[#4b508a] text-white text-xs font-bold px-3 py-1 rounded">会計監事</span>
+          <span class="font-bold text-base sm:text-lg text-[#1e1c25]">仙波 雅博</span>
+        </div>
+      </div>
+
+      <!-- 顧問 -->
+      <div class="mb-10">
+        <h4 class="font-shippori font-bold text-lg text-[#3b4183] text-center mb-4">顧問</h4>
+        <div class="divide-y divide-dashed divide-slate-200 border-t border-b border-slate-200 text-[15px] sm:text-base">
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+            <span class="font-bold text-[#1e1c25] min-w-[240px]">舘 逸志（日本タイ協会会長）</span>
+            <span class="text-slate-600 text-sm sm:text-[15px]">元内閣府 大臣官房政策評価審議官</span>
+          </div>
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+            <span class="font-bold text-[#1e1c25] min-w-[240px]">Mr. Anuthin Charnvirakul</span>
+            <span class="text-slate-600 text-sm sm:text-[15px]">タイ王国 副首相</span>
+          </div>
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+            <span class="font-bold text-[#1e1c25] min-w-[240px]">大木 恭平（タイ国商工会議所）</span>
+            <span class="text-slate-600 text-sm sm:text-[15px]">サイアム・セメント・グループ 元専務理事</span>
+          </div>
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+            <span class="font-bold text-[#1e1c25] min-w-[240px]">菅谷 宣昭（Siam Tohken）</span>
+            <span class="text-slate-600 text-sm sm:text-[15px]">Siam Tohken Thermo Co., Ltd. 代表取締役社長</span>
+          </div>
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+            <span class="font-bold text-[#1e1c25] min-w-[240px]">島田 晋介（JTBF 前代表幹事）</span>
+            <span class="text-slate-600 text-sm sm:text-[15px]">一般社団法人 日本タイビジネス連合 理事長</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 名誉顧問 -->
+      <div>
+        <h4 class="font-shippori font-bold text-lg text-[#3b4183] text-center mb-4">名誉顧問</h4>
+        <div class="divide-y divide-dashed divide-slate-200 border-t border-b border-slate-200 text-[15px] sm:text-base">
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+            <span class="font-bold text-[#1e1c25] min-w-[260px]">H.E. Mr. Sihasak Phuangketkeow</span>
+            <span class="text-slate-600 text-sm sm:text-[15px]">元 駐日タイ王国特命全権大使</span>
+          </div>
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+            <span class="font-bold text-[#1e1c25] min-w-[260px]">Mr. Somkid Jatusripitak</span>
+            <span class="text-slate-600 text-sm sm:text-[15px]">元 タイ王国副首相</span>
+          </div>
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+            <span class="font-bold text-[#1e1c25] min-w-[260px]">Mr. Suvit Maesincee</span>
+            <span class="text-slate-600 text-sm sm:text-[15px]">元 高等教育・科学・研究・イノベーション大臣</span>
+          </div>
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+            <span class="font-bold text-[#1e1c25] min-w-[260px]">Mr. Kobsak Pootrakool</span>
+            <span class="text-slate-600 text-sm sm:text-[15px]">元 首相府相・バンコク銀行上級副頭取</span>
+          </div>
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+            <span class="font-bold text-[#1e1c25] min-w-[260px]">Mr. Thirachai Phuvanatnaranubala</span>
+            <span class="text-slate-600 text-sm sm:text-[15px]">元 財務大臣</span>
+          </div>
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+            <span class="font-bold text-[#1e1c25] min-w-[260px]">Mr. Kosit Panpiemras</span>
+            <span class="text-slate-600 text-sm sm:text-[15px]">元 財務大臣・バンコク銀行会長</span>
+          </div>
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+            <span class="font-bold text-[#1e1c25] min-w-[260px]">Mr. Staporn Kavitanon</span>
+            <span class="text-slate-600 text-sm sm:text-[15px]">元 首相補佐官・BOI長官</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================== -->
+    <!-- SECTION 2: フォーラム会員                  -->
+    <!-- ========================================== -->
+    <article id="members" class="scroll-mt-8">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="h-px bg-slate-300 flex-1"></div>
+        <div class="text-center">
+          <img src="../assets/sakura.svg" alt="" class="w-6 h-6 mx-auto mb-1 opacity-80">
+          <span class="font-noto font-bold text-xs text-jtbf-red tracking-widest block">会員名簿</span>
+          <h3 class="font-shippori font-bold text-2xl sm:text-3xl text-jtbf-navy">フォーラム会員</h3>
+        </div>
+        <div class="h-px bg-slate-300 flex-1"></div>
+      </div>
+
+      <!-- Search Filter Bar -->
+      <div class="bg-[#eef0f7] border border-[#d6daea] rounded-lg p-3 sm:p-4 mb-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <label for="member-search-input" class="text-sm font-bold text-[#3b4183] whitespace-nowrap px-1">
+          会員名・所属で検索
+        </label>
+        <input type="text" id="member-search-input" oninput="renderMembers()"
+          placeholder="例：野澤、サイアム物流、バンコク..."
+          class="flex-1 bg-white border border-slate-300 rounded px-3.5 py-2 text-sm text-[#262626] focus:outline-none focus:border-[#3b4183]" />
+        <button type="button" onclick="renderMembers()"
+          class="bg-[#2e3170] hover:bg-[#3b4183] text-white font-bold text-sm px-5 py-2 rounded transition-colors cursor-pointer shrink-0">
+          絞り込む
+        </button>
+      </div>
+
+      <!-- Top Right Toggle Button -->
+      <div class="flex items-center justify-between mb-3">
+        <span id="member-count-label" class="text-xs text-slate-500">全 53 名中 20 名を表示</span>
+        <button type="button" id="toggle-top-btn" onclick="toggleAllMembers()"
+          class="text-xs font-bold text-[#3b4183] hover:text-white border border-[#3b4183] bg-white hover:bg-[#3b4183] px-3 py-1 rounded transition-colors cursor-pointer">
+          すべて表示
+        </button>
+      </div>
+
+      <!-- 2-Column Members Directory Grid -->
+      <div id="members-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 border-t border-slate-200">
+        <!-- Populated by JavaScript -->
+      </div>
+
+      <!-- Bottom Right Toggle Button -->
+      <div class="flex justify-end mt-4">
+        <button type="button" id="toggle-bottom-btn" onclick="toggleAllMembers()"
+          class="text-xs font-bold text-[#3b4183] hover:text-white border border-[#3b4183] bg-white hover:bg-[#3b4183] px-3.5 py-1.5 rounded transition-colors cursor-pointer">
+          すべて表示
+        </button>
+      </div>
+    </article>
+
+    <!-- ========================================== -->
+    <!-- SECTION 3: 委員会組織                      -->
+    <!-- ========================================== -->
+    <article id="committees" class="scroll-mt-8">
+      <div class="text-center mb-8">
+        <h3 class="font-shippori font-bold text-2xl sm:text-3xl text-[#262626] mb-2">委員会組織</h3>
+        <div class="w-14 mx-auto space-y-1">
+          <div class="h-[1px] bg-[#2e3170]"></div>
+          <div class="h-[1px] bg-[#2e3170]"></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Committee 1: 教育労働委員会 -->
+        <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-start shadow-2xs">
+          <div class="md:col-span-3 font-shippori font-bold text-[16px] text-[#262626]">教育労働委員会</div>
+          <div class="md:col-span-9 space-y-2.5">
+            <div class="flex items-center gap-3">
+              <span class="bg-[#2e3170] text-white text-[11px] font-bold px-3 py-0.5 rounded">委員長</span>
+              <span class="font-bold text-[16px] text-[#1e1c25]">野澤 俊夫</span>
+            </div>
+            <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-[14px] text-[#444]">
+              <span>岡本正和</span>
+              <span>櫻井宏明</span>
+              <span>室伏雄翔</span>
+              <span>富岡裕</span>
+              <span>江川暁夫</span>
+              <span>村上誠</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Committee 2: 工業委員会 -->
+        <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-start shadow-2xs">
+          <div class="md:col-span-3 font-shippori font-bold text-[16px] text-[#262626]">工業委員会</div>
+          <div class="md:col-span-9 space-y-2.5">
+            <div class="flex items-center gap-3">
+              <span class="bg-[#2e3170] text-white text-[11px] font-bold px-3 py-0.5 rounded">委員長</span>
+              <span class="font-bold text-[16px] text-[#1e1c25]">長谷川 亨</span>
+            </div>
+            <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-[14px] text-[#444]">
+              <span>安岡健</span>
+              <span>立石譲二</span>
+              <span>野澤俊夫</span>
+              <span>長谷部雅明</span>
+              <span>秋山淳二</span>
+              <span>信藤博之</span>
+              <span>室伏雄翔</span>
+              <span>村上誠</span>
+              <span>小原知実</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Committee 3: 調査企画金融委員会 -->
+        <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-start shadow-2xs">
+          <div class="md:col-span-3 font-shippori font-bold text-[16px] text-[#262626]">調査企画金融委員会</div>
+          <div class="md:col-span-9 space-y-2.5">
+            <div class="flex items-center gap-3">
+              <span class="bg-[#2e3170] text-white text-[11px] font-bold px-3 py-0.5 rounded">委員長</span>
+              <span class="font-bold text-[16px] text-[#1e1c25]">櫻井 宏明</span>
+            </div>
+            <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-[14px] text-[#444]">
+              <span>竹岡倫示</span>
+              <span>酒本検世</span>
+              <span>和田隆志</span>
+              <span>原野圭司</span>
+              <span>斎藤博之</span>
+              <span>信藤博之</span>
+              <span>今城彰</span>
+              <span>高島大浩</span>
+              <span>大参裕平</span>
+              <span>山本貢</span>
+              <span>小篠春彦</span>
+              <span>佐藤誠治</span>
+              <span>中山信夫</span>
+              <span>米田敬智</span>
+              <span>頃末広義</span>
+              <span>江川暁夫</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Committee 4: 商務農業委員会 -->
+        <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-start shadow-2xs">
+          <div class="md:col-span-3 font-shippori font-bold text-[16px] text-[#262626]">商務農業委員会</div>
+          <div class="md:col-span-9 space-y-2.5">
+            <div class="flex items-center gap-3">
+              <span class="bg-[#2e3170] text-white text-[11px] font-bold px-3 py-0.5 rounded">委員長</span>
+              <span class="font-bold text-[16px] text-[#1e1c25]">加藤 丈雄</span>
+            </div>
+            <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-[14px] text-[#444]">
+              <span>今城彰</span>
+              <span>成田利樹</span>
+              <span>和田泰彦</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Committee 5: 投資委員会（対タイ、対日） -->
+        <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-start shadow-2xs">
+          <div class="md:col-span-3 font-shippori font-bold text-[16px] text-[#262626]">投資委員会（対タイ、対日）</div>
+          <div class="md:col-span-9 space-y-2.5">
+            <div class="flex items-center gap-3">
+              <span class="bg-[#2e3170] text-white text-[11px] font-bold px-3 py-0.5 rounded">委員長</span>
+              <span class="font-bold text-[16px] text-[#1e1c25]">安岡 健</span>
+            </div>
+            <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-[14px] text-[#444]">
+              <span>西村裕夫</span>
+              <span>布施隆史</span>
+              <span>内村治</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Committee 6: バンコク支部 -->
+        <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-center shadow-2xs">
+          <div class="md:col-span-3 font-shippori font-bold text-[16px] text-[#262626]">バンコク支部</div>
+          <div class="md:col-span-9">
+            <div class="flex items-center gap-3">
+              <span class="bg-[#2e3170] text-white text-[11px] font-bold px-3 py-0.5 rounded">支部長</span>
+              <span class="font-bold text-[16px] text-[#1e1c25]">岡本 正和</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Committee 7: TAT委員会 -->
+        <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-start shadow-2xs">
+          <div class="md:col-span-3 font-shippori font-bold text-[16px] text-[#262626]">TAT委員会</div>
+          <div class="md:col-span-9 space-y-2.5">
+            <div class="flex items-center gap-3">
+              <span class="bg-[#2e3170] text-white text-[11px] font-bold px-3 py-0.5 rounded">委員長</span>
+              <span class="font-bold text-[16px] text-[#1e1c25]">大脇 正人</span>
+            </div>
+            <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-[14px] text-[#444]">
+              <span>舘逸志</span>
+              <span>米田敬智</span>
+              <span>岡本正和</span>
+              <span>小橋新一郎</span>
+              <span>高栄貴史</span>
+              <span>加藤丈雄</span>
+              <span>野澤俊夫</span>
+              <span>室伏雄翔</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-jtbf-navy text-white mt-auto">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-9 flex flex-col md:flex-row justify-between items-start gap-8">
+      <div class="space-y-1.5 text-white/95">
+        <p class="font-noto font-bold text-[16px] text-white">日タイ・ビジネスフォーラム 事務局</p>
+        <p class="font-noto text-[14px] sm:text-[15px] leading-relaxed">
+          〒101-0051 東京都千代田区神田神保町1-15 内山ビル4階（日本タイ協会気付）
+        </p>
+        <p class="font-noto text-[14px] sm:text-[15px]">
+          事務局長 野澤 俊夫　E-mail: <a href="mailto:jtbfjimukyoku@gmail.com"
+            class="hover:underline">jtbfjimukyoku@gmail.com</a>
+        </p>
+        <p class="font-noto text-[12px] text-white/70 pt-2">
+          Copyright © Since 2005 Japan-Thailand Business Forum. All Rights Reserved.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-[14px] font-noto">
+        <a href="../info/rules.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">規約</a>
+        <a href="../info/privacy.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">個人情報の取扱い</a>
+        <a href="../info/help.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">このページの使い方解説</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING BACK TO TOP BUTTON -->
+  <button id="back-to-top"
+    class="fixed bottom-6 right-6 z-40 bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white border-2 border-jtbf-navy px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-noto font-bold text-[13px] sm:text-[14px] transition-all duration-300 opacity-0 translate-y-4 pointer-events-none focus:outline-none focus:ring-2 focus:ring-jtbf-royal"
+    aria-label="ページの一番上へ戻る">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+    </svg>
+    <span>ページ上部へ</span>
+  </button>
+
+  <script src="../js/app.js"></script>
+  <script>
+    const MEMBERS_LIST = [
+  {
+    "name": "村上 健一",
+    "comp": "株式会社サイアム物流",
+    "role": "バンコク支店長",
+    "dormant": false
+  },
+  {
+    "name": "Mr. Somchai Prasert",
+    "comp": "Thai Summit Group",
+    "role": "Senior Vice President",
+    "dormant": false
+  },
+  {
+    "name": "吉村 敏彦",
+    "comp": "吉村国際特許商標事務所（タイ）",
+    "role": "代表弁理士",
+    "dormant": false
+  },
+  {
+    "name": "塚本 慎二",
+    "comp": "東京海上コンサルティング",
+    "role": "取締役マネージングディレクター",
+    "dormant": false
+  },
+  {
+    "name": "杉山 洋二",
+    "comp": "大同メタル工業",
+    "role": "大同メタルタイランド 社長",
+    "dormant": false
+  },
+  {
+    "name": "加藤 卓也",
+    "comp": "豊田通商タイランド",
+    "role": "機械・エネルギー本部長",
+    "dormant": false
+  },
+  {
+    "name": "野崎 善久",
+    "comp": "タイ日化学工業株式会社",
+    "role": "ゼネラルマネージャー",
+    "dormant": false
+  },
+  {
+    "name": "赤堀 賢治",
+    "comp": "JTBF広報委員会",
+    "role": "副委員長",
+    "dormant": false
+  },
+  {
+    "name": "増田 圭佑",
+    "comp": "みずほ銀行 バンコク支店",
+    "role": "シニアバイスプレジデント",
+    "dormant": false
+  },
+  {
+    "name": "野澤 俊夫",
+    "comp": "JTBF",
+    "role": "事務局長",
+    "dormant": false
+  },
+  {
+    "name": "舘 逸志",
+    "comp": "調査企画金融委員会",
+    "role": "委員長",
+    "dormant": false
+  },
+  {
+    "name": "桜井 正明",
+    "comp": "桜井コンサルティング",
+    "role": "代表",
+    "dormant": false
+  },
+  {
+    "name": "岡本 昌彦",
+    "comp": "YMP株式会社 日本支社",
+    "role": "部長",
+    "dormant": false
+  },
+  {
+    "name": "江川 直樹",
+    "comp": "元 在タイ日系商工会議所",
+    "role": "顧問",
+    "dormant": false
+  },
+  {
+    "name": "森田 佳奈",
+    "comp": "株式会社Fam Lab.",
+    "role": "代表",
+    "dormant": false
+  },
+  {
+    "name": "田中 誠一",
+    "comp": "バンコク日本人商工会議所",
+    "role": "副会頭",
+    "dormant": false
+  },
+  {
+    "name": "山本 裕子",
+    "comp": "YKK（タイランド）",
+    "role": "人事部長",
+    "dormant": false
+  },
+  {
+    "name": "渡辺 健二",
+    "comp": "三菱商事（タイ）",
+    "role": "バンコク支店長",
+    "dormant": false
+  },
+  {
+    "name": "伊藤 明子",
+    "comp": "日本大使館",
+    "role": "一等書記官",
+    "dormant": false
+  },
+  {
+    "name": "鈴木 大輔",
+    "comp": "JTB（タイ）",
+    "role": "代表取締役",
+    "dormant": false
+  },
+  {
+    "name": "小林 武",
+    "comp": "みずほ銀行バンコク支店",
+    "role": "支店長",
+    "dormant": false
+  },
+  {
+    "name": "林 恵美",
+    "comp": "在タイ日系商工会議所",
+    "role": "事務局次長",
+    "dormant": false
+  },
+  {
+    "name": "木村 正義",
+    "comp": "キヤノン（タイランド）",
+    "role": "取締役",
+    "dormant": false
+  },
+  {
+    "name": "井上 敦",
+    "comp": "帝人フロンティア（タイ）",
+    "role": "総務部長",
+    "dormant": false
+  },
+  {
+    "name": "大場 治雄",
+    "comp": "JTBF事務局",
+    "role": "事務局次長",
+    "dormant": false
+  },
+  {
+    "name": "荒木 忠興",
+    "comp": "荒木産業",
+    "role": "代表取締役",
+    "dormant": false
+  },
+  {
+    "name": "中津川 俊弘",
+    "comp": "工業技術委員会",
+    "role": "委員長",
+    "dormant": false
+  },
+  {
+    "name": "岩波 寿行",
+    "comp": "日タイ交流フォーラム",
+    "role": "理事",
+    "dormant": false
+  },
+  {
+    "name": "大西 哲夫",
+    "comp": "大西通商",
+    "role": "代表取締役",
+    "dormant": false
+  },
+  {
+    "name": "松本 智朗",
+    "comp": "マツモト・アジア・ホールディングス",
+    "role": "CEO",
+    "dormant": false
+  },
+  {
+    "name": "仙波 雅博",
+    "comp": "仙波公認会計士事務所",
+    "role": "代表",
+    "dormant": false
+  },
+  {
+    "name": "山下 浩",
+    "comp": "メディア・タイランド",
+    "role": "編集長",
+    "dormant": false
+  },
+  {
+    "name": "高橋 亮介",
+    "comp": "タイ国日系IT協議会",
+    "role": "幹事",
+    "dormant": false
+  },
+  {
+    "name": "長谷川 健",
+    "comp": "バンコク日本人学校",
+    "role": "理事",
+    "dormant": false
+  },
+  {
+    "name": "森下 裕子",
+    "comp": "HRソリューションズ・タイ",
+    "role": "マネージングディレクター",
+    "dormant": false
+  },
+  {
+    "name": "石井 宏",
+    "comp": "日本タイ研修センター",
+    "role": "所長",
+    "dormant": false
+  },
+  {
+    "name": "鈴木 健太郎",
+    "comp": "サイアム・アグリ・トレード",
+    "role": "代表",
+    "dormant": false
+  },
+  {
+    "name": "山田 浩二",
+    "comp": "TAT・バンコク支部",
+    "role": "支部長",
+    "dormant": false
+  },
+  {
+    "name": "小林 洋平",
+    "comp": "三井住友銀行 バンコク支店",
+    "role": "副支店長",
+    "dormant": false
+  },
+  {
+    "name": "藤田 雅彦",
+    "comp": "野村総合研究所タイ",
+    "role": "シニアコンサルタント",
+    "dormant": false
+  },
+  {
+    "name": "佐々木 弘",
+    "comp": "バンコク銀行",
+    "role": "顧問",
+    "dormant": false
+  },
+  {
+    "name": "坂本 龍一",
+    "comp": "タイ国物流コンサルティング",
+    "role": "代表",
+    "dormant": false
+  },
+  {
+    "name": "前田 哲夫",
+    "comp": "デンソー（タイランド）",
+    "role": "製造本部長",
+    "dormant": false
+  },
+  {
+    "name": "岡田 晋太郎",
+    "comp": "タイ日経済交流機構",
+    "role": "事務局長",
+    "dormant": false
+  },
+  {
+    "name": "小川 浩平",
+    "comp": "小川商事（タイランド）",
+    "role": "代表取締役",
+    "dormant": false
+  },
+  {
+    "name": "近藤 健介",
+    "comp": "タイ・ホンダ・マニュファクチュアリング",
+    "role": "取締役",
+    "dormant": false
+  },
+  {
+    "name": "橋本 昌之",
+    "comp": "味の素（タイランド）",
+    "role": "副社長",
+    "dormant": false
+  },
+  {
+    "name": "池田 勇気",
+    "comp": "双日（タイランド）",
+    "role": "支店長",
+    "dormant": false
+  },
+  {
+    "name": "藤原 健二",
+    "comp": "クボタ（タイランド）",
+    "role": "常務執行役員",
+    "dormant": false
+  },
+  {
+    "name": "三浦 翔平",
+    "comp": "タイ国三菱電機",
+    "role": "ゼネラルマネージャー",
+    "dormant": false
+  },
+  {
+    "name": "竹内 敬三",
+    "comp": "竹内法律会計事務所（タイ）",
+    "role": "代表弁護士",
+    "dormant": false
+  },
+  {
+    "name": "中島 直樹",
+    "comp": "タイ国日系航空コンソーシアム",
+    "role": "理事",
+    "dormant": false
+  },
+  {
+    "name": "西村 俊介",
+    "comp": "日泰ビジネスアライアンス",
+    "role": "代表理事",
+    "dormant": false
+  }
+];
+    let showAll = false;
+
+    function toggleAllMembers() {
+      showAll = !showAll;
+      renderMembers();
+    }
+
+    function renderMembers() {
+      const q = (document.getElementById('member-search-input')?.value || '').trim().toLowerCase();
+      const filtered = MEMBERS_LIST.filter(m =>
+        !q || m.name.toLowerCase().includes(q) || m.comp.toLowerCase().includes(q)
+      );
+
+      const isSearching = q.length > 0;
+      const limit = (showAll || isSearching) ? filtered.length : 20;
+      const visible = filtered.slice(0, limit);
+
+      const grid = document.getElementById('members-grid');
+      if (!grid) return;
+
+      if (visible.length === 0) {
+        grid.innerHTML = '<div class="col-span-2 py-8 text-center text-slate-500 text-sm">該当する会員が見つかりませんでした。</div>';
+      } else {
+        grid.innerHTML = visible.map(m => `
+          <div class="py-3.5 border-b border-dashed border-slate-200 flex flex-col justify-center">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-bold text-[15px] text-[#1e1c25]">${m.name}</span>
+              ${m.dormant ? '<span class="bg-[#b2352b] text-white text-[10px] font-bold px-1.5 py-0.5 rounded">休眠会員</span>' : ''}
+            </div>
+            <span class="text-xs text-slate-500 mt-0.5">${m.comp}</span>
+          </div>
+        `).join('');
+      }
+
+      const countEl = document.getElementById('member-count-label');
+      if (countEl) {
+        countEl.textContent = isSearching
+          ? `検索結果：${filtered.length} 名`
+          : `全 ${MEMBERS_LIST.length} 名中 ${visible.length} 名を表示`;
+      }
+
+      const btnText = showAll ? '閉じる' : `すべて表示（全${MEMBERS_LIST.length}名）`;
+      ['toggle-top-btn', 'toggle-bottom-btn'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) {
+          b.textContent = btnText;
+          b.style.display = isSearching ? 'none' : 'inline-block';
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', renderMembers);
+  </script>
+  <script src="../js/polish.js"></script>
+</body>
+
+</html>
+
+
+
+

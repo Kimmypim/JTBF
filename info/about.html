@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日タイ・ビジネスフォーラムのご案内 | 日タイ・ビジネスフォーラム (JTBF)</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700;800&family=Zen+Old+Mincho:wght@700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+
+  <style>
+    html.text-size-standard {
+      font-size: 16px;
+    }
+    html.text-size-large {
+      font-size: 18px;
+    }
+    html.text-size-xlarge {
+      font-size: 20px;
+    }
+    .font-mincho {
+      font-family: 'Zen Old Mincho', 'Shippori Mincho', serif;
+    }
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 44px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .about-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+    .about-page-title {
+      font-family: 'Zen Old Mincho', 'Shippori Mincho', serif;
+      font-weight: 700;
+      font-size: 30px;
+      color: #2e3170;
+      letter-spacing: 0.04em;
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 640px) {
+      .about-page-title {
+        font-size: 36px;
+      }
+    }
+    .about-lead {
+      font-size: 15.5px;
+      color: #333333;
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+    .about-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 38px;
+    }
+    @media (max-width: 768px) {
+      .about-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .about-stat-card {
+      background-color: #ffffff;
+      border: 1px solid #dfe3ee;
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .about-stat-label {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 8px;
+    }
+    .about-stat-value {
+      font-family: 'Zen Old Mincho', 'Shippori Mincho', serif;
+      font-weight: 700;
+      font-size: 28px;
+      color: #1e1c25;
+      line-height: 1.2;
+    }
+    .about-stat-value-text {
+      font-family: 'Zen Old Mincho', 'Shippori Mincho', serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: #1e1c25;
+      line-height: 1.35;
+    }
+    .about-stat-unit {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #444444;
+      margin-left: 4px;
+    }
+    .about-stat-sub {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 6px;
+    }
+    .about-section {
+      margin-bottom: 38px;
+      scroll-margin-top: 28px;
+    }
+    .about-section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Zen Old Mincho', 'Shippori Mincho', serif;
+      font-weight: 700;
+      font-size: 23px;
+      color: #2e3170;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+    .about-section-bar {
+      width: 4px;
+      height: 24px;
+      background-color: #b2352b;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .about-table-wrap {
+      background-color: #ffffff;
+      border: 1px solid #dfe3ee;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .about-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      color: #262626;
+    }
+    .about-table th {
+      background-color: #EFF0F8;
+      color: #243a7c;
+      font-weight: 700;
+      text-align: left;
+      padding: 13px 18px;
+      border-bottom: 1px solid #dfe3ee;
+      white-space: nowrap;
+    }
+    .about-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid #eaedf5;
+      vertical-align: top;
+      line-height: 1.65;
+    }
+    .about-table tr:last-child td {
+      border-bottom: none;
+    }
+    .about-table td.about-key-cell {
+      font-weight: 700;
+      color: #1e1c25;
+      white-space: nowrap;
+      width: 160px;
+    }
+    .about-table-note {
+      font-size: 13px;
+      color: #6b7280;
+      margin-top: 10px;
+    }
+    .about-office-card {
+      background-color: #ffffff;
+      border: 1px solid #dfe3ee;
+      border-radius: 8px;
+      padding: 22px 26px;
+      font-size: 15px;
+      color: #262626;
+      line-height: 1.9;
+    }
+    .about-office-card a {
+      color: #2e3170;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .about-office-card a:hover {
+      color: #b2352b;
+    }
+    .about-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    @media (min-width: 961px) {
+      .about-sidebar {
+        position: sticky;
+        top: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="bg-[#fafafa] font-noto text-jtbf-dark antialiased min-h-screen flex flex-col selection:bg-jtbf-royal selection:text-white">
+
+  <!-- TOP BAR -->
+  <header class="bg-jtbf-navy text-white text-sm">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[54px] flex items-center justify-between">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="text-[13px] sm:text-[14px] font-normal text-white/90 whitespace-nowrap">文字サイズ</span>
+        <div class="inline-flex items-center gap-1.5" role="group" aria-label="Font size controls">
+          <button id="btn-size-standard" onclick="setFontSize('standard')"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded bg-white text-jtbf-navy border-2 border-white transition-all shadow-sm cursor-pointer">
+            標準
+          </button>
+          <button id="btn-size-large" onclick="setFontSize('large')"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all cursor-pointer">
+            大
+          </button>
+          <button id="btn-size-xlarge" onclick="setFontSize('xlarge')"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all cursor-pointer">
+            特大
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#english" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+          <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+          <span class="text-[15.8px] font-medium underline">EN</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGO & BRAND HEADER -->
+  <div class="bg-white border-b-[3px] border-[#3b4183]">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3.5 group text-inherit no-underline">
+        <div class="w-[50px] sm:w-[61px] h-[48px] sm:h-[58px] flex-shrink-0">
+          <img src="../assets/logo.png" alt="日タイ・ビジネスフォーラム ロゴ" class="w-full h-full object-contain" />
+        </div>
+        <div class="flex flex-col justify-center">
+          <div
+            class="font-mincho font-bold text-[19px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px] leading-tight group-hover:text-jtbf-royal transition-colors">
+            日タイ・ビジネスフォーラム
+          </div>
+          <div class="font-noto text-[11px] sm:text-[13px] text-jtbf-muted tracking-[1.5px] sm:tracking-[1.97px] mt-0.5">
+            JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+          </div>
+        </div>
+      </a>
+
+      <!-- Header Member Login Button -->
+      <div class="flex items-center">
+        <a href="../index.html#login"
+          class="hidden sm:inline-flex items-center justify-center bg-[#3b4183] hover:bg-jtbf-royal-hover text-white font-bold text-[16px] sm:text-[18px] px-5 sm:px-6 py-2.5 sm:py-3 rounded border-2 border-[#3b4183] transition-all shadow-sm hover:shadow text-inherit no-underline">
+          会員ログイン
+        </a>
+        <!-- Mobile menu toggle button -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()"
+          class="sm:hidden p-2 rounded-md text-jtbf-navy hover:bg-slate-100 transition-colors cursor-pointer"
+          aria-label="Toggle Navigation">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="bg-white border-b border-jtbf-border relative z-20">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center justify-center gap-3 lg:gap-6 py-3 min-h-[72px]">
+        <a href="../index.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          ホーム
+        </a>
+        <a href="about.html"
+          class="bg-[#2e3170] text-white font-bold text-[16px] lg:text-[17px] px-5 lg:px-6 py-2.5 rounded-full transition-all shadow-sm text-inherit no-underline">
+          JTBFのご案内
+        </a>
+        <a href="economy.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          タイ国経済概況
+        </a>
+        <a href="relay-essays.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          リレーエッセイ
+        </a>
+        <a href="booklets.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          刊行冊子
+        </a>
+        <a href="links.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          タイ関連リンク集
+        </a>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden py-4 border-t border-slate-100 space-y-2">
+        <a href="../index.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          ホーム
+        </a>
+        <a href="about.html" class="block bg-[#2e3170] text-white font-bold text-[16px] px-4 py-2.5 rounded-lg">
+          JTBFのご案内
+        </a>
+        <a href="economy.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          タイ国経済概況
+        </a>
+        <a href="relay-essays.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          リレーエッセイ
+        </a>
+        <a href="booklets.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          刊行冊子
+        </a>
+        <a href="links.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          タイ関連リンク集
+        </a>
+        <div class="pt-2">
+          <a href="../index.html#login"
+            class="block w-full bg-[#3b4183] text-white font-bold text-[16px] py-3 rounded-lg text-center text-inherit no-underline">
+            会員ログイン
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- BREADCRUMB -->
+    <div class="text-[13px] text-gray-400 mb-6 flex items-center gap-1.5 font-normal">
+      <a href="../index.html" class="hover:underline text-gray-500">ホーム</a>
+      <span>〉</span>
+      <span class="text-gray-600">JTBFのご案内</span>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <div class="border-b-[2px] border-[#3b4183] pb-5 mb-10">
+      <h1 class="font-mincho text-[32px] sm:text-[40px] text-[#3b4183] font-bold tracking-[1.5px] leading-tight mb-3">
+        日タイ・ビジネスフォーラムのご案内
+      </h1>
+      <p class="text-[14px] sm:text-[15.5px] text-[#555] leading-relaxed max-w-3xl">
+        日本・タイ国両国間の関係を一層強化促進するため、タイ国に駐在経験のある日本人ビジネスマンが個人の立場で参加し、タイ側当事者と協議することを目的として2002年に設立されました。
+      </p>
+    </div>
+
+    <div class="about-layout">
+
+      <!-- LEFT COLUMN: MAIN CONTENT -->
+      <div>
+
+        <!-- 4 STATS CARDS -->
+        <div class="about-stats-grid">
+          <div class="about-stat-card">
+            <div class="about-stat-label">設立</div>
+            <div class="about-stat-value">2002<span class="about-stat-unit">年</span></div>
+          </div>
+          <div class="about-stat-card">
+            <div class="about-stat-label">会員数</div>
+            <div class="about-stat-value">53<span class="about-stat-unit">名</span></div>
+            <div class="about-stat-sub">2026年8月28日現在</div>
+          </div>
+          <div class="about-stat-card">
+            <div class="about-stat-label">委員会</div>
+            <div class="about-stat-value">7<span class="about-stat-unit">委員会</span></div>
+          </div>
+          <div class="about-stat-card">
+            <div class="about-stat-label">形態</div>
+            <div class="about-stat-value-text">任意団体</div>
+          </div>
+        </div>
+
+        <!-- SECTION 1: 名称 -->
+        <section id="sec-name" class="about-section">
+          <h2 class="about-section-heading">
+            <span class="about-section-bar" aria-hidden="true"></span>
+            <span>名称</span>
+          </h2>
+          <div class="about-table-wrap">
+            <table class="about-table">
+              <tbody>
+                <tr>
+                  <td class="about-key-cell">名称</td>
+                  <td>日タイ・ビジネスフォーラム（任意団体）</td>
+                </tr>
+                <tr>
+                  <td class="about-key-cell">英文名称</td>
+                  <td>Japan-Thailand Business Forum</td>
+                </tr>
+                <tr>
+                  <td class="about-key-cell">略称</td>
+                  <td>JTBF</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 2: 顧問・名誉顧問 -->
+        <section id="sec-advisors" class="about-section">
+          <h2 class="about-section-heading">
+            <span class="about-section-bar" aria-hidden="true"></span>
+            <span>顧問・名誉顧問</span>
+          </h2>
+          <div class="about-table-wrap">
+            <table class="about-table">
+              <thead>
+                <tr>
+                  <th style="width: 110px;">区分</th>
+                  <th style="width: 260px;">お名前</th>
+                  <th>ご所属・肩書</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>顧問</td>
+                  <td>H.E. Witchu Vejjajiva</td>
+                  <td>駐日タイ王国大使</td>
+                </tr>
+                <tr>
+                  <td>顧問</td>
+                  <td>Mr. Narit Therdsteerasukdi</td>
+                  <td>タイ王国BOI長官</td>
+                </tr>
+                <tr>
+                  <td>顧問</td>
+                  <td>丸子 博之</td>
+                  <td>タイ国三井物産</td>
+                </tr>
+                <tr>
+                  <td>顧問</td>
+                  <td>赤尾 信敏</td>
+                  <td>元駐タイ日本国大使</td>
+                </tr>
+                <tr>
+                  <td>顧問</td>
+                  <td>北山 禎介</td>
+                  <td>さくら銀行</td>
+                </tr>
+                <tr>
+                  <td>名誉顧問</td>
+                  <td>H.E. Mr. Arsa Sarasin</td>
+                  <td>Chairman, Padaeng Industry PCL</td>
+                </tr>
+                <tr>
+                  <td>名誉顧問</td>
+                  <td>Mrs. Duangjai Asawachintachit</td>
+                  <td>元BOI長官</td>
+                </tr>
+                <tr>
+                  <td>名誉顧問</td>
+                  <td>Mr. Singtong Lapisatepun</td>
+                  <td>前駐日タイ王国大使</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="about-table-note">
+            ※ 歴代の駐日タイ王国大使を含む全名簿は上記表をスクロールしてご覧いただけます。
+          </p>
+        </section>
+
+        <!-- SECTION 3: 組織 -->
+        <section id="sec-org" class="about-section">
+          <h2 class="about-section-heading">
+            <span class="about-section-bar" aria-hidden="true"></span>
+            <span>組織</span>
+          </h2>
+          <div class="about-table-wrap">
+            <table class="about-table">
+              <thead>
+                <tr>
+                  <th style="width: 140px;">役職</th>
+                  <th style="width: 180px;">氏名</th>
+                  <th>所属</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>会長</td>
+                  <td>泉 進志</td>
+                  <td>日本大使館、NESDB</td>
+                </tr>
+                <tr>
+                  <td>副会長</td>
+                  <td>吉田 徹</td>
+                  <td>フジクラ</td>
+                </tr>
+                <tr>
+                  <td>副会長</td>
+                  <td>野澤 俊夫</td>
+                  <td>三井化学</td>
+                </tr>
+                <tr>
+                  <td>副会長</td>
+                  <td>佐藤 誠治</td>
+                  <td>三井住友銀行</td>
+                </tr>
+                <tr>
+                  <td>副会長</td>
+                  <td>岡本 正和</td>
+                  <td>Y.M.P (Thailand)</td>
+                </tr>
+                <tr>
+                  <td>副会長</td>
+                  <td>加藤 宏明</td>
+                  <td>泰国三井物産株式会社</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 4: 委員会 -->
+        <section id="sec-committees" class="about-section">
+          <h2 class="about-section-heading">
+            <span class="about-section-bar" aria-hidden="true"></span>
+            <span>委員会</span>
+          </h2>
+          <div class="about-table-wrap">
+            <table class="about-table">
+              <thead>
+                <tr>
+                  <th style="width: 220px;">委員会</th>
+                  <th style="width: 130px;">委員長</th>
+                  <th>主な活動領域</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>教育労働委員会</td>
+                  <td>野澤 俊夫</td>
+                  <td>大使館留学生会・TSAJとの交流、タイ語弁論大会協賛</td>
+                </tr>
+                <tr>
+                  <td>工業委員会</td>
+                  <td>長谷川 亨</td>
+                  <td>製造業の日タイ連携、技術交流</td>
+                </tr>
+                <tr>
+                  <td>経済企画調査委員会</td>
+                  <td>桜井 正明</td>
+                  <td>経済調査、金融動向のとりまとめ</td>
+                </tr>
+                <tr>
+                  <td>商業通商委員会</td>
+                  <td>篠原 茂雄</td>
+                  <td>商流・農産品分野の交流</td>
+                </tr>
+                <tr>
+                  <td>投資委員会（対タイ・対日）</td>
+                  <td>安達 健</td>
+                  <td>BOI連携、投資案件の情報交換</td>
+                </tr>
+                <tr>
+                  <td>TAT委員会</td>
+                  <td>大島 正人</td>
+                  <td>タイ国政府観光庁との共同企画</td>
+                </tr>
+                <tr>
+                  <td>バンコク支部</td>
+                  <td>岡本 正和</td>
+                  <td>現地会員の活動拠点</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 5: 事務局 -->
+        <section id="sec-office" class="about-section">
+          <h2 class="about-section-heading">
+            <span class="about-section-bar" aria-hidden="true"></span>
+            <span>事務局</span>
+          </h2>
+          <div class="about-office-card">
+            <p>〒101-0051　東京都千代田区神田神保町1-15　内山ビル4階（日本タイ協会気付）</p>
+            <p class="font-bold">事務局長　野澤 俊夫</p>
+            <p>E-mail：<a href="mailto:jtbfjimukyoku@gmail.com">jtbfjimukyoku@gmail.com</a></p>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: SIDEBAR (Unified Site Style) -->
+      <aside class="about-sidebar">
+        <div class="bg-white border border-[#e4e7f0] rounded-lg p-5">
+          <h3 class="font-noto font-bold text-[#3b4183] text-lg mb-2 px-3">このページの目次</h3>
+          <ul class="space-y-1 text-[15px] text-[#262b55]">
+            <li>
+              <a href="#sec-name" class="sidebar-menu-item">
+                <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                <span>名称</span>
+              </a>
+            </li>
+            <li>
+              <a href="#sec-advisors" class="sidebar-menu-item">
+                <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                <span>顧問・名誉顧問</span>
+              </a>
+            </li>
+            <li>
+              <a href="#sec-org" class="sidebar-menu-item">
+                <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                <span>組織・委員会</span>
+              </a>
+            </li>
+            <li>
+              <a href="#sec-office" class="sidebar-menu-item">
+                <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                <span>事務局</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#2e3170] text-white mt-auto">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-8 flex flex-col md:flex-row justify-between items-start gap-6">
+      <div class="space-y-1.5 text-white/95">
+        <p class="font-noto font-bold text-[16px] text-white">日タイ・ビジネスフォーラム 事務局</p>
+        <p class="font-noto text-[14px] leading-relaxed">
+          〒101-0051 東京都千代田区神田神保町1-15 内山ビル4階（日本タイ協会気付）
+        </p>
+        <p class="font-noto text-[14px]">
+          事務局長 野澤 俊夫　E-mail: <a href="mailto:jtbfjimukyoku@gmail.com"
+            class="hover:underline">jtbfjimukyoku@gmail.com</a>
+        </p>
+        <p class="font-noto text-[12px] text-white/70 pt-2">
+          Copyright © Since 2005 Japan-Thailand Business Forum. All Rights Reserved.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-[14px] font-noto">
+        <a href="privacy.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          個人情報の取扱い
+        </a>
+        <a href="help.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          サイトのご利用方法
+        </a>
+        <a href="../message/message-compose.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          お問い合わせ
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function setFontSize(size) {
+      document.documentElement.classList.remove('text-size-standard', 'text-size-large', 'text-size-xlarge');
+      document.querySelectorAll('#btn-size-standard, #btn-size-large, #btn-size-xlarge').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-jtbf-navy');
+        btn.classList.add('text-white');
+      });
+      const activeBtn = document.getElementById('btn-size-' + size);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-white');
+        activeBtn.classList.add('bg-white', 'text-jtbf-navy');
+      }
+      if (size !== 'standard') {
+        document.documentElement.classList.add('text-size-' + size);
+      }
+      localStorage.setItem('jtbf-font-size', size);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    const savedSize = localStorage.getItem('jtbf-font-size');
+    if (savedSize) {
+      setFontSize(savedSize);
+    }
+  </script>
+  <script src="../js/polish.js"></script>
+</body>
+
+</html>

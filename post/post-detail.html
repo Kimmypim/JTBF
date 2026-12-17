@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>投稿詳細 ─ 教育労働委員会活動報告（26年7〜9月） | 日タイ・ビジネスフォーラム (JTBF)</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700;800&family=Zen+Old+Mincho:wght@700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+
+  <style>
+    html.text-size-standard { font-size: 16px; }
+    html.text-size-large { font-size: 18px; }
+    html.text-size-xlarge { font-size: 20px; }
+  </style>
+</head>
+
+<body
+  class="bg-white font-noto text-jtbf-dark antialiased min-h-screen flex flex-col selection:bg-jtbf-royal selection:text-white">
+
+  <!-- 1. TOP UTILITY BAR -->
+  <header class="bg-jtbf-navy text-white text-sm">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[54px] flex items-center justify-between">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="text-[13px] sm:text-[14px] font-normal text-white/90 whitespace-nowrap">文字サイズ</span>
+        <div class="inline-flex items-center gap-1.5" role="group" aria-label="Font size controls">
+          <button id="btn-size-standard"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded bg-white text-jtbf-navy border-2 border-white transition-all shadow-sm">
+            標準
+          </button>
+          <button id="btn-size-large"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            大
+          </button>
+          <button id="btn-size-xlarge"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            特大
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#english" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+          <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+          <span class="text-[15.8px] font-medium underline">EN</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. LOGIN STATUS BAR -->
+  <div class="bg-[#fbf4f3] border-b border-[#eed9d6]">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 text-sm sm:text-base">
+      <div class="flex items-center gap-1.5 text-[#262626]">
+        <span class="text-[15px] sm:text-[16px]">会員ページ　ログイン中：</span>
+        <span class="font-bold text-[15px] sm:text-[16px] text-[#262626]">野澤 俊夫 様</span>
+        <span class="text-slate-600 text-[14px] sm:text-[15px]">（事務局・教育労働委員会）</span>
+      </div>
+
+      <button id="logout-btn"
+        class="bg-white hover:bg-jtbf-red hover:text-white text-jtbf-red font-bold text-[14px] sm:text-[15px] px-3.5 py-1.5 rounded-lg border-2 border-jtbf-red transition-all shadow-xs cursor-pointer">
+        ログアウト
+      </button>
+    </div>
+  </div>
+
+  <!-- 3. BRAND HEADER WITH ACTION BUTTONS -->
+  <div class="bg-white border-b-[3px] border-[#3b4183]">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3.5 group">
+        <div class="w-[50px] sm:w-[61px] h-[48px] sm:h-[58px] flex-shrink-0">
+          <img src="../assets/logo.png" alt="日タイ・ビジネスフォーラム ロゴ" class="w-full h-full object-contain">
+        </div>
+        <div class="flex flex-col justify-center">
+          <h1
+            class="font-zen font-bold text-[19px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px] leading-tight group-hover:text-jtbf-royal transition-colors">
+            日タイ・ビジネスフォーラム
+          </h1>
+          <p class="font-noto text-[11px] sm:text-[13px] text-jtbf-muted tracking-[1.5px] sm:tracking-[1.97px] mt-0.5">
+            JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+          </p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <a href="../message/message-compose.html"
+          class="inline-flex items-center gap-2 border-2 border-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold text-[15px] sm:text-[16px] px-4 py-2.5 rounded transition-all">
+          <img src="../assets/mail.png" alt="" class="w-5 h-5 object-contain">
+          <span>メッセージ送信</span>
+        </a>
+        <a href="../index.html"
+          class="inline-flex items-center justify-center border-2 border-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold text-[15px] sm:text-[16px] px-4 py-2.5 rounded transition-all">
+          ホームページ･トップ
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. MAIN POST DETAIL BODY -->
+  <main class="flex-1 max-w-[960px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 pb-16">
+
+    <!-- Back Link -->
+    <div class="mb-5">
+      <a href="../member/member.html"
+        class="inline-flex items-center gap-1 text-sm font-bold text-[#3b4183] hover:underline transition-colors">
+        <span>‹ 戻る</span>
+      </a>
+    </div>
+
+    <!-- Meta Row -->
+    <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+      <div class="flex items-center gap-2.5">
+        <span id="detail-badge" class="bg-[#e6f0fa] text-[#1f5a99] font-bold text-xs px-3 py-1 rounded-full">
+          教育労働委員会
+        </span>
+        <span id="detail-author" class="font-bold text-sm text-[#444]">野澤 俊夫</span>
+      </div>
+      <time id="detail-date" class="text-slate-500 text-xs sm:text-sm">2026/08/23 12:17</time>
+    </div>
+
+    <!-- Post Title -->
+    <h2 id="detail-title" class="font-shippori font-extrabold text-[26px] sm:text-[32px] text-[#3b4183] leading-snug mb-6">
+      教育労働委員会活動報告（26年7〜9月）
+    </h2>
+
+    <!-- Content Card -->
+    <article class="bg-white border border-slate-200 rounded-[12px] p-6 sm:p-10 shadow-2xs">
+      <div id="detail-body" class="space-y-6 text-[15px] sm:text-[16px] leading-[1.85] text-[#262626]">
+
+        <!-- 1) -->
+        <div>
+          <h3 class="font-bold text-[#3b4183] text-[16px] sm:text-[17px] mb-1.5">
+            1） 26年度第1回教育労働委員会　9月14日13時〜
+          </h3>
+          <div class="pl-6 space-y-0.5 text-[#333]">
+            <p>YMP（岡本さんの日本支社）の会議室</p>
+            <p>参加者（敬称略）桜井、村上、岡本、野澤</p>
+            <p>（オンライン参加）江川、富岡</p>
+          </div>
+        </div>
+
+        <!-- 2) -->
+        <div>
+          <h3 class="font-bold text-[#3b4183] text-[16px] sm:text-[17px] mb-1.5">
+            2） タイ王国大使館学生部
+          </h3>
+          <div class="pl-6 space-y-0.5 text-[#333]">
+            <p>訪問 4月24日15時〜16時　参加 村上、野澤</p>
+            <p>本年度新入生は計36名、全国10校に分散し就学。</p>
+            <p>KOSEN卒業生の就職活動支援を相談された。</p>
+          </div>
+        </div>
+
+        <!-- 3) -->
+        <div>
+          <h3 class="font-bold text-[#3b4183] text-[16px] sm:text-[17px] mb-1.5">
+            3） タイ王国大使館労働担当事務所
+          </h3>
+          <div class="pl-6 space-y-0.5 text-[#333]">
+            <p>面談の申し入れをするも返答なし。</p>
+          </div>
+        </div>
+
+        <!-- 4) -->
+        <div>
+          <h3 class="font-bold text-[#3b4183] text-[16px] sm:text-[17px] mb-1.5">
+            4） 在日タイ人留学生協会 TSAJ
+          </h3>
+          <div class="pl-6 space-y-0.5 text-[#333]">
+            <p>日時　8月27日14時</p>
+            <p>面談　TSAJ 会長・副会長・広報担当の3名</p>
+            <p>当方　桜井副会長、村上委員、野澤</p>
+            <p>場所　学習院大学にて</p>
+            <p>主な議題　今後の交流について</p>
+            <p>補足）今回の面談に至るには、以前からお付き合いし先日の懇親会に出席したタイ人3名からの紹介。現会長は京都から出向いてくれる。</p>
+          </div>
+        </div>
+
+        <!-- 5) -->
+        <div>
+          <h3 class="font-bold text-[#3b4183] text-[16px] sm:text-[17px] mb-1.5">
+            5） タイ日工業大学で講演　講演者 野澤
+          </h3>
+          <div class="pl-6 space-y-0.5 text-[#333]">
+            <p>9月23日10時半〜13時半　AOT事務所からオンラインにて講演</p>
+            <p>題目「脱炭素社会に向けた日本の新しい材料技術」</p>
+          </div>
+        </div>
+
+        <!-- 6) -->
+        <div>
+          <h3 class="font-bold text-[#3b4183] text-[16px] sm:text-[17px] mb-1.5">
+            6） タイ語弁論大会 JTBF協賛
+          </h3>
+          <div class="pl-6 space-y-0.5 text-[#333]">
+            <p>12月19日　神田外語大にて</p>
+          </div>
+        </div>
+
+        <p class="pt-2 text-[#333]">以上</p>
+      </div>
+    </article>
+
+    <!-- Bottom Return Button -->
+    <div class="mt-7">
+      <a href="../member/member.html"
+        class="inline-flex items-center gap-1.5 bg-white hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold text-sm px-5 py-2.5 rounded-[6px] border-2 border-[#3b4183] transition-colors shadow-2xs">
+        <span>← 一覧に戻る</span>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- 5. FOOTER -->
+  <footer class="bg-jtbf-navy text-white mt-auto">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-9 flex flex-col md:flex-row justify-between items-start gap-8">
+      <div class="space-y-1.5 text-white/95">
+        <p class="font-noto font-bold text-[16px] text-white">日タイ・ビジネスフォーラム 事務局</p>
+        <p class="font-noto text-[14px] sm:text-[15px] leading-relaxed">
+          〒101-0051 東京都千代田区神田神保町1-15 内山ビル4階（日本タイ協会気付）
+        </p>
+        <p class="font-noto text-[14px] sm:text-[15px]">
+          事務局長 野澤 俊夫　E-mail: <a href="mailto:jtbfjimukyoku@gmail.com"
+            class="hover:underline">jtbfjimukyoku@gmail.com</a>
+        </p>
+        <p class="font-noto text-[12px] text-white/70 pt-2">
+          Copyright © Since 2005 Japan-Thailand Business Forum. All Rights Reserved.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-[14px] font-noto">
+        <a href="../info/privacy.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">個人情報の取扱い</a>
+        <a href="../info/help.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">サイトのご利用方法</a>
+        <a href="../message/message-compose.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">お問い合わせ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/app.js"></script>
+  <script>
+    // If navigated from another post in member.html, populate dynamic title/author/date/body
+    (function () {
+      const stored = sessionStorage.getItem('jtbf_selected_post');
+      if (!stored) return;
+      try {
+        const post = JSON.parse(stored);
+        if (!post.title || post.title.includes('教育労働委員会活動報告')) return;
+
+        document.title = `投稿詳細 ─ ${post.title} | 日タイ・ビジネスフォーラム (JTBF)`;
+        const badgeEl = document.getElementById('detail-badge');
+        const authorEl = document.getElementById('detail-author');
+        const dateEl = document.getElementById('detail-date');
+        const titleEl = document.getElementById('detail-title');
+        const bodyEl = document.getElementById('detail-body');
+
+        if (badgeEl && post.category) badgeEl.textContent = post.category;
+        if (authorEl && post.author) authorEl.textContent = post.author;
+        if (dateEl && post.date) dateEl.textContent = post.date;
+        if (titleEl && post.title) titleEl.textContent = post.title;
+        if (bodyEl && post.body) {
+          bodyEl.innerHTML = `<p class="text-[#333] leading-[1.9] whitespace-pre-line">${post.body}</p><p class="pt-4 text-[#333]">以上</p>`;
+        }
+      } catch (e) {}
+    })();
+  </script>
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+  class="fixed bottom-6 right-6 z-40 bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white border-2 border-jtbf-navy px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-noto font-bold text-[13px] sm:text-[14px] transition-all duration-300 opacity-0 translate-y-4 pointer-events-none focus:outline-none focus:ring-2 focus:ring-jtbf-royal cursor-pointer"
+  aria-label="ページの一番上へ戻る">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+  </svg>
+  <span>ページ上部へ</span>
+</button>
+
+<script>
+  window.addEventListener('scroll', function () {
+    var b = document.getElementById('back-to-top');
+    if (!b) return;
+    if (window.scrollY > 300) {
+      b.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      b.classList.add('opacity-100', 'translate-y-0');
+    } else {
+      b.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      b.classList.remove('opacity-100', 'translate-y-0');
+    }
+  });
+</script>
+  <script src="../js/polish.js"></script>
+</body>
+
+</html>
+
+
+
+

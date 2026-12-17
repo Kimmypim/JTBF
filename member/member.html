@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>会員専用 フォーラム・コミュニケーション | 日タイ・ビジネスフォーラム (JTBF)</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700;800&family=Zen+Old+Mincho:wght@700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+
+  <style>
+    /* Font size scaling */
+    html.text-size-standard {
+      font-size: 16px;
+    }
+
+    html.text-size-large {
+      font-size: 18px;
+    }
+
+    html.text-size-xlarge {
+      font-size: 20px;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-white font-noto text-jtbf-dark antialiased min-h-screen flex flex-col selection:bg-jtbf-royal selection:text-white">
+
+  <!-- 1. TOP BAR -->
+  <header class="bg-jtbf-navy text-white text-sm">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[54px] flex items-center justify-between">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="text-[13px] sm:text-[14px] font-normal text-white/90 whitespace-nowrap">文字サイズ</span>
+        <div class="inline-flex items-center gap-1.5" role="group" aria-label="Font size controls">
+          <button id="btn-size-standard"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded bg-white text-jtbf-navy border-2 border-white transition-all shadow-sm">
+            標準
+          </button>
+          <button id="btn-size-large"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            大
+          </button>
+          <button id="btn-size-xlarge"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            特大
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#english" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+          <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+          <span class="text-[15.8px] font-medium underline">EN</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. LOGIN STATUS BAR -->
+  <div class="bg-[#fbf4f3] border-b border-[#eed9d6]">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 text-sm sm:text-base">
+      <div class="flex items-center gap-1.5 text-[#262626]">
+        <span class="text-[15px] sm:text-[16px]">会員ページ　ログイン中：</span>
+        <span class="font-bold text-[15px] sm:text-[16px] text-[#262626]">野澤 俊夫 様</span>
+        <span class="text-slate-600 text-[14px] sm:text-[15px]">（事務局・教育労働委員会）</span>
+      </div>
+
+      <button id="logout-btn"
+        class="bg-white hover:bg-jtbf-red hover:text-white text-jtbf-red font-bold text-[14px] sm:text-[15px] px-3.5 py-1.5 rounded-lg border-2 border-jtbf-red transition-all shadow-xs cursor-pointer">
+        ログアウト
+      </button>
+    </div>
+  </div>
+
+  <!-- 3. BRAND HEADER WITH ACTION BUTTONS -->
+  <div class="bg-white border-b-[3px] border-[#3b4183]">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3.5 group">
+        <div class="w-[50px] sm:w-[61px] h-[48px] sm:h-[58px] flex-shrink-0">
+          <img src="../assets/logo.png" alt="日タイ・ビジネスフォーラム ロゴ" class="w-full h-full object-contain">
+        </div>
+        <div class="flex flex-col justify-center">
+          <h1
+            class="font-zen font-bold text-[19px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px] leading-tight group-hover:text-jtbf-royal transition-colors">
+            日タイ・ビジネスフォーラム
+          </h1>
+          <p class="font-noto text-[11px] sm:text-[13px] text-jtbf-muted tracking-[1.5px] sm:tracking-[1.97px] mt-0.5">
+            JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+          </p>
+        </div>
+      </a>
+
+      <!-- Header Action Buttons -->
+      <div class="flex items-center gap-3">
+        <a href="../message/message-compose.html"
+          class="inline-flex items-center gap-2 border-2 border-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold text-[15px] sm:text-[16px] px-4 py-2.5 rounded transition-all">
+          <img src="../assets/mail.png" alt="" class="w-5 h-5 object-c่ontain">
+          <span>メッセージ送信</span>
+        </a>
+        <a href="../index.html"
+          class="inline-flex items-center justify-center border-2 border-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold text-[15px] sm:text-[16px] px-4 py-2.5 rounded transition-all">
+          ホームページ･トップ
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. MAIN FORUM BODY -->
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- LEFT SIDEBAR: CATEGORIES & HELP LINK (w-230px in design) -->
+      <aside class="lg:col-span-3 space-y-4">
+        <!-- Help Page Button -->
+        <a href="../info/help.html"
+          class="block w-full bg-white hover:bg-[#3b4183] hover:text-white border-2 border-[#3b4183] text-[#3b4183] font-bold text-center text-[15px] sm:text-[16px] py-3 px-4 rounded-lg shadow-xs hover:shadow transition-all">
+          このページの使い方解説
+        </a>
+
+        <!-- Category Menu Box -->
+        <div class="bg-white rounded-lg p-2.5 space-y-1">
+          <div class="px-3 pt-2 pb-1.5">
+            <span class="text-xs font-bold text-[#777] tracking-widest uppercase">カテゴリー</span>
+          </div>
+
+          <!-- Category items -->
+          <a href="member.html"
+            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left transition-colors font-medium text-[#262626] hover:bg-slate-100">
+            <span>フォーラム・トップ</span>
+          </a>
+
+          <button
+            class="cat-filter-btn active w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left transition-colors font-bold bg-[#e8e9f7] text-[#2f3270]"
+            data-category="all">
+            <span>すべての投稿</span>
+            <span class="text-sm font-normal text-slate-500">132</span>
+          </button>
+
+          <button
+            class="cat-filter-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left transition-colors font-medium text-[#262626] hover:bg-slate-100"
+            data-category="会員通信">
+            <span>会員通信</span>
+            <span class="text-sm font-normal text-slate-500">24</span>
+          </button>
+
+          <button
+            class="cat-filter-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left transition-colors font-medium text-[#262626] hover:bg-slate-100"
+            data-category="事務局連絡">
+            <span>事務局連絡</span>
+            <span class="text-sm font-normal text-slate-500">41</span>
+          </button>
+
+          <button
+            class="cat-filter-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left transition-colors font-medium text-[#262626] hover:bg-slate-100"
+            data-category="調査企画金融委員会">
+            <span>調査企画金融委員会</span>
+            <span class="text-sm font-normal text-slate-500">12</span>
+          </button>
+
+          <button
+            class="cat-filter-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left transition-colors font-medium text-[#262626] hover:bg-slate-100"
+            data-category="商務農業委員会">
+            <span>商務農業委員会</span>
+            <span class="text-sm font-normal text-slate-500">7</span>
+          </button>
+
+          <button
+            class="cat-filter-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left transition-colors font-medium text-[#262626] hover:bg-slate-100"
+            data-category="教育労働委員会">
+            <span>教育労働委員会</span>
+            <span class="text-sm font-normal text-slate-500">15</span>
+          </button>
+
+          <button
+            class="cat-filter-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left transition-colors font-medium text-[#262626] hover:bg-slate-100"
+            data-category="TAT委員会">
+            <span>TAT委員会</span>
+            <span class="text-sm font-normal text-slate-500">9</span>
+          </button>
+
+          <button
+            class="cat-filter-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left transition-colors font-medium text-[#262626] hover:bg-slate-100"
+            data-category="投資委員会">
+            <span>投資委員会</span>
+            <span class="text-sm font-normal text-slate-500">11</span>
+          </button>
+
+          <button
+            class="cat-filter-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left transition-colors font-medium text-[#262626] hover:bg-slate-100"
+            data-category="工業委員会">
+            <span>工業委員会</span>
+            <span class="text-sm font-normal text-slate-500">8</span>
+          </button>
+
+          <button
+            class="cat-filter-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left transition-colors font-medium text-[#262626] hover:bg-slate-100"
+            data-category="バンコク支部">
+            <span>バンコク支部</span>
+            <span class="text-sm font-normal text-slate-500">5</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- CENTER: FORUM POSTS FEED (6 cols) -->
+      <section class="lg:col-span-6 space-y-6">
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between pb-4 border-b-2 border-jtbf-navy gap-3">
+          <div>
+            <h2 class="font-shippori font-extrabold text-[26px] sm:text-[30px] text-jtbf-navy leading-tight">
+              フォーラム・コミュニケーション
+            </h2>
+            <p class="font-noto text-sm text-[#666] mt-1">
+              新しい投稿から順に表示しています。全132件のうち最新7件
+            </p>
+          </div>
+
+          <!-- Year Dropdown -->
+          <div class="relative flex items-center">
+            <select id="year-select"
+              class="appearance-none bg-white border-2 border-jtbf-navy text-jtbf-navy font-bold text-sm pl-4 pr-10 py-2 rounded-lg cursor-pointer focus:outline-none focus:ring-2 focus:ring-jtbf-royal">
+              <option value="all" selected>年を選択</option>
+              <option value="2026">2026年</option>
+              <option value="2025">2025年</option>
+              <option value="2024">2024年</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-jtbf-navy">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- POSTS LIST -->
+        <div class="divide-y divide-[#7b7bba]/40" id="posts-container">
+
+          <!-- Post 1: 教育労働委員会 -->
+          <article class="py-6 space-y-3 post-item" data-category="教育労働委員会">
+            <div class="flex items-center justify-between flex-wrap gap-2 text-sm">
+              <div class="flex items-center gap-2.5">
+                <span class="bg-[#e6f0fa] text-[#1f5a99] font-bold text-xs px-3 py-1 rounded-full">教育労働委員会</span>
+                <span class="font-bold text-[#444]">野澤 俊夫</span>
+                <span class="font-bold text-jtbf-red text-xs">● 未読</span>
+              </div>
+              <time class="text-slate-500 text-xs sm:text-sm">2026/08/23 12:17</time>
+            </div>
+            <h3
+              class="font-shippori font-extrabold text-[21px] sm:text-[23px] text-jtbf-navy leading-snug hover:text-jtbf-royal cursor-pointer">
+              教育労働委員会活動報告（26年7〜9月）
+            </h3>
+            <p class="font-noto text-[15px] sm:text-[16px] text-[#444] leading-relaxed">
+              １）26年度第1回教育労働委員会 9月14日13時〜 YMP（岡本さんの日本支社）の会議室。参加者：桜井、村上、岡本、野澤（オンライン参加）江川、
+            </p>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-xs text-slate-500 flex items-center gap-1">
+                📎 添付 1件（PDF）
+              </span>
+              <button class="font-noto font-bold text-sm text-jtbf-royal hover:underline view-post-btn">
+                概況を読む →
+              </button>
+            </div>
+          </article>
+
+          <!-- Post 2: 会員通信 -->
+          <article class="py-6 space-y-3 post-item" data-category="会員通信">
+            <div class="flex items-center justify-between flex-wrap gap-2 text-sm">
+              <div class="flex items-center gap-2.5">
+                <span class="bg-[#e9f5ec] text-[#2b7a3e] font-bold text-xs px-3 py-1 rounded-full">会員通信</span>
+                <span class="font-bold text-[#444]">舘 逸志</span>
+                <span class="font-bold text-jtbf-red text-xs">● 未読</span>
+              </div>
+              <time class="text-slate-500 text-xs sm:text-sm">2026/08/20 08:31</time>
+            </div>
+            <h3
+              class="font-shippori font-extrabold text-[21px] sm:text-[23px] text-jtbf-navy leading-snug hover:text-jtbf-royal cursor-pointer">
+              2026年Q2の実質GDPは前年比1.9%へ減速
+            </h3>
+            <p class="font-noto text-[15px] sm:text-[16px] text-[#444] leading-relaxed">
+              NESDCが発表した第2四半期の実質GDP成長率は前年同期比+1.9%と、第1四半期の+2.4%から減速しました。
+            </p>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-xs text-slate-500">📎 添付なし</span>
+              <button class="font-noto font-bold text-sm text-jtbf-royal hover:underline view-post-btn">
+                概況を読む →
+              </button>
+            </div>
+          </article>
+
+          <!-- Post 3: 事務局連絡 -->
+          <article class="py-6 space-y-3 post-item" data-category="事務局連絡">
+            <div class="flex items-center justify-between flex-wrap gap-2 text-sm">
+              <div class="flex items-center gap-2.5">
+                <span class="bg-[#e8e9f7] text-[#2f3270] font-bold text-xs px-3 py-1 rounded-full">事務局連絡</span>
+                <span class="font-bold text-[#444]">野澤 俊夫</span>
+                <span class="font-bold text-jtbf-red text-xs">● 未読</span>
+              </div>
+              <time class="text-slate-500 text-xs sm:text-sm">2026/08/25 20:57</time>
+            </div>
+            <h3
+              class="font-shippori font-extrabold text-[21px] sm:text-[23px] text-jtbf-navy leading-snug hover:text-jtbf-royal cursor-pointer">
+              2026年度JTBF総会・懇親会式次第（再送）
+            </h3>
+            <p class="font-noto text-[15px] sm:text-[16px] text-[#444] leading-relaxed">
+              先般ご案内した式次第に一部変更がありましたので、あらためてお送りいたします。ご出欠のご返信は8月10日までにお願いいたします。
+            </p>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-xs text-slate-500 flex items-center gap-1">
+                📎 添付 2件（Word, PDF）
+              </span>
+              <button class="font-noto font-bold text-sm text-jtbf-royal hover:underline view-post-btn">
+                概況を読む →
+              </button>
+            </div>
+          </article>
+
+          <!-- Post 4: 事務局連絡 -->
+          <article class="py-6 space-y-3 post-item" data-category="事務局連絡">
+            <div class="flex items-center justify-between flex-wrap gap-2 text-sm">
+              <div class="flex items-center gap-2.5">
+                <span class="bg-[#e8e9f7] text-[#2f3270] font-bold text-xs px-3 py-1 rounded-full">事務局連絡</span>
+                <span class="font-bold text-[#444]">野澤 俊夫</span>
+              </div>
+              <time class="text-slate-500 text-xs sm:text-sm">2026/07/12 16:54</time>
+            </div>
+            <h3
+              class="font-shippori font-extrabold text-[21px] sm:text-[23px] text-jtbf-navy leading-snug hover:text-jtbf-royal cursor-pointer">
+              BOIの東京事務所よりセミナー開催のご案内
+            </h3>
+            <p class="font-noto text-[15px] sm:text-[16px] text-[#444] leading-relaxed">
+              タイ投資委員会（BOI）東京事務所より、投資環境セミナー開催のご案内をいただきました。
+            </p>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-xs text-slate-500 flex items-center gap-1">
+                📎 添付 1件
+              </span>
+              <button class="font-noto font-bold text-sm text-jtbf-royal hover:underline view-post-btn">
+                概況を読む →
+              </button>
+            </div>
+          </article>
+
+          <!-- Post 5: 事務局連絡 -->
+          <article class="py-6 space-y-3 post-item" data-category="事務局連絡">
+            <div class="flex items-center justify-between flex-wrap gap-2 text-sm">
+              <div class="flex items-center gap-2.5">
+                <span class="bg-[#e8e9f7] text-[#2f3270] font-bold text-xs px-3 py-1 rounded-full">事務局連絡</span>
+                <span class="font-bold text-[#444]">野澤 俊夫</span>
+              </div>
+              <time class="text-slate-500 text-xs sm:text-sm">2026/06/29 20:44</time>
+            </div>
+            <h3
+              class="font-shippori font-extrabold text-[21px] sm:text-[23px] text-jtbf-navy leading-snug hover:text-jtbf-royal cursor-pointer">
+              26年度総会・懇親会議事録および総会にて承認事項
+            </h3>
+            <p class="font-noto text-[15px] sm:text-[16px] text-[#444] leading-relaxed">
+              6月18日に開催した総会の議事録と、承認された事項を共有いたします。
+            </p>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-xs text-slate-500 flex items-center gap-1">
+                📎 添付 1件
+              </span>
+              <button class="font-noto font-bold text-sm text-jtbf-royal hover:underline view-post-btn">
+                概況を読む →
+              </button>
+            </div>
+          </article>
+
+          <!-- Post 6: 投資委員会 -->
+          <article class="py-6 space-y-3 post-item" data-category="投資委員会">
+            <div class="flex items-center justify-between flex-wrap gap-2 text-sm">
+              <div class="flex items-center gap-2.5">
+                <span class="bg-[#fff1dc] text-[#9a5a00] font-bold text-xs px-3 py-1 rounded-full">投資委員会</span>
+                <span class="font-bold text-[#444]">安岡 健</span>
+              </div>
+              <time class="text-slate-500 text-xs sm:text-sm">2026/06/17 20:59</time>
+            </div>
+            <h3
+              class="font-shippori font-extrabold text-[21px] sm:text-[23px] text-jtbf-navy leading-snug hover:text-jtbf-royal cursor-pointer">
+              投資委員会報告
+            </h3>
+            <p class="font-noto text-[15px] sm:text-[16px] text-[#444] leading-relaxed">
+              上半期のBOI投資申請状況と、対日投資に関する意見交換の内容をご報告します。
+            </p>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-xs text-slate-500">📎 添付なし</span>
+              <button class="font-noto font-bold text-sm text-jtbf-royal hover:underline view-post-btn">
+                概況を読む →
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Pager Controls -->
+        <div class="flex items-center justify-between pt-6 border-t border-slate-200">
+          <button
+            class="bg-white hover:bg-[#3b4183] border-2 border-[#3b4183] text-[#3b4183] hover:text-white font-bold text-sm sm:text-base px-6 py-2.5 rounded-lg transition-all">
+            ← 前の投稿
+          </button>
+          <button
+            class="bg-white hover:bg-[#3b4183] border-2 border-[#3b4183] text-[#3b4183] hover:text-white font-bold text-sm sm:text-base px-6 py-2.5 rounded-lg transition-all">
+            古い投稿を表示 →
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDEBAR: DOWNLOADS, UPLOADS, ARCHIVES & BYLAWS (3 cols) -->
+      <aside class="lg:col-span-3 space-y-6">
+        <div class="bg-white border border-[#e4e7f0] rounded-lg p-5 divide-y divide-slate-100">
+
+          <!-- Downloads Section -->
+          <div class="pb-4">
+            <h3 class="font-noto font-bold text-[#3b4183] text-lg mb-2 px-3">ダウンロード</h3>
+            <ul class="space-y-1 text-[15px] text-[#262b55]">
+              <li>
+                <a href="member-roster.html" class="sidebar-menu-item">
+                  <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                  <span>会員名簿（6月30日版）</span>
+                </a>
+              </li>
+              <li>
+                <a href="member-card.html" class="sidebar-menu-item">
+                  <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                  <span>名刺作成</span>
+                </a>
+              </li>
+              <li>
+                <a href="#apply" class="sidebar-menu-item">
+                  <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                  <span>入会申込み用紙</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Uploads Section -->
+          <div class="py-4">
+            <h3 class="font-noto font-bold text-[#3b4183] text-lg mb-2 px-3">アップロード</h3>
+            <ul class="space-y-1 text-[15px] text-[#262b55]">
+              <li>
+                <a href="../post/post-compose.html" class="sidebar-menu-item">
+                  <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                  <span>新規投稿</span>
+                </a>
+              </li>
+              <li>
+                <a href="member-relay-essay.html" class="sidebar-menu-item">
+                  <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                  <span>リレーエッセイの投稿</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Archives Section -->
+          <div class="py-4">
+            <h3 class="font-noto font-bold text-[#3b4183] text-lg mb-2 px-3">アーカイブズ</h3>
+            <ul class="space-y-1 text-[15px] text-[#262b55]">
+              <li>
+                <a href="../admin/admin-minutes.html" class="sidebar-menu-item">
+                  <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                  <span>運営委員会 議事録</span>
+                </a>
+              </li>
+              <li>
+                <a href="#activities" class="sidebar-menu-item">
+                  <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                  <span>JTBF 活動記録</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Organization & Rules (Bylaws) Section -->
+          <div class="pt-4">
+            <h3 class="font-noto font-bold text-[#3b4183] text-lg mb-2 px-3">組織関係</h3>
+            <ul class="space-y-1 text-[15px] text-[#262b55]">
+              <li>
+                <a href="../info/rules.html" class="sidebar-menu-item">
+                  <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                  <span>規約</span>
+                </a>
+              </li>
+              <li>
+                <a href="member-org.html" class="sidebar-menu-item">
+                  <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                  <span>会員組織</span>
+                </a>
+              </li>
+              <li>
+                <a href="../info/privacy.html" class="sidebar-menu-item">
+                  <span class="sidebar-dot w-1.5 h-1.5 rounded-full bg-[#c5cadb] shrink-0"></span>
+                  <span>個人情報の扱い</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- 5. FOOTER -->
+  <footer class="bg-jtbf-navy text-white mt-auto">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-9 flex flex-col md:flex-row justify-between items-start gap-8">
+      <div class="space-y-1.5 text-white/95">
+        <p class="font-noto font-bold text-[16px] text-white">日タイ・ビジネスフォーラム 事務局</p>
+        <p class="font-noto text-[14px] sm:text-[15px] leading-relaxed">
+          〒101-0051 東京都千代田区神田神保町1-15 内山ビル4階（日本タイ協会気付）
+        </p>
+        <p class="font-noto text-[14px] sm:text-[15px]">
+          事務局長 野澤 俊夫　E-mail: <a href="mailto:jtbfjimukyoku@gmail.com"
+            class="hover:underline">jtbfjimukyoku@gmail.com</a>
+        </p>
+        <p class="font-noto text-[12px] text-white/70 pt-2">
+          Copyright © Since 2005 Japan-Thailand Business Forum. All Rights Reserved.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-[14px] font-noto">
+        <a href="../info/privacy.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">個人情報の取扱い</a>
+        <a href="../info/help.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">サイトのご利用方法</a>
+        <a href="../message/message-compose.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">お問い合わせ</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 6. MESSAGE COMPOSER MODAL (メッセージ送信) -->
+  <div id="message-modal"
+    class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm" role="dialog"
+    aria-modal="true">
+    <div
+      class="bg-white rounded-xl shadow-2xl max-w-xl w-full p-6 sm:p-8 relative border border-slate-100 max-h-[90vh] overflow-y-auto">
+      <button id="close-message-btn"
+        class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-2 rounded-full hover:bg-slate-100"
+        aria-label="閉じる">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-3 mb-5 border-b pb-4">
+        <div class="w-10 h-10 rounded-full bg-jtbf-royal/10 text-jtbf-royal flex items-center justify-center">
+          <img src="../assets/mail.png" alt="" class="w-5 h-5">
+        </div>
+        <div>
+          <h3 class="font-shippori font-bold text-xl text-jtbf-navy">メッセージ新規作成・送信</h3>
+          <p class="font-noto text-xs text-slate-500">会員全員または各委員会宛てに発信されます</p>
+        </div>
+      </div>
+
+      <form id="message-form" class="space-y-4">
+        <div>
+          <label class="block font-bold text-sm mb-1 text-slate-700">発信者</label>
+          <input type="text" value="野澤 俊夫（事務局・教育労働委員会）" readonly
+            class="w-full px-3 py-2 bg-slate-100 border border-slate-300 rounded text-sm text-slate-700">
+        </div>
+
+        <div>
+          <label for="msg-category" class="block font-bold text-sm mb-1 text-slate-700">カテゴリー選択</label>
+          <select id="msg-category"
+            class="w-full px-3 py-2 border border-slate-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-jtbf-royal">
+            <option>事務局連絡</option>
+            <option>会員通信</option>
+            <option>教育労働委員会</option>
+            <option>調査企画金融委員会</option>
+            <option>商務農業委員会</option>
+            <option>TAT委員会</option>
+            <option>投資委員会</option>
+            <option>工業委員会</option>
+            <option>バンコク支部</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="msg-title" class="block font-bold text-sm mb-1 text-slate-700">件名 (タイトル)</label>
+          <input type="text" id="msg-title" required placeholder="例：9月度 委員会開催のご案内"
+            class="w-full px-3 py-2 border border-slate-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-jtbf-royal">
+        </div>
+
+        <div>
+          <label for="msg-body" class="block font-bold text-sm mb-1 text-slate-700">本文内容</label>
+          <textarea id="msg-body" rows="5" required placeholder="本文を入力してください..."
+            class="w-full px-3 py-2 border border-slate-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-jtbf-royal"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-sm mb-1 text-slate-700">添付ファイル</label>
+          <input type="file"
+            class="w-full text-sm text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-jtbf-royal/10 file:text-jtbf-royal hover:file:bg-jtbf-royal/20">
+        </div>
+
+        <div class="pt-3 flex justify-end gap-3 border-t">
+          <button type="button" id="cancel-message-btn"
+            class="px-5 py-2.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100 text-sm font-bold">
+            キャンセル
+          </button>
+          <button type="submit"
+            class="px-6 py-2.5 rounded-lg bg-jtbf-royal hover:bg-jtbf-royal-hover text-white text-sm font-bold shadow-sm">
+            送信する
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. FLOATING BACK TO TOP BUTTON -->
+  <button id="back-to-top"
+    class="fixed bottom-6 right-6 z-40 bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white border-2 border-jtbf-navy px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-noto font-bold text-[13px] sm:text-[14px] transition-all duration-300 opacity-0 translate-y-4 pointer-events-none focus:outline-none focus:ring-2 focus:ring-jtbf-royal"
+    aria-label="ページの一番上へ戻る">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+    </svg>
+    <span>ページ上部へ</span>
+  </button>
+
+  <!-- ADMIN AUTH MODAL -->
+  <div id="admin-auth-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 sm:p-8 space-y-5 border border-gray-200">
+      <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-[#eef0f8] flex items-center justify-center text-[#3b4183]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <h3 class="font-bold text-[17px] text-[#2c3168]">事務局管理 認証</h3>
+        </div>
+        <button type="button" onclick="closeAdminAuthModal()" class="text-gray-400 hover:text-gray-600 text-2xl font-light leading-none cursor-pointer">×</button>
+      </div>
+
+      <p class="text-xs text-gray-500">
+        ここから先は事務局管理権限が必要です。管理者IDおよび管理者パスコードを入力してください。
+      </p>
+
+      <div class="bg-[#eef2fc] border border-[#bfc4dc] rounded-lg p-3 text-xs text-[#3b4183] space-y-1">
+        <div class="font-bold flex items-center justify-between">
+          <span>🔑 管理者認証情報（専用コード）</span>
+          <button type="button" onclick="fillAdminModalCreds()" class="underline text-[#b02a2a] hover:text-red-700 font-bold">自動入力</button>
+        </div>
+        <p>管理者ID: <code class="bg-white px-1.5 py-0.5 rounded border border-[#bfc4dc] font-bold font-mono">admin</code></p>
+        <p>パスワード: <code class="bg-white px-1.5 py-0.5 rounded border border-[#bfc4dc] font-bold font-mono">admin2026</code></p>
+      </div>
+
+      <form id="admin-auth-form" onsubmit="submitAdminAuth(event)" class="space-y-4">
+        <div>
+          <label class="block font-bold text-xs text-gray-700 mb-1">管理者ID</label>
+          <input type="text" id="modal-admin-id" required value="admin" class="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-[#2e3170]" />
+        </div>
+        <div>
+          <label class="block font-bold text-xs text-gray-700 mb-1">管理者パスワード</label>
+          <input type="password" id="modal-admin-pass" required value="admin2026" class="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-[#2e3170] font-mono" />
+        </div>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="closeAdminAuthModal()" class="border border-gray-300 text-gray-700 text-sm font-bold px-4 py-2 rounded hover:bg-gray-50 cursor-pointer">
+            キャンセル
+          </button>
+          <button type="submit" class="bg-[#2e3170] hover:bg-[#25285c] text-white text-sm font-bold px-5 py-2 rounded shadow-xs cursor-pointer">
+            認証して進む →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+  <script>
+    function handleAdminEntry() {
+      if (sessionStorage.getItem('jtbf-admin-logged-in') === 'true') {
+        window.location.href = '../admin/admin.html';
+      } else {
+        document.getElementById('admin-auth-modal').classList.remove('hidden');
+      }
+    }
+    function closeAdminAuthModal() {
+      document.getElementById('admin-auth-modal').classList.add('hidden');
+    }
+    function fillAdminModalCreds() {
+      document.getElementById('modal-admin-id').value = 'admin';
+      document.getElementById('modal-admin-pass').value = 'admin2026';
+    }
+    function submitAdminAuth(e) {
+      e.preventDefault();
+      const id = document.getElementById('modal-admin-id').value.trim();
+      const pass = document.getElementById('modal-admin-pass').value.trim();
+      if (id === 'admin' && pass === 'admin2026') {
+        sessionStorage.setItem('jtbf-admin-logged-in', 'true');
+        sessionStorage.setItem('jtbf-logged-in', 'true');
+        window.location.href = '../admin/admin.html';
+      } else {
+        alert('管理者IDまたはパスワードが正しくありません。\n管理者ID: admin\nパスワード: admin2026');
+      }
+    }
+
+    // Highlight active item in right sidebar menu
+    document.querySelectorAll('.sidebar-menu-item').forEach(item => {
+      item.addEventListener('click', () => {
+        document.querySelectorAll('.sidebar-menu-item').forEach(el => el.classList.remove('active'));
+        item.classList.add('active');
+      });
+    });
+  </script>
+  <script src="../js/polish.js"></script>
+</body>
+
+</html>
+
+
+

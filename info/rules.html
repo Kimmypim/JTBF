@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>規約 | 日タイ・ビジネスフォーラム (JTBF)</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700;800&family=Zen+Old+Mincho:wght@700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+
+  <style>
+    /* Font size scaling */
+    html.text-size-standard {
+      font-size: 16px;
+    }
+
+    html.text-size-large {
+      font-size: 18px;
+    }
+
+    html.text-size-xlarge {
+      font-size: 20px;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-white font-noto text-jtbf-dark antialiased min-h-screen flex flex-col selection:bg-jtbf-royal selection:text-white">
+
+  <!-- TOP BAR -->
+  <header class="bg-jtbf-navy text-white text-sm">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[54px] flex items-center justify-between">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="text-[13px] sm:text-[14px] font-normal text-white/90 whitespace-nowrap">文字サイズ</span>
+        <div class="inline-flex items-center gap-1.5" role="group" aria-label="Font size controls">
+          <button id="btn-size-standard"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded bg-white text-jtbf-navy border-2 border-white transition-all shadow-sm">
+            標準
+          </button>
+          <button id="btn-size-large"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            大
+          </button>
+          <button id="btn-size-xlarge"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            特大
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#english" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+          <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+          <span class="text-[15.8px] font-medium underline">EN</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN STATUS BAR -->
+  <div class="bg-[#fbf4f3] border-b border-[#eed9d6]">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 text-sm sm:text-base">
+      <div class="flex items-center gap-2 text-[#262626]">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        <span class="text-[15px] sm:text-[16px]">会員ページ　ログイン中：</span>
+        <span class="font-bold text-[15px] sm:text-[16px] text-jtbf-navy">野澤 俊夫</span>
+        <span class="text-slate-600 text-[14px] sm:text-[15px]">様（事務局・教育労働委員会）</span>
+      </div>
+
+      <button id="logout-btn"
+        class="bg-white hover:bg-jtbf-red hover:text-white text-jtbf-red font-bold text-[14px] sm:text-[15px] px-3.5 py-1.5 rounded-lg border-2 border-jtbf-red transition-all shadow-xs">
+        ログアウト
+      </button>
+    </div>
+  </div>
+
+  <!-- BRAND HEADER WITH ACTION BUTTONS -->
+  <div class="bg-white border-b-[3px] border-[#3b4183]">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3.5 group">
+        <div class="w-[50px] sm:w-[61px] h-[48px] sm:h-[58px] flex-shrink-0">
+          <img src="../assets/logo.png" alt="日タイ・ビジネスフォーラム ロゴ" class="w-full h-full object-contain">
+        </div>
+        <div class="flex flex-col justify-center">
+          <h1
+            class="font-zen font-bold text-[19px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px] leading-tight group-hover:text-jtbf-royal transition-colors">
+            日タイ・ビジネスフォーラム
+          </h1>
+          <p class="font-noto text-[11px] sm:text-[13px] text-jtbf-muted tracking-[1.5px] sm:tracking-[1.97px] mt-0.5">
+            JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+          </p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <a href="../message/message-compose.html"
+          class="inline-flex items-center gap-2 border-2 border-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold text-[15px] sm:text-[16px] px-4 py-2.5 rounded transition-all">
+          <img src="../assets/mail.png" alt="" class="w-5 h-5 object-contain">
+          <span>メッセージ送信</span>
+        </a>
+        <a href="../index.html"
+          class="inline-flex items-center justify-center border-2 border-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold text-[15px] sm:text-[16px] px-4 py-2.5 rounded transition-all">
+          ホームページ･トップ
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BREADCRUMB BAR -->
+  <div class="bg-slate-50 border-b border-slate-200">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-3 flex items-center gap-3 text-[15px] sm:text-[17px]">
+      <a href="../member/member.html"
+        class="font-bold text-jtbf-navy hover:text-jtbf-royal flex items-center gap-1.5 transition-colors">
+        <span>‹ 戻る</span>
+        <span>フォーラム・トップへ戻る</span>
+      </a>
+      <span class="text-slate-400">〉</span>
+      <span class="text-slate-600 font-medium">規約</span>
+    </div>
+  </div>
+
+  <!-- HERO BAND (DOUBLE FRAME WITH SAKURA) -->
+  <section class="bg-jtbf-navy text-white py-10 px-4">
+    <div class="max-w-[920px] mx-auto border border-white/45 p-7 sm:p-9 rounded-sm relative text-center">
+      <div class="absolute inset-1.5 border border-white/35 pointer-events-none"></div>
+
+      <div class="w-10 h-10 mx-auto mb-2">
+        <img src="../assets/sakura.svg" alt="Sakura" class="w-full h-full object-contain">
+      </div>
+
+      <p class="font-noto font-bold text-[13px] sm:text-[14px] tracking-[5px] text-[#c9cce6] mb-1">
+        日タイ・ビジネスフォーラム
+      </p>
+
+      <h2 class="font-noto font-bold text-[32px] sm:text-[46px] leading-tight mb-2 text-white">
+        規約
+      </h2>
+
+      <p class="font-noto text-[15px] sm:text-[18px] text-[#dde0f2]">
+        全9条　最終改訂：2023年9月13日
+      </p>
+    </div>
+  </section>
+
+  <!-- BODY CONTENT -->
+  <main class="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
+
+    <!-- TABLE OF CONTENTS (TOC 目次) -->
+    <div class="bg-[#fafafc] border border-slate-200 rounded-xl p-6 sm:p-8 shadow-xs">
+      <h3 class="font-shippori font-bold text-xl text-jtbf-navy mb-4 text-center">目次（条文一覧）</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+
+        <a href="#article-1"
+          class="bg-white border border-[#111]/30 hover:border-jtbf-navy rounded-lg p-3.5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all block">
+          <span class="font-noto font-bold text-xs text-jtbf-red tracking-wider block">第一条</span>
+          <span class="font-shippori font-bold text-lg text-[#111]">名称</span>
+        </a>
+
+        <a href="#article-2"
+          class="bg-white border border-[#111]/30 hover:border-jtbf-navy rounded-lg p-3.5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all block">
+          <span class="font-noto font-bold text-xs text-jtbf-red tracking-wider block">第二条</span>
+          <span class="font-shippori font-bold text-lg text-[#111]">目的</span>
+        </a>
+
+        <a href="#article-3"
+          class="bg-white border border-[#111]/30 hover:border-jtbf-navy rounded-lg p-3.5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all block">
+          <span class="font-noto font-bold text-xs text-jtbf-red tracking-wider block">第三条</span>
+          <span class="font-shippori font-bold text-lg text-[#111]">会員</span>
+        </a>
+
+        <a href="#article-4"
+          class="bg-white border border-[#111]/30 hover:border-jtbf-navy rounded-lg p-3.5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all block">
+          <span class="font-noto font-bold text-xs text-jtbf-red tracking-wider block">第四条</span>
+          <span class="font-shippori font-bold text-lg text-[#111]">顧問及び役員</span>
+        </a>
+
+        <a href="#article-5"
+          class="bg-white border border-[#111]/30 hover:border-jtbf-navy rounded-lg p-3.5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all block">
+          <span class="font-noto font-bold text-xs text-jtbf-red tracking-wider block">第五条</span>
+          <span class="font-shippori font-bold text-lg text-[#111]">活動、委員会</span>
+        </a>
+
+        <a href="#article-6"
+          class="bg-white border border-[#111]/30 hover:border-jtbf-navy rounded-lg p-3.5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all block">
+          <span class="font-noto font-bold text-xs text-jtbf-red tracking-wider block">第六条</span>
+          <span class="font-shippori font-bold text-lg text-[#111]">運営委員会</span>
+        </a>
+
+        <a href="#article-7"
+          class="bg-white border border-[#111]/30 hover:border-jtbf-navy rounded-lg p-3.5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all block">
+          <span class="font-noto font-bold text-xs text-jtbf-red tracking-wider block">第七条</span>
+          <span class="font-shippori font-bold text-lg text-[#111]">年次総会、懇親会</span>
+        </a>
+
+        <a href="#article-9"
+          class="bg-white border border-[#111]/30 hover:border-jtbf-navy rounded-lg p-3.5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all block">
+          <span class="font-noto font-bold text-xs text-jtbf-red tracking-wider block">第九条</span>
+          <span class="font-shippori font-bold text-lg text-[#111]">会費</span>
+        </a>
+
+        <a href="#history"
+          class="bg-white border border-[#111]/30 hover:border-jtbf-navy rounded-lg p-3.5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all block">
+          <span class="font-noto font-bold text-xs text-jtbf-red tracking-wider block">履歴</span>
+          <span class="font-shippori font-bold text-lg text-[#111]">更新履歴</span>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- ARTICLE 1: 第一条 名称 -->
+    <article id="article-1" class="pt-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="flex-1 h-px bg-[#c5cadb]"></div>
+        <img src="../assets/sakura.svg" alt="" class="w-6 h-6 object-contain opacity-70">
+        <div class="flex-1 h-px bg-[#c5cadb]"></div>
+      </div>
+      <div class="text-center">
+        <span class="font-noto font-bold text-base text-jtbf-red tracking-widest block">第一条</span>
+        <h3 class="font-shippori font-extrabold text-[32px] sm:text-[36px] text-[#262626] mt-1">名称</h3>
+        <div class="w-16 h-0.5 bg-jtbf-navy mx-auto mt-2"></div>
+      </div>
+
+      <div class="space-y-3 font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+        <div class="bg-[#d7d8ff]/20 p-5 sm:p-6 rounded-lg">
+          <p>本会は日本語名を「日タイ・ビジネスフォーラム」と称する。</p>
+        </div>
+        <div class="bg-[#d7d8ff]/20 p-5 sm:p-6 rounded-lg">
+          <p>英文名は “Japan-Thailand Business Forum” と称し、その略語を“JTBF”とする。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ARTICLE 2: 第二条 目的 -->
+    <article id="article-2" class="pt-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="flex-1 h-px bg-[#c5cadb]"></div>
+        <img src="../assets/sakura.svg" alt="" class="w-6 h-6 object-contain opacity-70">
+        <div class="flex-1 h-px bg-[#c5cadb]"></div>
+      </div>
+      <div class="text-center">
+        <span class="font-noto font-bold text-base text-jtbf-red tracking-widest block">第二条</span>
+        <h3 class="font-shippori font-extrabold text-[32px] sm:text-[36px] text-[#262626] mt-1">目的</h3>
+        <div class="w-16 h-0.5 bg-jtbf-navy mx-auto mt-2"></div>
+      </div>
+
+      <div
+        class="bg-[#d7d8ff]/20 p-5 sm:p-6 rounded-lg font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+        <p>
+          本会は日本とタイ国両国間の友好関係強化の一助として、タイ国駐在経験を有する日本人で、特に経済関係者が会を結成し、会員相互の親睦を図ると共に、駐日タイ王国大使、タイ大使館スタッフ、タイ政府各代表機関及び来訪するタイ国要人等と意見交換や種々協力業務を行なうことを主たる目的とする。
+        </p>
+      </div>
+    </article>
+
+    <!-- ARTICLE 3: 第三条 会員 -->
+    <article id="article-3" class="pt-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="flex-1 h-px bg-[#c5cadb]"></div>
+        <img src="../assets/sakura.svg" alt="" class="w-6 h-6 object-contain opacity-70">
+        <div class="flex-1 h-px bg-[#c5cadb]"></div>
+      </div>
+      <div class="text-center">
+        <span class="font-noto font-bold text-base text-jtbf-red tracking-widest block">第三条</span>
+        <h3 class="font-shippori font-extrabold text-[32px] sm:text-[36px] text-[#262626] mt-1">会員</h3>
+        <div class="w-16 h-0.5 bg-jtbf-navy mx-auto mt-2"></div>
+      </div>
+
+      <div class="divide-y divide-slate-200">
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">1</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            本会会員は<strong class="text-jtbf-navy font-bold">タイ国での駐在経験</strong>を有することとする。
+          </p>
+        </div>
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">2</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            原則としてタイ国駐在時に組織中枢の勤務を経験した者とする。当該組織はタイ国における日本人商工会議所の会員が望ましい。
+          </p>
+        </div>
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">3</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            在日タイ企業に勤務する日本人幹部職員。
+          </p>
+        </div>
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">4</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            上記 1．2．3．以外で会長・副会長の承認の下、入会を認めることがある。
+          </p>
+        </div>
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">5</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            本会は個人会員により構成されるものとする。従い会員は<strong class="text-jtbf-navy font-bold">個人の資格で参加し</strong>、<strong
+              class="text-jtbf-navy font-bold">組織代表の立場をとらない</strong>。
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ARTICLE 4: 第四条 顧問及び役員 -->
+    <article id="article-4" class="pt-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="flex-1 h-px bg-[#c5cadb]"></div>
+        <img src="../assets/sakura.svg" alt="" class="w-6 h-6 object-contain opacity-70">
+        <div class="flex-1 h-px bg-[#c5cadb]"></div>
+      </div>
+      <div class="text-center">
+        <span class="font-noto font-bold text-base text-jtbf-red tracking-widest block">第四条</span>
+        <h3 class="font-shippori font-extrabold text-[32px] sm:text-[36px] text-[#262626] mt-1">顧問及び役員</h3>
+        <div class="w-16 h-0.5 bg-jtbf-navy mx-auto mt-2"></div>
+      </div>
+
+      <div class="divide-y divide-slate-200">
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">1</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            複数の顧問を置く。顧問は駐日タイ王国大使、元駐タイ日本国大使ほか本会に深く関係或いは寄与される方に委嘱する。又必要に応じて特別顧問を置くことが出来る。
+          </p>
+        </div>
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">2</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            本会の役員として<strong class="text-jtbf-navy font-bold">会長（一名）</strong>、<strong
+              class="text-jtbf-navy font-bold">副会長（複数名）</strong>、事務局長、委員会委員長、支部長及び特別顧問を置く。
+          </p>
+        </div>
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">3</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            会長、副会長は役員の総意により選出、決定され、総会での承認を得るものとする。任期は<strong class="text-jtbf-navy font-bold">２年</strong>とするが再任は可能とする。
+          </p>
+        </div>
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">4</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            事務局長、委員会委員長、支部長、特別顧問、シニアアドバイザーは、会長がこれを任命する。任期は2年とし再任は妨げない。
+          </p>
+        </div>
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">5</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            必要に応じて運営の相談にあずかるため、シニアアドバイザーを置く。シニアアドバイザーは委員長経験者とする。
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ARTICLE 5: 第五条 活動、委員会 -->
+    <article id="article-5" class="pt-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="flex-1 h-px bg-[#c5cadb]"></div>
+        <img src="../assets/sakura.svg" alt="" class="w-6 h-6 object-contain opacity-70">
+        <div class="flex-1 h-px bg-[#c5cadb]"></div>
+      </div>
+      <div class="text-center">
+        <span class="font-noto font-bold text-base text-jtbf-red tracking-widest block">第五条</span>
+        <h3 class="font-shippori font-extrabold text-[32px] sm:text-[36px] text-[#262626] mt-1">活動、委員会</h3>
+        <div class="w-16 h-0.5 bg-jtbf-navy mx-auto mt-2"></div>
+      </div>
+
+      <div class="divide-y divide-slate-200">
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">1</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            会員は第二条の目的に沿い活動する。タイ王国大使館及びタイ王国政府代表機関の幹部又はスタッフと定期的に会合を持ち、活動の成果の向上を図る。
+          </p>
+        </div>
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">2</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            本会に分野ごとに設けられている活動委員会（委員会）が具体的活動の基盤であり、会員はいずれかの委員会に参加することが望まれる。
+          </p>
+        </div>
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">3</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            委員長は委員会活動を主導し、適正数の委員を維持し、且つ必要に応じ他の委員会とも協力し成果の一層の向上を図る。
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ARTICLE 6: 第六条 運営委員会 -->
+    <article id="article-6" class="pt-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="flex-1 h-px bg-[#c5cadb]"></div>
+        <img src="../assets/sakura.svg" alt="" class="w-6 h-6 object-contain opacity-70">
+        <div class="flex-1 h-px bg-[#c5cadb]"></div>
+      </div>
+      <div class="text-center">
+        <span class="font-noto font-bold text-base text-jtbf-red tracking-widest block">第六条</span>
+        <h3 class="font-shippori font-extrabold text-[32px] sm:text-[36px] text-[#262626] mt-1">運営委員会</h3>
+        <div class="w-16 h-0.5 bg-jtbf-navy mx-auto mt-2"></div>
+      </div>
+
+      <div class="divide-y divide-slate-200">
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">1</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            運営委員会は会長、副会長、事務局長、副事務局長、各委員会委員長、支部長及び特別顧問で構成する。運営委員会は原則として定期的に<strong
+              class="text-jtbf-navy font-bold">３ヶ月に１回</strong>の会議を開催する。会長が必要とする場合は臨時運営委員会を召集する。
+          </p>
+        </div>
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">2</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            運営委員会はJTBFの活動方針、具体的活動の策定、規約の改廃、各委員会活動の報告等につき検討、決定を行なう。会員からの提案・提議についても検討、決定を行なう。
+          </p>
+        </div>
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">3</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            議事録及び決定事項は速やかに会員に通知する。
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ARTICLE 7: 第七条 年次総会、懇親会 -->
+    <article id="article-7" class="pt-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="flex-1 h-px bg-[#c5cadb]"></div>
+        <img src="../assets/sakura.svg" alt="" class="w-6 h-6 object-contain opacity-70">
+        <div class="flex-1 h-px bg-[#c5cadb]"></div>
+      </div>
+      <div class="text-center">
+        <span class="font-noto font-bold text-base text-jtbf-red tracking-widest block">第七条</span>
+        <h3 class="font-shippori font-extrabold text-[32px] sm:text-[36px] text-[#262626] mt-1">年次総会、懇親会</h3>
+        <div class="w-16 h-0.5 bg-jtbf-navy mx-auto mt-2"></div>
+      </div>
+
+      <div class="divide-y divide-slate-200">
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">1</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            JTBFの活動年度は<strong
+              class="text-jtbf-navy font-bold">７月より</strong>翌年６月迄とする。毎年新年度スタートの７月に年次総会と懇親会を同時開催する。先ず総会を開催し、その後に懇親会を開催する。
+          </p>
+        </div>
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">2</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            総会では前年度の活動状況、新年度の活動計画、運営委員会での検討・決定事項、決算・予算、その他の重要事項の報告を行ない承認を受ける。また新会員の紹介を行なう。
+          </p>
+        </div>
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">3</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            総会にはタイ王国大使並びに大使館・政府機関スタッフ及びJTBF顧問を招待し、相互の懇親を図る。
+          </p>
+        </div>
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">4</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            総会、懇親会の模様を欠席会員に報告する。
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ARTICLE 9: 第九条 会費 -->
+    <article id="article-9" class="pt-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="flex-1 h-px bg-[#c5cadb]"></div>
+        <img src="../assets/sakura.svg" alt="" class="w-6 h-6 object-contain opacity-70">
+        <div class="flex-1 h-px bg-[#c5cadb]"></div>
+      </div>
+      <div class="text-center">
+        <span class="font-noto font-bold text-base text-jtbf-red tracking-widest block">第九条</span>
+        <h3 class="font-shippori font-extrabold text-[32px] sm:text-[36px] text-[#262626] mt-1">会費</h3>
+        <div class="w-16 h-0.5 bg-jtbf-navy mx-auto mt-2"></div>
+      </div>
+
+      <div class="divide-y divide-slate-200">
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">1</span>
+          <div class="space-y-3 flex-1">
+            <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+              会員は<strong class="text-jtbf-navy font-bold">10,000円</strong>の年会費を年度初頭に下記JTBF口座に振り込む。本会年度は<strong
+                class="text-jtbf-navy font-bold">７月より</strong>スタートする。尚、入会日より年度（<strong
+                class="text-jtbf-navy font-bold">6月末日</strong>）までの期間が半年に満たない場合は、半年分の会費として<strong
+                class="text-jtbf-navy font-bold">5000円</strong>を入会後速やかに支払うものとする。入会後3か月を過ぎても会費の納入がなされない場合は、同条3項を援用する。
+            </p>
+            <!-- Bank account information box -->
+            <div
+              class="bg-[#d7d8ff]/20 border-l-4 border-jtbf-navy p-4 sm:p-5 rounded-r-lg font-noto text-[17px] sm:text-[19px] text-[#111] space-y-1">
+              <p>（記）　三井住友銀行　浜松町支店</p>
+              <p>普通口座番号　7004310</p>
+              <p>口座名義　「ジエイテイーピーエフ」</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">2</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            臨時的に多額の費用が必要な場合は年会費とは別に臨時会費を徴収する。
+          </p>
+        </div>
+
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">3</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            新年度３ヶ月を過ぎその後の督促にも拘らず年会費を支払わない会員は、退会の意ありと見なす。
+          </p>
+        </div>
+
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">4</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            海外転勤の場合、その旨の通知があれば海外勤務期間は会費を免除し、休眠会員とする。但し新年度２ヶ月を越しての転勤の場合は支払いの必要がある。
+          </p>
+        </div>
+
+        <div class="py-4 flex gap-4 items-start">
+          <span
+            class="w-9 h-9 rounded-full bg-jtbf-navy text-white font-bold flex items-center justify-center shrink-0 text-base">5</span>
+          <p class="font-noto text-[18px] sm:text-[21px] text-[#111] leading-relaxed">
+            顧問、賛助会員はその限りではない。
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- HISTORY: 履歴 更新履歴 -->
+    <article id="history" class="pt-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="flex-1 h-px bg-[#c5cadb]"></div>
+        <img src="../assets/sakura.svg" alt="" class="w-6 h-6 object-contain opacity-70">
+        <div class="flex-1 h-px bg-[#c5cadb]"></div>
+      </div>
+      <div class="text-center">
+        <span class="font-noto font-bold text-base text-jtbf-red tracking-widest block">履歴</span>
+        <h3 class="font-shippori font-extrabold text-[32px] sm:text-[36px] text-[#262626] mt-1">更新履歴</h3>
+        <div class="w-16 h-0.5 bg-jtbf-navy mx-auto mt-2"></div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-10 font-noto text-[18px] sm:text-[20px] text-[#111]">
+        <ol class="relative" style="list-style: none; margin: 0; padding: 0;">
+          <li class="relative flex items-center" style="padding-left: 36px; margin-bottom: 18px;">
+            <span aria-hidden="true" style="position: absolute; left: 7px; top: 50%; bottom: -18px; width: 2.5px; background: #2e3170;"></span>
+            <span aria-hidden="true" style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; border-radius: 9999px; background: #a93226; border: 2.5px solid #2e3170; box-sizing: border-box; z-index: 1;"></span>
+            <div class="flex items-center flex-wrap" style="gap: 12px;">
+              <span>2023年9月13日　再改訂</span>
+              <span style="background: #a93226; color: #ffffff; font-size: 13px; font-weight: 700; padding: 2px 10px; line-height: 1.4; border-radius: 2px;">最新</span>
+            </div>
+          </li>
+          <li class="relative flex items-center" style="padding-left: 36px; margin-bottom: 18px;">
+            <span aria-hidden="true" style="position: absolute; left: 7px; top: 0; bottom: -18px; width: 2.5px; background: #2e3170;"></span>
+            <span aria-hidden="true" style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; border-radius: 9999px; background: #ffffff; border: 2.5px solid #2e3170; box-sizing: border-box; z-index: 1;"></span>
+            <span>2021年10月1日　再改訂</span>
+          </li>
+          <li class="relative flex items-center" style="padding-left: 36px; margin-bottom: 18px;">
+            <span aria-hidden="true" style="position: absolute; left: 7px; top: 0; bottom: -18px; width: 2.5px; background: #2e3170;"></span>
+            <span aria-hidden="true" style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; border-radius: 9999px; background: #ffffff; border: 2.5px solid #2e3170; box-sizing: border-box; z-index: 1;"></span>
+            <span>2017年7月1日　再改訂</span>
+          </li>
+          <li class="relative flex items-center" style="padding-left: 36px; margin-bottom: 18px;">
+            <span aria-hidden="true" style="position: absolute; left: 7px; top: 0; bottom: -18px; width: 2.5px; background: #2e3170;"></span>
+            <span aria-hidden="true" style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; border-radius: 9999px; background: #ffffff; border: 2.5px solid #2e3170; box-sizing: border-box; z-index: 1;"></span>
+            <span>2014年3月26日　再改訂</span>
+          </li>
+          <li class="relative flex items-center" style="padding-left: 36px; margin-bottom: 18px;">
+            <span aria-hidden="true" style="position: absolute; left: 7px; top: 0; bottom: -18px; width: 2.5px; background: #2e3170;"></span>
+            <span aria-hidden="true" style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; border-radius: 9999px; background: #ffffff; border: 2.5px solid #2e3170; box-sizing: border-box; z-index: 1;"></span>
+            <span>2013年12月4日　再改訂</span>
+          </li>
+          <li class="relative flex items-center" style="padding-left: 36px; margin-bottom: 18px;">
+            <span aria-hidden="true" style="position: absolute; left: 7px; top: 0; bottom: -18px; width: 2.5px; background: #2e3170;"></span>
+            <span aria-hidden="true" style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; border-radius: 9999px; background: #ffffff; border: 2.5px solid #2e3170; box-sizing: border-box; z-index: 1;"></span>
+            <span>2007年10月1日　改訂</span>
+          </li>
+          <li class="relative flex items-center" style="padding-left: 36px;">
+            <span aria-hidden="true" style="position: absolute; left: 7px; top: 0; bottom: 50%; width: 2.5px; background: #2e3170;"></span>
+            <span aria-hidden="true" style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; border-radius: 9999px; background: #ffffff; border: 2.5px solid #2e3170; box-sizing: border-box; z-index: 1;"></span>
+            <span>2003年7月25日　制定</span>
+          </li>
+        </ol>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-jtbf-navy text-white mt-auto">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-9 flex flex-col md:flex-row justify-between items-start gap-8">
+      <div class="space-y-1.5 text-white/95">
+        <p class="font-noto font-bold text-[16px] text-white">日タイ・ビジネスフォーラム 事務局</p>
+        <p class="font-noto text-[14px] sm:text-[15px] leading-relaxed">
+          〒101-0051 東京都千代田区神田神保町1-15 内山ビル4階（日本タイ協会気付）
+        </p>
+        <p class="font-noto text-[14px] sm:text-[15px]">
+          事務局長 野澤 俊夫　E-mail: <a href="mailto:jtbfjimukyoku@gmail.com"
+            class="hover:underline">jtbfjimukyoku@gmail.com</a>
+        </p>
+        <p class="font-noto text-[12px] text-white/70 pt-2">
+          Copyright © Since 2005 Japan-Thailand Business Forum. All Rights Reserved.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-[14px] font-noto">
+        <a href="rules.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">規約</a>
+        <a href="privacy.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">個人情報の取扱い</a>
+        <a href="help.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">このページの使い方解説</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING BACK TO TOP BUTTON -->
+  <button id="back-to-top"
+    class="fixed bottom-6 right-6 z-40 bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white border-2 border-jtbf-navy px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-noto font-bold text-[13px] sm:text-[14px] transition-all duration-300 opacity-0 translate-y-4 pointer-events-none focus:outline-none focus:ring-2 focus:ring-jtbf-royal"
+    aria-label="ページの一番上へ戻る">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+    </svg>
+    <span>ページ上部へ</span>
+  </button>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/polish.js"></script>
+</body>
+
+</html>
+

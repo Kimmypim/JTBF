@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>メッセージ【完了】 | 日タイ・ビジネスフォーラム (JTBF)</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700;800&family=Zen+Old+Mincho:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+
+  <style>
+    /* Font size scaling */
+    html.text-size-standard { font-size: 16px; }
+    html.text-size-large { font-size: 18px; }
+    html.text-size-xlarge { font-size: 20px; }
+  </style>
+</head>
+<body class="bg-white font-noto text-jtbf-darkText antialiased min-h-screen flex flex-col selection:bg-jtbf-royal selection:text-white">
+
+  <!-- 1. TOP BAR -->
+  <header class="bg-jtbf-navy text-white text-sm">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[54px] flex items-center justify-between">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="text-[13px] sm:text-[14px] font-normal text-white/90 whitespace-nowrap">文字サイズ</span>
+        <div class="inline-flex items-center gap-1.5" role="group" aria-label="Font size controls">
+          <button id="btn-size-standard" class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded bg-white text-jtbf-navy border-2 border-white transition-all shadow-sm">
+            標準
+          </button>
+          <button id="btn-size-large" class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            大
+          </button>
+          <button id="btn-size-xlarge" class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all">
+            特大
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#english" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+          <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+          <span class="text-[15.8px] font-medium underline">EN</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. LOGIN STATUS BAR -->
+  <div class="bg-[#fbf4f3] border-b border-[#eed9d6]">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 text-sm sm:text-base">
+      <div class="flex items-center gap-2 text-[#262626]">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        <span class="text-[15px] sm:text-[16px]">会員ページ　ログイン中：</span>
+        <span class="font-bold text-[15px] sm:text-[16px] text-jtbf-navy">野澤 俊夫</span>
+        <span class="text-slate-600 text-[14px] sm:text-[15px]">様（事務局・教育労働委員会）</span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="logout-btn" class="bg-white hover:bg-jtbf-red hover:text-white text-jtbf-red font-bold text-[14px] sm:text-[15px] px-3.5 py-1.5 rounded-lg border-2 border-jtbf-red transition-all shadow-xs">
+          ログアウト
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. BRAND HEADER -->
+  <div class="bg-white border-b-[3px] border-[#3b4183]">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3.5 group">
+        <div class="w-[50px] sm:w-[61px] h-[48px] sm:h-[58px] flex-shrink-0">
+          <img src="../assets/logo.png" alt="日タイ・ビジネスフォーラム ロゴ" class="w-full h-full object-contain">
+        </div>
+        <div class="flex flex-col justify-center">
+          <h1 class="font-zen font-bold text-[19px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px] leading-tight group-hover:text-jtbf-royal transition-colors">
+            日タイ・ビジネスフォーラム
+          </h1>
+          <p class="font-noto text-[11px] sm:text-[13px] text-slate-500 tracking-[1.5px] sm:tracking-[1.97px] mt-0.5">
+            JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+          </p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="inline-flex items-center justify-center border-2 border-[#3b4183] hover:bg-[#3b4183] hover:text-white text-[#3b4183] font-bold text-[15px] sm:text-[16px] px-4 py-2.5 rounded transition-all">
+          ホームページ･トップ
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. BREADCRUMB -->
+  <div class="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-2">
+    <a href="../member/member.html" class="inline-flex items-center gap-2 text-jtbf-navy hover:text-jtbf-royal font-medium transition-colors">
+      <img src="../assets/icon-arrow-left.svg" alt="" class="w-5 h-5">
+      <span class="text-[17px] sm:text-[19px]">戻る</span>
+      <span class="text-slate-400 text-sm">/</span>
+      <span class="text-sm sm:text-base text-slate-600">メッセージ送信（完了）</span>
+    </a>
+  </div>
+
+  <!-- 5. MAIN FORM AREA (BIG GRAY CARD CONTAINER) -->
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 pb-16 flex flex-col items-center">
+    
+    <div class="w-full max-w-[800px] bg-gradient-to-b from-white to-[#e6e8f4] border border-[#d6dae6]/60 rounded-xl p-5 sm:p-8 shadow-sm space-y-6">
+
+      <!-- STEPPER (1 入力 [完了] -> 2 確認 [完了] -> 3 完了 [完了・アクティブ]) -->
+      <div class="jtbf-stepper flex items-center justify-center gap-3 sm:gap-4 overflow-x-auto py-1">
+        <!-- Step 1 (Completed) -->
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-jtbf-navy border-2 border-jtbf-navy text-white font-noto font-bold flex items-center justify-center shadow-xs">
+            <img src="../assets/icon-step-check.svg" alt="Completed" class="w-4 h-4 object-contain">
+          </div>
+          <span class="font-noto font-normal text-base text-jtbf-darkText">入力</span>
+        </div>
+
+        <!-- Connecting Line 1 -->
+        <div class="w-12 sm:w-28 h-[2px] bg-jtbf-navy"></div>
+
+        <!-- Step 2 (Completed) -->
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-jtbf-navy border-2 border-jtbf-navy text-white font-noto font-bold flex items-center justify-center shadow-xs">
+            <img src="../assets/icon-step-check.svg" alt="Completed" class="w-4 h-4 object-contain">
+          </div>
+          <span class="font-noto font-normal text-base text-jtbf-darkText">確認</span>
+        </div>
+
+        <!-- Connecting Line 2 -->
+        <div class="w-12 sm:w-28 h-[2px] bg-jtbf-navy"></div>
+
+        <!-- Step 3 (Completed & Active) -->
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-jtbf-navy border-2 border-jtbf-navy text-white font-noto font-bold flex items-center justify-center shadow-xs">
+            <img src="../assets/icon-step-check.svg" alt="Completed" class="w-4 h-4 object-contain">
+          </div>
+          <span class="font-noto font-bold text-base text-jtbf-darkText">完了</span>
+        </div>
+      </div>
+
+      <!-- SUCCESS BANNER -->
+      <div class="flex flex-col items-center text-center space-y-3 pt-1">
+        <!-- Large Green Check Circle -->
+        <div class="w-16 h-16 rounded-full bg-[#ddf1e5] flex items-center justify-center shadow-inner">
+          <img src="../assets/icon-success-large.svg" alt="Success" class="w-8 h-8 object-contain">
+        </div>
+
+        <h2 class="font-noto font-bold text-2xl sm:text-[26px] text-jtbf-darkText tracking-tight leading-snug">
+          メッセージの送信に成功しました
+        </h2>
+
+        <p class="font-noto text-sm sm:text-base text-jtbf-subText max-w-[540px] leading-relaxed">
+          メッセージは送信先に届きました。お読みいただき、ご返信いただくまでにお時間をいただく場合がございます。
+        </p>
+      </div>
+
+      <!-- RECEIPT / SENT SUMMARY CARD (送信した内容) -->
+      <div class="max-w-[640px] w-full mx-auto space-y-4">
+        
+        <div class="bg-white border border-jtbf-borderCard rounded-lg p-5 shadow-sm">
+          
+          <h3 class="font-noto font-bold text-base text-jtbf-darkText mb-3">
+            送信した内容
+          </h3>
+
+          <div class="divide-y divide-[#e3e6f0]">
+            <!-- Row 1: 氏名 -->
+            <div class="py-3 flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-4">
+              <span class="w-[140px] shrink-0 font-noto font-bold text-sm text-jtbf-subText">氏名</span>
+              <p id="receipt-name" class="flex-1 font-noto text-[15px] text-jtbf-darkText">
+                江戸川コナン
+              </p>
+            </div>
+
+            <!-- Row 2: カテゴリー -->
+            <div class="py-3 flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-4">
+              <span class="w-[140px] shrink-0 font-noto font-bold text-sm text-jtbf-subText">カテゴリー</span>
+              <p id="receipt-category" class="flex-1 font-noto text-[15px] text-jtbf-darkText">
+                委員会報告
+              </p>
+            </div>
+
+            <!-- Row 3: 委員会名 -->
+            <div id="receipt-committee-row" class="py-3 flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-4">
+              <span class="w-[140px] shrink-0 font-noto font-bold text-sm text-jtbf-subText">委員会名</span>
+              <p id="receipt-committee" class="flex-1 font-noto text-[15px] text-jtbf-darkText">
+                バンコク支部
+              </p>
+            </div>
+
+            <!-- Row 4: タイトル -->
+            <div class="py-3 flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-4">
+              <span class="w-[140px] shrink-0 font-noto font-bold text-sm text-jtbf-subText">タイトル</span>
+              <p id="receipt-title" class="flex-1 font-noto text-[15px] text-jtbf-darkText font-medium">
+                10月度運営委員会のご案内
+              </p>
+            </div>
+
+            <!-- Row 5: コメント -->
+            <div class="py-3 flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-4">
+              <span class="w-[140px] shrink-0 font-noto font-bold text-sm text-jtbf-subText">コメント</span>
+              <div id="receipt-comment" class="flex-1 font-noto text-[15px] text-jtbf-darkText leading-relaxed whitespace-pre-wrap">1）俺は高校生探偵、工藤新一。小さくなっても頭脳は同じ！迷宮なしの名探偵！
+　　真実はいつもひとつ！</div>
+            </div>
+
+            <!-- Row 6: 添付ファイル -->
+            <div id="receipt-attachment-row" class="py-3 flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-4">
+              <span class="w-[140px] shrink-0 font-noto font-bold text-sm text-jtbf-subText">添付ファイル</span>
+              <p id="receipt-filename" class="flex-1 font-noto text-[15px] text-jtbf-darkText">
+                26年度第2回運営委員会_次第.png
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ACTIONS BAR (CLOSE BUTTON) -->
+        <div class="pt-2 flex items-center justify-start">
+          <a href="../member/member.html" class="inline-flex items-center justify-center bg-white hover:bg-[#3b4183] border-2 border-[#3b4183] text-[#3b4183] hover:text-white font-bold text-base h-11 px-6 rounded-[6px] transition-all shadow-xs">
+            閉じる
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- 6. COMPACT FOOTER -->
+  <footer class="bg-[#2e3170] text-white py-6 border-t border-slate-700/30">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-[11px]">
+      <div>
+        <p class="font-bold text-white text-[12px]">日タイ・ビジネスフォーラム事務局</p>
+        <p class="text-[#d6d8ec] mt-0.5">受付：平日 10:00〜17:00　事務局長 野澤 俊夫</p>
+      </div>
+
+      <div>
+        <a href="../info/rules.html" class="text-[#d6d8ec] underline underline-offset-2 hover:text-white transition-colors">
+          個人情報の扱い　／　サイトのご利用について
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Button -->
+  <button id="back-to-top" class="fixed bottom-6 right-6 z-40 bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white border-2 border-jtbf-navy px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-noto font-bold text-[13px] sm:text-[14px] transition-all duration-300 opacity-0 translate-y-4 pointer-events-none focus:outline-none focus:ring-2 focus:ring-jtbf-royal" aria-label="ページの一番上へ戻る">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
+    <span>ページ上部へ</span>
+  </button>
+
+  <script src="../js/app.js"></script>
+  <script>
+    // Load sent data from sessionStorage if available
+    document.addEventListener('DOMContentLoaded', () => {
+      const storedData = sessionStorage.getItem('jtbf-msg-draft');
+      if (storedData) {
+        try {
+          const data = JSON.parse(storedData);
+          if (data.name) document.getElementById('receipt-name').textContent = data.name;
+          if (data.category) {
+            document.getElementById('receipt-category').textContent = data.category;
+            const commRow = document.getElementById('receipt-committee-row');
+            if (commRow) {
+              commRow.style.display = (data.category === '委員会報告' && data.committee) ? '' : 'none';
+            }
+          }
+          if (data.committee) document.getElementById('receipt-committee').textContent = data.committee;
+          if (data.title) document.getElementById('receipt-title').textContent = data.title;
+          if (data.comment) document.getElementById('receipt-comment').textContent = data.comment;
+          const attachRow = document.getElementById('receipt-attachment-row');
+          if (data.filename) {
+            if (attachRow) attachRow.style.display = '';
+            document.getElementById('receipt-filename').textContent = data.filename;
+          } else if (attachRow) {
+            attachRow.style.display = 'none';
+          }
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      // Cleanup draft on return to member page
+      document.querySelector('a[href="../member/member.html"]')?.addEventListener('click', () => {
+        sessionStorage.removeItem('jtbf-msg-draft');
+      });
+    });
+  </script>
+  <script src="../js/polish.js"></script>
+</body>
+</html>
+
+

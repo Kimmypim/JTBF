@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>画像のアップロード ─ 編集状態 | JTBF 事務局管理</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .gallery-item {
+      transition: transform 250ms ease, box-shadow 250ms ease;
+    }
+    .gallery-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(46, 49, 112, 0.1);
+    }
+    .kebab-btn {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      color: #666;
+      cursor: pointer;
+      transition: background 200ms ease;
+    }
+    .kebab-btn:hover {
+      background: #2e3170;
+      color: #ffffff;
+    }
+    .kebab-menu {
+      display: none;
+      position: absolute;
+      right: 8px;
+      top: 36px;
+      background: #ffffff;
+      border: 1px solid #c9cce0;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(26, 31, 77, 0.18);
+      z-index: 30;
+      min-width: 120px;
+      padding: 6px;
+    }
+    .kebab-menu.show {
+      display: block;
+    }
+    .kebab-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #2c3168;
+      border-radius: 6px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      transition: background 150ms ease;
+    }
+    .kebab-menu-item:hover {
+      background: #2e3170;
+      color: #ffffff;
+    }
+    .kebab-menu-item.danger {
+      color: #b02a2a;
+    }
+    .kebab-menu-item.danger:hover {
+      background: #b02a2a;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="fs-normal min-h-screen flex flex-col bg-white">
+
+<!-- ═══════════════════════════════════════════════════
+     1. TOP BAR
+════════════════════════════════════════════════════ -->
+<div class="bg-[#2f3270] text-white flex items-center px-6 h-[54px] text-sm">
+  <div class="max-w-[1280px] w-full mx-auto flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <span class="text-white text-sm">文字サイズ</span>
+      <button onclick="setFontSize('normal')" id="fs-normal"
+        class="h-9 px-3.5 rounded bg-white text-[#2f3270] font-bold text-sm border-2 border-white transition-colors duration-200">
+        標準
+      </button>
+      <button onclick="setFontSize('large')" id="fs-large"
+        class="h-9 px-3 rounded text-white font-bold text-sm border-2 border-white hover:bg-white/10 transition-colors duration-200">
+        大
+      </button>
+      <button onclick="setFontSize('xlarge')" id="fs-xlarge"
+        class="h-9 px-3.5 rounded text-white font-bold text-sm border-2 border-white hover:bg-white/10 transition-colors duration-200">
+        特大
+      </button>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href="../index.html" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+        <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+        <span class="text-[15.8px] font-medium underline">EN</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     2. LOGIN BAR
+════════════════════════════════════════════════════ -->
+<div class="bg-[#fbf4f3] border-b border-[#eed9d6] h-[55px] flex items-center px-6">
+  <div class="max-w-[1280px] w-full mx-auto flex items-center justify-between text-[15px] sm:text-[16px] text-[#262626]">
+    <div class="flex items-center gap-1.5 flex-wrap">
+      <span>会員ページ　ログイン中：</span>
+      <strong class="font-bold">野澤 俊夫 様</strong>
+      <span class="text-gray-600">（事務局・教育労働委員会）</span>
+    </div>
+    <button onclick="doLogout()"
+      class="bg-white hover:bg-[#b2352b] hover:text-white text-[#b2352b] font-bold text-[14px] sm:text-[15px] px-3.5 py-1.5 rounded-lg border-2 border-[#b2352b] transition-colors duration-200 shadow-xs">
+      ログアウト
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     3. HEADER
+════════════════════════════════════════════════════ -->
+<header class="bg-white border-b-[3px] border-[#3b4183] py-4 px-6">
+  <div class="max-w-[1280px] w-full mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <!-- Logo & Title -->
+    <a href="../index.html" class="flex items-center gap-3.5 text-inherit no-underline">
+      <img src="../assets/logo.png" alt="JTBF Logo" class="w-[58px] h-[58px] object-contain flex-shrink-0" />
+      <div>
+        <div class="font-mincho font-bold text-[22px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px]">
+          日タイ・ビジネスフォーラム
+        </div>
+        <div class="text-[13px] sm:text-[14px] text-[#514e5e] tracking-[1.97px] font-normal">
+          JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+        </div>
+      </div>
+    </a>
+
+    <!-- Top Navigation Buttons -->
+    <div class="flex items-center gap-3">
+      <a href="../message/message-compose.html"
+        class="border-2 border-[#3b4183] text-[#3b4183] hover:bg-[#3b4183] hover:text-white font-bold text-[15.8px] h-[46px] px-4 rounded flex items-center gap-2 transition-colors duration-200">
+        <img src="../assets/mail.png" alt="Mail" class="w-[22px] h-[22px] object-contain" />
+        <span>メッセージ送信</span>
+      </a>
+      <a href="../index.html"
+        class="border-2 border-[#3b4183] text-[#3b4183] hover:bg-[#3b4183] hover:text-white font-bold text-[15.8px] h-[46px] px-4 rounded flex items-center justify-center transition-colors duration-200">
+        ホームページ･トップ
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════
+     4. BREADCRUMB / BACK
+════════════════════════════════════════════════════ -->
+<div class="bg-white border-b border-gray-200">
+  <div class="max-w-[1280px] w-full mx-auto px-6 py-3 flex items-center gap-3 text-sm">
+    <a href="admin.html" class="inline-flex items-center gap-1 text-[#2c3168] font-bold hover:underline transition-colors">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      戻る
+    </a>
+    <span class="text-gray-300">|</span>
+    <a href="admin.html" class="text-gray-500 hover:text-jtbf-navy hover:underline">事務局管理</a>
+    <span class="text-gray-400">〉</span>
+    <a href="admin-gallery.html" class="text-gray-500 hover:text-jtbf-navy hover:underline">画像のアップロード</a>
+    <span class="text-gray-400">〉</span>
+    <span class="text-jtbf-navy font-bold">作品情報の編集</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     5. MAIN WORKSPACE (Figma 1712:7454)
+════════════════════════════════════════════════════ -->
+<main class="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-8">
+
+  <!-- Big Grey Canvas Container (Figma node 1712:7454 / Vector fill=#F5F5F5) -->
+  <div class="w-full bg-[#f5f5f5] border border-gray-200/90 rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-sm space-y-8">
+
+    <!-- Header Area inside grey canvas -->
+    <div>
+      <div class="flex items-center gap-3 mb-2">
+        <div class="bg-[#2e3170] w-[3.5px] h-[32px] rounded-[6px]"></div>
+        <h1 class="font-bold text-[26px] text-[#2b3166] tracking-wide">
+          画像のアップロード
+        </h1>
+      </div>
+      <p class="text-[13px] text-[#777] pl-4">
+        トップページのスライドギャラリーに掲載する画像を1枚登録します。右側にアップロード履歴を表示します。
+      </p>
+    </div>
+
+    <!-- 2-Column Grid: Upload Card (Left) + Upload History (Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- ─────────────────────────── LEFT: UPLOAD CARD (4 cols) ─── -->
+      <div class="lg:col-span-4 bg-white border border-[#d2d5da] rounded-[16px] p-6 shadow-xs">
+
+        <!-- Title -->
+        <div class="flex items-center gap-2 mb-4 pb-2 border-b border-gray-100">
+          <div class="bg-[#2e3170] w-[3px] h-[20px] rounded-[6px]"></div>
+          <h2 class="font-bold text-[18px] text-[#333]">画像を追加</h2>
+        </div>
+
+        <form id="gallery-upload-form" onsubmit="handleUploadSubmit(event)" class="space-y-4">
+
+          <!-- Drop zone -->
+          <div class="relative border-2 border-dashed border-[#c5cadb] rounded-[12px] p-5 text-center bg-[#fafafc] hover:bg-white hover:border-[#3b4183] transition-colors cursor-pointer"
+               onclick="document.getElementById('gallery-file-input').click()">
+
+            <!-- 1枚のみ Badge -->
+            <span class="absolute top-3 right-3 bg-[#2e3170] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+              1枚のみ
+            </span>
+
+            <div class="w-12 h-12 mx-auto mb-2 flex items-center justify-center rounded-full bg-[#eef0fa]">
+              <img src="../assets/icon-gallery-upload.svg" alt="" class="w-6 h-6" />
+            </div>
+
+            <p class="font-bold text-[13px] text-[#333] mb-1">
+              画像を1枚ドラッグ＆ドロップ
+            </p>
+            <p class="text-[11px] text-[#777]">
+              またはクリックして1枚を選択（JPG・PNG）
+            </p>
+
+            <input type="file" id="gallery-file-input" accept="image/png, image/jpeg" class="hidden" onchange="handleFileSelect(this)" />
+          </div>
+
+          <!-- Preview box -->
+          <div id="file-preview-wrap" class="hidden">
+            <div class="relative rounded-lg overflow-hidden border border-gray-200">
+              <img id="file-preview-img" src="" alt="プレビュー" class="w-full h-36 object-cover" />
+              <button type="button" onclick="clearSelectedFile()"
+                class="absolute top-1.5 right-1.5 bg-black/60 hover:bg-black text-white text-xs px-2 py-1 rounded">
+                ✕ 取消
+              </button>
+            </div>
+            <p id="file-name-label" class="text-xs text-gray-500 mt-1 truncate"></p>
+          </div>
+
+          <!-- Form fields -->
+          <div>
+            <label class="block font-bold text-[12px] text-[#3b4183] mb-1">作品名</label>
+            <input type="text" id="artwork-title" required placeholder="例：チャオプラヤー川の夕景"
+              class="w-full px-3.5 py-2.5 text-[13px] border border-[#d2d5da] rounded-[6px] focus:outline-none focus:border-[#3b4183] transition-colors bg-white" />
+          </div>
+
+          <div>
+            <label class="block font-bold text-[12px] text-[#3b4183] mb-1">製作者</label>
+            <input type="text" id="artwork-author" required placeholder="例：山田 花子"
+              class="w-full px-3.5 py-2.5 text-[13px] border border-[#d2d5da] rounded-[6px] focus:outline-none focus:border-[#3b4183] transition-colors bg-white" />
+          </div>
+
+          <!-- Submit button -->
+          <button type="submit"
+            class="w-full bg-[#2e3170] hover:bg-[#3b4088] text-white font-bold text-[14px] py-3 rounded-[6px] transition-colors shadow-xs">
+            アップロードする
+          </button>
+        </form>
+
+      </div>
+
+      <!-- ─────────────────────────── RIGHT: HISTORY (8 cols) ─── -->
+      <div class="lg:col-span-8 space-y-4">
+
+        <!-- History Title Bar -->
+        <div class="flex items-center justify-between pb-2 border-b border-gray-200">
+          <div class="flex items-center gap-2">
+            <div class="bg-[#2e3170] w-[3px] h-[20px] rounded-[6px]"></div>
+            <h2 class="font-bold text-[18px] text-[#333]">アップロード履歴</h2>
+          </div>
+          <span id="history-count" class="text-[12px] text-[#777] font-medium">6件</span>
+        </div>
+
+        <!-- 3-Column Gallery Grid -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+
+          <!-- Card 1: INLINE EDIT MODE (Exact match to Figma Node 1712:7454) -->
+          <div class="gallery-item bg-white rounded-[12px] border-2 border-[#3b4183] p-3 shadow-md relative flex flex-col justify-between" id="card-edit-1" data-id="1">
+            <div>
+              <div class="relative h-[120px] rounded-lg overflow-hidden bg-gray-100 mb-2.5">
+                <img src="../assets/gallery-benchasiri.png" alt="Benchasiri park" class="w-full h-full object-cover" />
+                <span class="absolute top-1.5 left-1.5 bg-[#3b4183] text-white text-[9px] font-bold px-1.5 py-0.5 rounded">編集編集中</span>
+              </div>
+
+              <!-- Editable Inputs matching Figma 1712:7528, 1712:7529 -->
+              <div class="space-y-1.5">
+                <div>
+                  <textarea id="edit-title-1" rows="2"
+                    class="w-full bg-[#fafafa] border border-[#ebebeb] focus:border-[#3b4183] focus:bg-white rounded-[3px] px-2 py-1 text-[13px] font-bold text-[#333] leading-snug resize-none focus:outline-none transition-colors">Benchasiri park, Bangkok</textarea>
+                </div>
+                <div>
+                  <input type="text" id="edit-author-1" value="sketched by H. Murata"
+                    class="w-full bg-[#fafafa] border border-[#ebebeb] focus:border-[#3b4183] focus:bg-white rounded-[3px] px-2 py-0.5 text-[12px] text-[#777] focus:outline-none transition-colors" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer row with Date and Cancel/Save buttons (Figma 1712:7530, 1712:7535, 1712:7537) -->
+            <div class="mt-2 pt-2 border-t border-gray-100 flex items-center justify-between">
+              <input type="text" id="edit-date-1" value="2026.10.24"
+                class="w-[74px] bg-[#fafafa] border border-[#ebebeb] rounded-[3px] px-1 py-0.5 text-[11px] text-[#777] focus:outline-none" />
+
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="cancelInlineEdit(1)"
+                  class="bg-white hover:bg-[#3b4183] hover:text-white border-[1.5px] border-[#3b4183] text-[#3b4183] text-[9px] font-bold px-2 py-0.5 rounded-[5px] transition-colors">
+                  キャンセル
+                </button>
+                <button type="button" onclick="saveInlineEdit(1)"
+                  class="bg-[#3b4183] hover:bg-[#323773] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-[5px] transition-colors shadow-xs">
+                  保存
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="gallery-item bg-white rounded-[12px] border border-[#d2d5da] p-3 shadow-xs relative flex flex-col justify-between" id="card-view-2" data-id="2">
+            <div>
+              <div class="relative h-[120px] rounded-lg overflow-hidden bg-gray-100 mb-2.5">
+                <img src="../assets/gallery-phromphong.png" alt="Phromphong BTS" class="w-full h-full object-cover" />
+                <button class="kebab-btn absolute top-1.5 right-1.5 bg-white/80 hover:bg-white" onclick="toggleMenu(event, 'menu-2')">⋮</button>
+                <div id="menu-2" class="kebab-menu">
+                  <button class="kebab-menu-item" onclick="switchToInlineEdit(2)">
+                    <img src="../assets/icon-gallery-edit.svg" alt="" class="w-4 h-4" /> 編集
+                  </button>
+                  <button class="kebab-menu-item danger" onclick="deleteItem(2)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    削除
+                  </button>
+                </div>
+              </div>
+              <h3 class="font-bold text-[13px] text-[#333] leading-snug">Phromphong BTS station and Sukhumvit Rd.</h3>
+              <p class="text-[12px] text-[#777] mt-0.5">sketched by H. Murata</p>
+            </div>
+            <p class="text-[11px] text-[#999] mt-2 pt-2 border-t border-gray-100">2026.10.12</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="gallery-item bg-white rounded-[12px] border border-[#d2d5da] p-3 shadow-xs relative flex flex-col justify-between" id="card-view-3" data-id="3">
+            <div>
+              <div class="relative h-[120px] rounded-lg overflow-hidden bg-gray-100 mb-2.5">
+                <img src="../assets/gallery-mahachai.png" alt="Mahachai" class="w-full h-full object-cover" />
+                <button class="kebab-btn absolute top-1.5 right-1.5 bg-white/80 hover:bg-white" onclick="toggleMenu(event, 'menu-3')">⋮</button>
+                <div id="menu-3" class="kebab-menu">
+                  <button class="kebab-menu-item" onclick="switchToInlineEdit(3)">
+                    <img src="../assets/icon-gallery-edit.svg" alt="" class="w-4 h-4" /> 編集
+                  </button>
+                  <button class="kebab-menu-item danger" onclick="deleteItem(3)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    削除
+                  </button>
+                </div>
+              </div>
+              <h3 class="font-bold text-[14px] text-[#333] leading-snug">Mahachai in Samut Sakhon</h3>
+              <p class="text-[12px] text-[#777] mt-0.5">sketched by H. Murata</p>
+            </div>
+            <p class="text-[11px] text-[#999] mt-2 pt-2 border-t border-gray-100">2026.10.24</p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="gallery-item bg-white rounded-[12px] border border-[#d2d5da] p-3 shadow-xs relative flex flex-col justify-between" id="card-view-4" data-id="4">
+            <div>
+              <div class="relative h-[120px] rounded-lg overflow-hidden bg-gray-100 mb-2.5">
+                <img src="../assets/gallery-meeting.png" alt="バンコク商工会議所" class="w-full h-full object-cover" />
+                <button class="kebab-btn absolute top-1.5 right-1.5 bg-white/80 hover:bg-white" onclick="toggleMenu(event, 'menu-4')">⋮</button>
+                <div id="menu-4" class="kebab-menu">
+                  <button class="kebab-menu-item" onclick="switchToInlineEdit(4)">
+                    <img src="../assets/icon-gallery-edit.svg" alt="" class="w-4 h-4" /> 編集
+                  </button>
+                  <button class="kebab-menu-item danger" onclick="deleteItem(4)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    削除
+                  </button>
+                </div>
+              </div>
+              <h3 class="font-bold text-[14px] text-[#333] leading-snug">バンコク商工会議所 訪問</h3>
+              <p class="text-[12px] text-[#777] mt-0.5">野澤 俊夫</p>
+            </div>
+            <p class="text-[11px] text-[#999] mt-2 pt-2 border-t border-gray-100">2026.10.24</p>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="gallery-item bg-white rounded-[12px] border border-[#d2d5da] p-3 shadow-xs relative flex flex-col justify-between" id="card-view-5" data-id="5">
+            <div>
+              <div class="relative h-[120px] rounded-lg overflow-hidden bg-gray-100 mb-2.5">
+                <img src="../assets/gallery-meeting.png" alt="チェンマイ工場見学" class="w-full h-full object-cover" />
+                <button class="kebab-btn absolute top-1.5 right-1.5 bg-white/80 hover:bg-white" onclick="toggleMenu(event, 'menu-5')">⋮</button>
+                <div id="menu-5" class="kebab-menu">
+                  <button class="kebab-menu-item" onclick="switchToInlineEdit(5)">
+                    <img src="../assets/icon-gallery-edit.svg" alt="" class="w-4 h-4" /> 編集
+                  </button>
+                  <button class="kebab-menu-item danger" onclick="deleteItem(5)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    削除
+                  </button>
+                </div>
+              </div>
+              <h3 class="font-bold text-[14px] text-[#333] leading-snug">チェンマイ工場見学</h3>
+              <p class="text-[12px] text-[#777] mt-0.5">野澤 俊夫</p>
+            </div>
+            <p class="text-[11px] text-[#999] mt-2 pt-2 border-t border-gray-100">2026.10.24</p>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="gallery-item bg-white rounded-[12px] border border-[#d2d5da] p-3 shadow-xs relative flex flex-col justify-between" id="card-view-6" data-id="6">
+            <div>
+              <div class="relative h-[120px] rounded-lg overflow-hidden bg-gray-100 mb-2.5">
+                <img src="../assets/gallery-meeting.png" alt="教育労働委員会 定例会" class="w-full h-full object-cover" />
+                <button class="kebab-btn absolute top-1.5 right-1.5 bg-white/80 hover:bg-white" onclick="toggleMenu(event, 'menu-6')">⋮</button>
+                <div id="menu-6" class="kebab-menu">
+                  <button class="kebab-menu-item" onclick="switchToInlineEdit(6)">
+                    <img src="../assets/icon-gallery-edit.svg" alt="" class="w-4 h-4" /> 編集
+                  </button>
+                  <button class="kebab-menu-item danger" onclick="deleteItem(6)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    削除
+                  </button>
+                </div>
+              </div>
+              <h3 class="font-bold text-[14px] text-[#333] leading-snug">教育労働委員会 定例会</h3>
+              <p class="text-[12px] text-[#777] mt-0.5">野澤 俊夫</p>
+            </div>
+            <p class="text-[11px] text-[#999] mt-2 pt-2 border-t border-gray-100">2026.10.24</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════
+     6. FOOTER
+════════════════════════════════════════════════════ -->
+<footer class="bg-[#2e3170] text-white mt-auto h-[86px] flex items-center px-6">
+  <div class="max-w-[1280px] w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]">
+    <div>
+      <p class="font-bold text-white leading-[20.9px]">日タイ・ビジネスフォーラム事務局</p>
+      <p class="text-[#d6d8ec] leading-[20.9px]">受付：平日 10:00〜17:00　事務局長 野澤 俊夫</p>
+    </div>
+    <div>
+      <a href="../info/rules.html" class="text-[#d6d8ec] hover:text-white underline transition-colors">
+        個人情報の扱い　／　サイトのご利用について
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+  class="fixed bottom-6 right-6 z-40 bg-white hover:bg-[#3b4183] text-[#3b4183] hover:text-white border-2 border-jtbf-navy px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-noto font-bold text-[13px] sm:text-[14px] transition-all duration-300 opacity-0 translate-y-4 pointer-events-none focus:outline-none focus:ring-2 focus:ring-jtbf-royal cursor-pointer"
+  aria-label="ページの一番上へ戻る">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+  </svg>
+  <span>ページ上部へ</span>
+</button>
+
+<!-- ═══════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════ -->
+<script>
+  let selectedImageDataUrl = null;
+
+  /* ── Font Size Switcher ─── */
+  function setFontSize(size) {
+    document.body.classList.remove('fs-normal', 'fs-large', 'fs-xlarge');
+    document.body.classList.add('fs-' + size);
+    localStorage.setItem('jtbf-font-size', size);
+
+    ['normal', 'large', 'xlarge'].forEach(s => {
+      const btn = document.getElementById('fs-' + s);
+      if (!btn) return;
+      if (s === size) {
+        btn.classList.add('bg-white', 'text-[#2f3270]');
+        btn.classList.remove('text-white');
+      } else {
+        btn.classList.remove('bg-white', 'text-[#2f3270]');
+        btn.classList.add('text-white');
+      }
+    });
+  }
+
+  /* ── Logout ─── */
+  function doLogout() {
+    sessionStorage.removeItem('jtbf-admin-logged-in');
+    sessionStorage.removeItem('jtbf-logged-in');
+    sessionStorage.removeItem('jtbf-user');
+    window.location.href = '../index.html';
+  }
+
+  /* ── File Selection & Preview ─── */
+  function handleFileSelect(input) {
+    if (input.files && input.files[0]) {
+      const file = input.files[0];
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        selectedImageDataUrl = e.target.result;
+        document.getElementById('file-preview-img').src = selectedImageDataUrl;
+        document.getElementById('file-name-label').textContent = file.name + ' (' + (file.size / 1024).toFixed(1) + ' KB)';
+        document.getElementById('file-preview-wrap').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  function clearSelectedFile() {
+    selectedImageDataUrl = null;
+    document.getElementById('gallery-file-input').value = '';
+    document.getElementById('file-preview-wrap').classList.add('hidden');
+  }
+
+  /* ── Handle New Upload ─── */
+  function handleUploadSubmit(e) {
+    e.preventDefault();
+    const title = document.getElementById('artwork-title').value.trim();
+    const author = document.getElementById('artwork-author').value.trim();
+    const imgSrc = selectedImageDataUrl || '../assets/gallery-benchasiri.png';
+
+    const now = new Date();
+    const dateStr = now.getFullYear() + '.' + String(now.getMonth() + 1).padStart(2, '0') + '.' + String(now.getDate()).padStart(2, '0');
+    const newId = Date.now();
+
+    const newCard = document.createElement('div');
+    newCard.className = 'gallery-item bg-white rounded-[12px] border border-[#d2d5da] p-3 shadow-xs relative flex flex-col justify-between';
+    newCard.setAttribute('data-id', newId);
+    newCard.id = `card-view-${newId}`;
+    newCard.innerHTML = `
+      <div>
+        <div class="relative h-[120px] rounded-lg overflow-hidden bg-gray-100 mb-2.5">
+          <img src="${imgSrc}" alt="${title}" class="w-full h-full object-cover" />
+          <button class="kebab-btn absolute top-1.5 right-1.5 bg-white/80 hover:bg-white" onclick="toggleMenu(event, 'menu-${newId}')">⋮</button>
+          <div id="menu-${newId}" class="kebab-menu">
+            <button class="kebab-menu-item" onclick="switchToInlineEdit(${newId})">
+              <img src="../assets/icon-gallery-edit.svg" alt="" class="w-4 h-4" /> 編集
+            </button>
+            <button class="kebab-menu-item danger" onclick="deleteItem(${newId})">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              削除
+            </button>
+          </div>
+        </div>
+        <h3 class="font-bold text-[14px] text-[#333] leading-snug">${title}</h3>
+        <p class="text-[12px] text-[#777] mt-0.5">${author}</p>
+      </div>
+      <p class="text-[11px] text-[#999] mt-2 pt-2 border-t border-gray-100">${dateStr}</p>
+    `;
+
+    const grid = document.getElementById('gallery-grid');
+    grid.insertBefore(newCard, grid.firstChild);
+
+    updateHistoryCount();
+    clearSelectedFile();
+    document.getElementById('artwork-title').value = '';
+    document.getElementById('artwork-author').value = '';
+
+    alert(`作品「${title}」をトップページのスライドギャラリーに登録しました！`);
+  }
+
+  /* ── Kebab Menu Actions ─── */
+  function toggleMenu(event, menuId) {
+    event.stopPropagation();
+    document.querySelectorAll('.kebab-menu').forEach(m => {
+      if (m.id !== menuId) m.classList.remove('show');
+    });
+    const menu = document.getElementById(menuId);
+    if (menu) menu.classList.toggle('show');
+  }
+
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.kebab-menu').forEach(m => m.classList.remove('show'));
+  });
+
+  /* ── Switch to Inline Edit Mode (Figma 1712:7454) ─── */
+  function switchToInlineEdit(id) {
+    const card = document.querySelector(`[data-id="${id}"]`);
+    if (!card) return;
+
+    const title = card.querySelector('h3').textContent.trim();
+    const author = card.querySelector('p.text-\\[12px\\]').textContent.trim();
+    const date = card.querySelector('p.text-\\[11px\\]').textContent.trim();
+    const imgSrc = card.querySelector('img').src;
+
+    card.className = 'gallery-item bg-white rounded-[12px] border-2 border-[#3b4183] p-3 shadow-md relative flex flex-col justify-between';
+    card.innerHTML = `
+      <div>
+        <div class="relative h-[120px] rounded-lg overflow-hidden bg-gray-100 mb-2.5">
+          <img src="${imgSrc}" alt="${title}" class="w-full h-full object-cover" />
+          <span class="absolute top-1.5 left-1.5 bg-[#3b4183] text-white text-[9px] font-bold px-1.5 py-0.5 rounded">編集状態</span>
+        </div>
+        <div class="space-y-1.5">
+          <div>
+            <textarea id="edit-title-${id}" rows="2"
+              class="w-full bg-[#fafafa] border border-[#ebebeb] focus:border-[#3b4183] focus:bg-white rounded-[3px] px-2 py-1 text-[13px] font-bold text-[#333] leading-snug resize-none focus:outline-none transition-colors">${title}</textarea>
+          </div>
+          <div>
+            <input type="text" id="edit-author-${id}" value="${author}"
+              class="w-full bg-[#fafafa] border border-[#ebebeb] focus:border-[#3b4183] focus:bg-white rounded-[3px] px-2 py-0.5 text-[12px] text-[#777] focus:outline-none transition-colors" />
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-t border-gray-100 flex items-center justify-between">
+        <input type="text" id="edit-date-${id}" value="${date}"
+          class="w-[74px] bg-[#fafafa] border border-[#ebebeb] rounded-[3px] px-1 py-0.5 text-[11px] text-[#777] focus:outline-none" />
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="cancelInlineEdit(${id}, '${escapeQuote(title)}', '${escapeQuote(author)}', '${date}', '${imgSrc}')"
+            class="bg-white hover:bg-[#3b4183] hover:text-white border-[1.5px] border-[#3b4183] text-[#3b4183] text-[9px] font-bold px-2 py-0.5 rounded-[5px] transition-colors">
+            キャンセル
+          </button>
+          <button type="button" onclick="saveInlineEdit(${id})"
+            class="bg-[#3b4183] hover:bg-[#323773] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-[5px] transition-colors shadow-xs">
+            保存
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function escapeQuote(str) {
+    return str.replace(/'/g, "\\'");
+  }
+
+  function cancelInlineEdit(id, origTitle, origAuthor, origDate, origImg) {
+    const card = document.querySelector(`[data-id="${id}"]`);
+    if (!card) return;
+    const title = origTitle || 'Benchasiri park, Bangkok';
+    const author = origAuthor || 'sketched by H. Murata';
+    const date = origDate || '2026.10.24';
+    const img = origImg || '../assets/gallery-benchasiri.png';
+
+    restoreCardView(card, id, title, author, date, img);
+  }
+
+  function saveInlineEdit(id) {
+    const card = document.querySelector(`[data-id="${id}"]`);
+    if (!card) return;
+
+    const newTitle = document.getElementById(`edit-title-${id}`).value.trim();
+    const newAuthor = document.getElementById(`edit-author-${id}`).value.trim();
+    const newDate = document.getElementById(`edit-date-${id}`).value.trim();
+    const img = card.querySelector('img').src;
+
+    restoreCardView(card, id, newTitle, newAuthor, newDate, img);
+    alert(`作品「${newTitle}」の変更を保存しました！`);
+  }
+
+  function restoreCardView(card, id, title, author, date, imgSrc) {
+    card.className = 'gallery-item bg-white rounded-[12px] border border-[#d2d5da] p-3 shadow-xs relative flex flex-col justify-between';
+    card.innerHTML = `
+      <div>
+        <div class="relative h-[120px] rounded-lg overflow-hidden bg-gray-100 mb-2.5">
+          <img src="${imgSrc}" alt="${title}" class="w-full h-full object-cover" />
+          <button class="kebab-btn absolute top-1.5 right-1.5 bg-white/80 hover:bg-white" onclick="toggleMenu(event, 'menu-${id}')">⋮</button>
+          <div id="menu-${id}" class="kebab-menu">
+            <button class="kebab-menu-item" onclick="switchToInlineEdit(${id})">
+              <img src="../assets/icon-gallery-edit.svg" alt="" class="w-4 h-4" /> 編集
+            </button>
+            <button class="kebab-menu-item danger" onclick="deleteItem(${id})">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              削除
+            </button>
+          </div>
+        </div>
+        <h3 class="font-bold text-[14px] text-[#333] leading-snug">${title}</h3>
+        <p class="text-[12px] text-[#777] mt-0.5">${author}</p>
+      </div>
+      <p class="text-[11px] text-[#999] mt-2 pt-2 border-t border-gray-100">${date}</p>
+    `;
+  }
+
+  function deleteItem(id) {
+    if (confirm('この画像をスライドギャラリーから削除しますか？')) {
+      const card = document.querySelector(`[data-id="${id}"]`);
+      if (card) {
+        card.remove();
+        updateHistoryCount();
+      }
+    }
+  }
+
+  function updateHistoryCount() {
+    const total = document.querySelectorAll('#gallery-grid > div').length;
+    document.getElementById('history-count').textContent = total + '件';
+  }
+
+  /* ── Back to Top ─── */
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('back-to-top');
+    if (!btn) return;
+    if (window.scrollY > 300) {
+      btn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      btn.classList.add('opacity-100', 'translate-y-0');
+    } else {
+      btn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      btn.classList.remove('opacity-100', 'translate-y-0');
+    }
+  });
+
+  /* ── Init ─── */
+  (function init() {
+    const savedSize = localStorage.getItem('jtbf-font-size') || 'normal';
+    setFontSize(savedSize);
+  })();
+</script>
+  <script src="../js/polish.js"></script>
+</body>
+</html>
+
+
+
+

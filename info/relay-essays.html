@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>リレーエッセイ 一覧 | 日タイ・ビジネスフォーラム (JTBF)</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700;800&family=Zen+Old+Mincho:wght@700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Stylesheet (Pure CSS for WordPress) -->
+  <link rel="stylesheet" href="../style.css" />
+
+  <style>
+    html.text-size-standard {
+      font-size: 16px;
+    }
+    html.text-size-large {
+      font-size: 18px;
+    }
+    html.text-size-xlarge {
+      font-size: 20px;
+    }
+    .font-mincho {
+      font-family: 'Zen Old Mincho', 'Shippori Mincho', serif;
+    }
+    .essay-page-title {
+      font-family: 'Zen Old Mincho', 'Shippori Mincho', serif;
+      font-weight: 700;
+      font-size: 32px;
+      color: #2e3170;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 640px) {
+      .essay-page-title {
+        font-size: 38px;
+      }
+    }
+    .essay-page-lead {
+      font-size: 15.5px;
+      color: #444444;
+      line-height: 1.85;
+    }
+    .essay-search-label {
+      display: block;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #1e1c25;
+      margin-bottom: 8px;
+    }
+    .essay-search-input {
+      width: 100%;
+      max-width: 480px;
+      height: 46px;
+      padding: 0 16px;
+      border: 1.5px solid #8c92a8;
+      border-radius: 5px;
+      background-color: #ffffff;
+      font-size: 15px;
+      color: #222222;
+      box-sizing: border-box;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .essay-search-input:focus {
+      outline: none;
+      border-color: #2e3170;
+      box-shadow: 0 0 0 3px rgba(46, 49, 112, 0.12);
+    }
+    .essay-search-hint {
+      font-size: 13px;
+      color: #6b7280;
+      margin-top: 6px;
+    }
+    .year-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      margin-bottom: 24px;
+    }
+    .year-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      padding: 0 20px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid #d1d5e2;
+      background-color: #ffffff;
+      color: #2e3170;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .year-pill:hover {
+      border-color: #2e3170;
+      background-color: #f3f4fa;
+    }
+    .year-pill.active {
+      background-color: #2e3170;
+      border-color: #2e3170;
+      color: #ffffff;
+    }
+    .essay-list-card {
+      background-color: #ffffff;
+      border: 1px solid #dfe3ee;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(46, 49, 112, 0.04);
+    }
+    .essay-year-header {
+      background-color: #eff1f7;
+      padding: 12px 24px;
+      font-weight: 700;
+      font-size: 16px;
+      color: #2e3170;
+      border-top: 1px solid #dfe3ee;
+      border-bottom: 1px solid #dfe3ee;
+    }
+    .essay-year-header:first-child {
+      border-top: none;
+    }
+    .essay-row {
+      display: grid;
+      grid-template-columns: 124px 1fr auto;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 24px;
+      border-bottom: 1px solid #eaedf5;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .essay-row:last-child {
+      border-bottom: none;
+    }
+    .essay-row:hover {
+      background-color: #f8f9fd;
+    }
+    .essay-date {
+      font-size: 14px;
+      color: #6b7280;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .essay-item-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #1e1c25;
+      line-height: 1.5;
+    }
+    .essay-row:hover .essay-item-title {
+      color: #2e3170;
+    }
+    .essay-item-meta {
+      font-size: 13.5px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+    .essay-open-link {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #2e3170;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 4px;
+      transition: background-color 0.15s ease;
+    }
+    .essay-row:hover .essay-open-link {
+      background-color: #eff1f7;
+      text-decoration: underline;
+    }
+    .essay-footer-status {
+      font-size: 14px;
+      color: #555555;
+      margin-top: 18px;
+    }
+    .essay-load-more-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 28px;
+      margin-top: 14px;
+      background-color: #ffffff;
+      border: 1.5px solid #2e3170;
+      border-radius: 6px;
+      color: #2e3170;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .essay-load-more-btn:hover {
+      background-color: #2e3170;
+      color: #ffffff;
+    }
+    .essay-empty-state {
+      padding: 48px 24px;
+      text-align: center;
+      color: #6b7280;
+      font-size: 15px;
+    }
+    @media (max-width: 640px) {
+      .essay-row {
+        grid-template-columns: 1fr auto;
+        gap: 8px 14px;
+        padding: 16px 18px;
+      }
+      .essay-date {
+        grid-column: 1 / -1;
+        font-size: 13px;
+      }
+      .essay-item-title {
+        font-size: 15.5px;
+      }
+      .essay-year-header {
+        padding: 10px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="bg-[#fafafa] font-noto text-jtbf-dark antialiased min-h-screen flex flex-col selection:bg-jtbf-royal selection:text-white">
+
+  <!-- TOP BAR -->
+  <header class="bg-jtbf-navy text-white text-sm">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[54px] flex items-center justify-between">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="text-[13px] sm:text-[14px] font-normal text-white/90 whitespace-nowrap">文字サイズ</span>
+        <div class="inline-flex items-center gap-1.5" role="group" aria-label="Font size controls">
+          <button id="btn-size-standard" onclick="setFontSize('standard')"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded bg-white text-jtbf-navy border-2 border-white transition-all shadow-sm cursor-pointer">
+            標準
+          </button>
+          <button id="btn-size-large" onclick="setFontSize('large')"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all cursor-pointer">
+            大
+          </button>
+          <button id="btn-size-xlarge" onclick="setFontSize('xlarge')"
+            class="font-bold text-[13px] sm:text-[14px] h-[34px] sm:h-[38px] px-3 rounded text-white border-2 border-white hover:bg-white/15 transition-all cursor-pointer">
+            特大
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#english" class="flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
+          <img src="../assets/flag-en.png" alt="English" class="w-[26px] h-[22px] object-cover rounded" />
+          <span class="text-[15.8px] font-medium underline">EN</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGO & BRAND HEADER -->
+  <div class="bg-white border-b-[3px] border-[#3b4183]">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3.5 group text-inherit no-underline">
+        <div class="w-[50px] sm:w-[61px] h-[48px] sm:h-[58px] flex-shrink-0">
+          <img src="../assets/logo.png" alt="日タイ・ビジネスフォーラム ロゴ" class="w-full h-full object-contain" />
+        </div>
+        <div class="flex flex-col justify-center">
+          <div
+            class="font-mincho font-bold text-[19px] sm:text-[23.4px] text-[#1e1c25] tracking-[0.94px] leading-tight group-hover:text-jtbf-royal transition-colors">
+            日タイ・ビジネスフォーラム
+          </div>
+          <div class="font-noto text-[11px] sm:text-[13px] text-jtbf-muted tracking-[1.5px] sm:tracking-[1.97px] mt-0.5">
+            JAPAN–THAILAND BUSINESS FORUM · SINCE 2002
+          </div>
+        </div>
+      </a>
+
+      <!-- Header Member Login Button -->
+      <div class="flex items-center">
+        <a href="../index.html#login"
+          class="hidden sm:inline-flex items-center justify-center bg-[#3b4183] hover:bg-jtbf-royal-hover text-white font-bold text-[16px] sm:text-[18px] px-5 sm:px-6 py-2.5 sm:py-3 rounded border-2 border-[#3b4183] transition-all shadow-sm hover:shadow text-inherit no-underline">
+          会員ログイン
+        </a>
+        <!-- Mobile menu toggle button -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()"
+          class="sm:hidden p-2 rounded-md text-jtbf-navy hover:bg-slate-100 transition-colors cursor-pointer"
+          aria-label="Toggle Navigation">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="bg-white border-b border-jtbf-border relative z-20">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center justify-center gap-3 lg:gap-6 py-3 min-h-[72px]">
+        <a href="../index.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          ホーム
+        </a>
+        <a href="about.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          JTBFのご案内
+        </a>
+        <a href="economy.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          タイ国経済概況
+        </a>
+        <a href="relay-essays.html"
+          class="bg-[#2e3170] text-white font-bold text-[16px] lg:text-[17px] px-5 lg:px-6 py-2.5 rounded-full transition-all shadow-sm text-inherit no-underline">
+          リレーエッセイ
+        </a>
+        <a href="booklets.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          刊行冊子
+        </a>
+        <a href="links.html"
+          class="text-[#333] hover:bg-slate-100 hover:text-jtbf-navy font-medium text-[16px] lg:text-[17px] px-4 lg:px-5 py-2.5 rounded-full transition-colors text-inherit no-underline">
+          タイ関連リンク集
+        </a>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden py-4 border-t border-slate-100 space-y-2">
+        <a href="../index.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          ホーム
+        </a>
+        <a href="about.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          JTBFのご案内
+        </a>
+        <a href="economy.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          タイ国経済概況
+        </a>
+        <a href="relay-essays.html" class="block bg-[#2e3170] text-white font-bold text-[16px] px-4 py-2.5 rounded-lg">
+          リレーエッセイ
+        </a>
+        <a href="booklets.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          刊行冊子
+        </a>
+        <a href="links.html" class="block text-[#333] hover:bg-slate-100 font-medium text-[16px] px-4 py-2.5 rounded-lg">
+          タイ関連リンク集
+        </a>
+        <div class="pt-2">
+          <a href="../index.html#login"
+            class="block w-full bg-[#3b4183] text-white font-bold text-[16px] py-3 rounded-lg text-center text-inherit no-underline">
+            会員ログイン
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- BREADCRUMB -->
+    <div class="text-[13px] text-gray-400 mb-6 flex items-center gap-1.5 font-normal">
+      <a href="../index.html" class="hover:underline text-gray-500">ホーム</a>
+      <span>〉</span>
+      <span class="text-gray-600">リレーエッセイ</span>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <div class="border-b-[2px] border-[#3b4183] pb-5 mb-10">
+      <h1 class="font-mincho text-[32px] sm:text-[40px] text-[#3b4183] font-bold tracking-[1.5px] leading-tight mb-3">
+        リレーエッセイ 一覧
+      </h1>
+      <p class="text-[14px] sm:text-[15.5px] text-[#555] leading-relaxed max-w-3xl">
+        2022年の第1回から現在まで、会員および寄稿者によるリレーエッセイを全45回分掲載しています。
+      </p>
+    </div>
+
+    <!-- SEARCH BOX -->
+    <div>
+      <label for="essay-search" class="essay-search-label">記事をさがす</label>
+      <input type="text" id="essay-search" class="essay-search-input"
+        placeholder="例：タイミッション、野澤" oninput="handleSearch()" />
+      <p class="essay-search-hint">タイトル・執筆者名のどちらでも検索できます。</p>
+    </div>
+
+    <!-- YEAR FILTER PILLS -->
+    <div class="year-filter-bar" role="tablist" aria-label="配信年で絞り込み">
+      <button type="button" class="year-pill active" data-year="all" onclick="setYearFilter('all')">すべて</button>
+      <button type="button" class="year-pill" data-year="2026" onclick="setYearFilter('2026')">2026年</button>
+      <button type="button" class="year-pill" data-year="2025" onclick="setYearFilter('2025')">2025年</button>
+      <button type="button" class="year-pill" data-year="2024" onclick="setYearFilter('2024')">2024年</button>
+      <button type="button" class="year-pill" data-year="2023" onclick="setYearFilter('2023')">2023年</button>
+      <button type="button" class="year-pill" data-year="2022" onclick="setYearFilter('2022')">2022年</button>
+    </div>
+
+    <!-- ESSAY LIST CARD -->
+    <div id="essay-list-card" class="essay-list-card"></div>
+
+    <!-- STATUS & LOAD MORE -->
+    <p id="essay-status-text" class="essay-footer-status"></p>
+    <button type="button" id="essay-load-more" onclick="loadMoreEssays()" class="essay-load-more-btn">
+      さらに10件を読み込む
+    </button>
+
+  </main>
+
+  <!-- ESSAY READER MODAL -->
+  <div id="essay-modal"
+    class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+    onclick="if(event.target === this) closeEssayModal()">
+    <div class="bg-white rounded-lg max-w-2xl w-full p-6 sm:p-8 shadow-xl border border-gray-200 space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 border-b border-gray-200 pb-4">
+        <div>
+          <p id="modal-essay-meta" class="text-[13px] font-bold text-[#2e3170] mb-1"></p>
+          <h3 id="modal-essay-title" class="font-mincho font-bold text-[20px] sm:text-[22px] text-[#1e1c25] leading-snug"></h3>
+          <p id="modal-essay-author" class="text-[13.5px] text-[#6b7280] mt-1.5"></p>
+        </div>
+        <button type="button" onclick="closeEssayModal()"
+          class="text-gray-400 hover:text-gray-700 text-2xl leading-none px-2 py-1 cursor-pointer"
+          aria-label="閉じる">
+          ×
+        </button>
+      </div>
+      <div id="modal-essay-body" class="text-[15px] text-[#333] leading-[1.9] space-y-3"></div>
+      <div class="flex justify-end pt-3 border-t border-gray-100">
+        <button type="button" onclick="closeEssayModal()"
+          class="bg-[#2e3170] hover:bg-[#232659] text-white font-bold text-[14px] px-6 py-2.5 rounded cursor-pointer">
+          閉じる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#2e3170] text-white mt-auto">
+    <div
+      class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-8 flex flex-col md:flex-row justify-between items-start gap-6">
+      <div class="space-y-1.5 text-white/95">
+        <p class="font-noto font-bold text-[16px] text-white">日タイ・ビジネスフォーラム 事務局</p>
+        <p class="font-noto text-[14px] leading-relaxed">
+          〒101-0051 東京都千代田区神田神保町1-15 内山ビル4階（日本タイ協会気付）
+        </p>
+        <p class="font-noto text-[14px]">
+          事務局長 野澤 俊夫　E-mail: <a href="mailto:jtbfjimukyoku@gmail.com"
+            class="hover:underline">jtbfjimukyoku@gmail.com</a>
+        </p>
+        <p class="font-noto text-[12px] text-white/70 pt-2">
+          Copyright © Since 2005 Japan-Thailand Business Forum. All Rights Reserved.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-[14px] font-noto">
+        <a href="privacy.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          個人情報の取扱い
+        </a>
+        <a href="help.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          サイトのご利用方法
+        </a>
+        <a href="../message/message-compose.html" class="underline underline-offset-4 hover:text-white/80 transition-colors">
+          お問い合わせ
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TOTAL_ARCHIVE_COUNT = 45;
+    const ESSAYS = [
+      // 2026年
+      {
+        year: '2026',
+        date: '2026.08.01',
+        issue: '第45回配信',
+        title: '日本酒外交が繋ぐ未来　タイで感じた「文化としての日本酒」の可能性',
+        author: 'JTBF 広報委員会（森田 氏 寄稿）',
+        body: 'バンコクを中心に広がる日本食ブームの中で、日本酒は単なる飲料を超え、日本の風土や職人の技を伝える「文化」として受け入れられつつあります。現地での試飲会や飲食関係者との対話を通じて見えてきた、日タイ交流の新たな可能性を報告します。'
+      },
+      {
+        year: '2026',
+        date: '2026.08.01',
+        issue: '第44回配信',
+        title: '2026年タイフェスティバル参加報告',
+        author: '舘 政男',
+        body: '代々木公園で開催された2026年タイフェスティバルにJTBF会員有志で参加しました。多くの来場者で賑わう会場の様子や、出展企業・関係団体との交流の模様をお届けします。'
+      },
+      {
+        year: '2026',
+        date: '2026.06.01',
+        issue: '第43回配信',
+        title: 'イベントづくりから見える日タイ協力の現在地',
+        author: '佐藤 博之',
+        body: '日タイ双方のスタッフが協働して展示会や交流イベントを企画・運営する現場から、価値観の違いを強みに変えるコミュニケーションの工夫を振り返ります。'
+      },
+      {
+        year: '2026',
+        date: '2026.04.01',
+        issue: '第42回配信',
+        title: 'タイの街と人、その変化を歩いて確かめる',
+        author: '大島 正人',
+        body: '再開発が進むバンコク都心部と、昔ながらの路地裏の風景。実際に街を歩き、現地の人々と語り合うことで気づいたタイ社会の確かな変化と変わらない温かさを綴ります。'
+      },
+      {
+        year: '2026',
+        date: '2026.03.01',
+        issue: '第41回配信',
+        title: '2026年JTBFタイミッション報告（1）',
+        author: '泉 進志',
+        body: '2026年春季に実施したJTBFタイミッションの現地視察レポート第1弾です。東部経済回廊（EEC）周辺の日系企業訪問や現地機関との意見交換の成果をまとめました。'
+      },
+      {
+        year: '2026',
+        date: '2026.01.01',
+        issue: '第40回配信',
+        title: '2026年1月 JTBF新年会 開催報告',
+        author: 'JTBF 事務局',
+        body: '新年の幕開けに際し、会員の皆様および関係機関の来賓をお迎えして開催したJTBF新年会の模様をご報告いたします。本年の各委員会の活動方針も共有されました。'
+      },
+      // 2025年
+      {
+        year: '2025',
+        date: '2025.12.01',
+        issue: '第38回配信',
+        title: 'タイ製造業の現場から見た人材育成',
+        author: '立石 雄二',
+        body: 'タイ現地の製造現場で長年培われてきた技術承継と人材育成の取り組み。自動化・DXが進む中でも欠かせない「人づくり」の現場感覚をお伝えします。'
+      },
+      {
+        year: '2025',
+        date: '2025.10.01',
+        issue: '第36回配信',
+        title: '観光振興と地域の記憶',
+        author: '長谷川 亨',
+        body: '地方都市の観光振興において、歴史や暮らしの記憶をどう次世代と旅行者へ伝えていくか。タイ各地での事例と日本の地域づくりとの共通点を探ります。'
+      },
+      {
+        year: '2025',
+        date: '2025.07.01',
+        issue: '第33回配信',
+        title: '日タイをつなぐ、展示会デザインの実践',
+        author: '佐藤 博之',
+        body: 'バンコクで開催された国際見本市における日本パビリオンの空間設計と運営経験から、来場者の心をつかむ展示デザインのポイントを解説します。'
+      },
+      {
+        year: '2025',
+        date: '2025.01.01',
+        issue: '第29回配信',
+        title: '6年ぶりのタイで大気汚染について感じたこと',
+        author: '江川 順夫',
+        body: '6年ぶりに訪れた乾季のバンコクで直面したPM2.5問題。現地住民の暮らしへの影響や、環境分野における日タイ技術協力への期待について考察します。'
+      },
+      // 2024年
+      {
+        year: '2024',
+        date: '2024.11.01',
+        issue: '第26回配信',
+        title: 'チェンマイ伝統工芸とサステナブルな市場開拓',
+        author: '野澤 俊夫',
+        body: '北部チェンマイの工芸職人たちとの対話を通じ、伝統技術を守りながら日本市場へ展開していくための課題と可能性をまとめました。'
+      },
+      {
+        year: '2024',
+        date: '2024.08.01',
+        issue: '第24回配信',
+        title: 'タイのEVシフトと日系サプライチェーンの現在',
+        author: '高木 健一',
+        body: '急速にEV普及が進むタイ自動車市場において、日系部品メーカーが直面する構造変化と新たな協業モデルについて現地取材をもとに報告します。'
+      },
+      {
+        year: '2024',
+        date: '2024.04.01',
+        issue: '第21回配信',
+        title: 'タイ留学生との交流から学ぶ次世代の架け橋',
+        author: '教育労働委員会',
+        body: '日本で学ぶタイ人留学生との懇談会を通じて見えてきた、キャリア観の変化や日本企業に求められる受け入れ環境について紹介します。'
+      },
+      // 2023年
+      {
+        year: '2023',
+        date: '2023.10.01',
+        issue: '第16回配信',
+        title: 'アフターコロナのバンコク駐在生活と街の活気',
+        author: '中村 誠',
+        body: '行動制限が解除され活気を取り戻したバンコクの日常。新しく開業した商業施設や交通インフラの整備状況を交えて現地レポートをお届けします。'
+      },
+      {
+        year: '2023',
+        date: '2023.05.01',
+        issue: '第12回配信',
+        title: '日タイ経済連携協定（JTEPA）と中小企業の活用事例',
+        author: '投資委員会',
+        body: 'JTEPAの枠組みを活かしてタイ進出・貿易拡大に成功した日本の中小企業事例を取り上げ、実務上のポイントを分かりやすく整理しました。'
+      },
+      // 2022年
+      {
+        year: '2022',
+        date: '2022.11.01',
+        issue: '第5回配信',
+        title: 'タイの食文化と日本食材の広がり',
+        author: '広報委員会',
+        body: 'タイ全土に広がる日本食レストランの動向と、地方都市での和食食材ニーズの変化について振り返ります。'
+      },
+      {
+        year: '2022',
+        date: '2022.06.01',
+        issue: '第1回配信',
+        title: 'リレーエッセイ創刊にあたって — 人と経験で日タイをつなぐ',
+        author: '野澤 俊夫',
+        body: '2002年の設立以来、多くの会員の皆様に支えられてきたJTBF。会員それぞれの現場での経験や想いを共有し次世代へつなぐ場として、リレーエッセイを創刊いたします。'
+      }
+    ];
+
+    let selectedYear = 'all';
+    let searchQuery = '';
+    let visibleLimit = 10;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getFilteredEssays() {
+      const q = searchQuery.trim().toLowerCase();
+      return ESSAYS.filter((item) => {
+        const matchYear = selectedYear === 'all' || item.year === selectedYear;
+        const matchQuery = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.author.toLowerCase().includes(q) ||
+          item.issue.toLowerCase().includes(q);
+        return matchYear && matchQuery;
+      });
+    }
+
+    function renderEssays() {
+      const filtered = getFilteredEssays();
+      const visible = filtered.slice(0, visibleLimit);
+      const container = document.getElementById('essay-list-card');
+      const statusEl = document.getElementById('essay-status-text');
+      const loadMoreBtn = document.getElementById('essay-load-more');
+
+      if (visible.length === 0) {
+        container.innerHTML = '<div class="essay-empty-state">条件に一致するリレーエッセイが見つかりませんでした。</div>';
+        statusEl.textContent = '0件の記事が見つかりました。';
+        loadMoreBtn.style.display = 'none';
+        return;
+      }
+
+      // Group visible items by year preserving order
+      const groups = [];
+      visible.forEach((item) => {
+        let group = groups.find((g) => g.year === item.year);
+        if (!group) {
+          group = { year: item.year, items: [] };
+          groups.push(group);
+        }
+        group.items.push(item);
+      });
+
+      container.innerHTML = groups.map((group) => `
+        <div class="essay-year-header">${escapeHtml(group.year)}年</div>
+        ${group.items.map((item) => {
+          const idx = ESSAYS.indexOf(item);
+          return `
+            <div class="essay-row" onclick="openEssayModal(${idx})" role="button" tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openEssayModal(${idx});}">
+              <div class="essay-date">${escapeHtml(item.date)}</div>
+              <div class="min-w-0">
+                <div class="essay-item-title">${escapeHtml(item.title)}</div>
+                <div class="essay-item-meta">${escapeHtml(item.issue)}　執筆：${escapeHtml(item.author)}</div>
+              </div>
+              <span class="essay-open-link">開く</span>
+            </div>
+          `;
+        }).join('')}
+      `).join('');
+
+      const isDefaultView = selectedYear === 'all' && searchQuery.trim() === '';
+      const totalLabel = isDefaultView ? TOTAL_ARCHIVE_COUNT : filtered.length;
+      statusEl.textContent = `全${totalLabel}件中 1〜${visible.length}件を表示しています。`;
+
+      if (visible.length < filtered.length) {
+        loadMoreBtn.style.display = 'inline-flex';
+      } else {
+        loadMoreBtn.style.display = 'none';
+      }
+    }
+
+    function setYearFilter(year) {
+      selectedYear = year;
+      visibleLimit = 10;
+      document.querySelectorAll('.year-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.year === year);
+      });
+      renderEssays();
+    }
+
+    function handleSearch() {
+      searchQuery = document.getElementById('essay-search').value;
+      visibleLimit = 10;
+      renderEssays();
+    }
+
+    function loadMoreEssays() {
+      visibleLimit += 10;
+      renderEssays();
+    }
+
+    function openEssayModal(idx) {
+      const item = ESSAYS[idx];
+      if (!item) return;
+      document.getElementById('modal-essay-meta').textContent = `${item.date}　｜　${item.issue}`;
+      document.getElementById('modal-essay-title').textContent = item.title;
+      document.getElementById('modal-essay-author').textContent = `執筆：${item.author}`;
+      document.getElementById('modal-essay-body').innerHTML = `<p>${escapeHtml(item.body)}</p>`;
+      document.getElementById('essay-modal').classList.remove('hidden');
+    }
+
+    function closeEssayModal() {
+      document.getElementById('essay-modal').classList.add('hidden');
+    }
+
+    function setFontSize(size) {
+      document.documentElement.classList.remove('text-size-standard', 'text-size-large', 'text-size-xlarge');
+      document.querySelectorAll('#btn-size-standard, #btn-size-large, #btn-size-xlarge').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-jtbf-navy');
+        btn.classList.add('text-white');
+      });
+      const activeBtn = document.getElementById('btn-size-' + size);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-white');
+        activeBtn.classList.add('bg-white', 'text-jtbf-navy');
+      }
+      if (size !== 'standard') {
+        document.documentElement.classList.add('text-size-' + size);
+      }
+      localStorage.setItem('jtbf-font-size', size);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    const savedSize = localStorage.getItem('jtbf-font-size');
+    if (savedSize) {
+      setFontSize(savedSize);
+    }
+    renderEssays();
+  </script>
+  <script src="../js/polish.js"></script>
+</body>
+
+</html>
